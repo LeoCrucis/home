@@ -91,210 +91,87 @@
 </div>
 
 <!-- ============================================================
-     DOWNLOADS — BIBLIOTHEEK
+     DOWNLOADS — LEOVAULT
      ============================================================ -->
 <div class="pagina" id="p-downloads">
-  <div class="bibl-header">
-    <h1>LeoVault</h1>
-    <p>De bibliotheek van Leo Crucis. Al het materiaal is gratis. Kies een boek en download het vrij.</p>
-  </div>
-
-  <!-- PLANK 1: GELOOF -->
-  <div class="bibl-plank">
-    <div class="bibl-sectie">
-      <div class="bibl-plank-titel">Geloof &amp; Devotie</div>
-
-      <div class="boekplank" id="plank-geloof">
-
-        <!-- Boek 1 -->
-        <div class="boek-wrapper" onclick="toggleBoek('boek-ecclesia')" role="button" tabindex="0" aria-label="Ecclesia Pressa et Libera openen">
-          <div class="boekrug" style="background: linear-gradient(to right, #5a1620, #7a1e2e); height: 220px; width: 72px;">
-            <div class="boekrug-inhoud">
-              <div class="boekrug-titel">Ecclesia Pressa et Libera</div>
-              <div class="boekrug-jaar">Ed. 1.2 · PDF</div>
-            </div>
-            <svg class="boekrug-logo" viewBox="0 0 60 70" xmlns="http://www.w3.org/2000/svg">
-              <path d="M30 68 C30 68 3 57 3 36 L3 10 L57 10 L57 36 C57 57 30 68 30 68Z" fill="white"/>
-            </svg>
-          </div>
-          <div class="boek-etiket">Handboek geloof&shy;sleven</div>
-        </div>
-
-        <!-- Boek 2 -->
-        <div class="boek-wrapper" onclick="toggleBoek('boek-vasten')" role="button" tabindex="0" aria-label="Vastensysteem openen">
-          <div class="boekrug" style="background: linear-gradient(to right, #2a3f6a, #3a5090); height: 220px; width: 72px;">
-            <div class="boekrug-inhoud">
-              <div class="boekrug-titel">Rooms-katholiek Vastensysteem</div>
-              <div class="boekrug-jaar">PDF</div>
-            </div>
-          </div>
-          <div class="boek-etiket">Geschiedenis &amp; praktijk</div>
-        </div>
-
-        <!-- Boek 3 -->
-        <div class="boek-wrapper" onclick="toggleBoek('boek-bio')" role="button" tabindex="0" aria-label="Wie wij zijn openen">
-          <div class="boekrug" style="background: linear-gradient(to right, #235040, #2a6049); height: 220px; width: 72px;">
-            <div class="boekrug-inhoud">
-              <div class="boekrug-titel">Wie wij zijn</div>
-              <div class="boekrug-jaar">2025–2026 · PDF</div>
-            </div>
-          </div>
-          <div class="boek-etiket">Bio Leo Crucis</div>
-        </div>
-
-      </div>
-      <div class="plankrand"></div>
-
-      <!-- Boekkaarten -->
-      <div class="boekkaart" id="boek-ecclesia">
-        <button class="boekkaart-sluiten" onclick="sluitBoek('boek-ecclesia')" aria-label="Sluiten">×</button>
-        <div class="boekkaart-kop">
-          <div class="boekcover-mini" style="background: linear-gradient(to bottom, #7a1e2e, #4e1220);">
-            <svg width="24" height="30" viewBox="0 0 60 70" xmlns="http://www.w3.org/2000/svg">
-              <path d="M30 68 C30 68 3 57 3 36 L3 10 L57 10 L57 36 C57 57 30 68 30 68Z" fill="rgba(200,153,31,0.6)"/>
-            </svg>
-          </div>
-          <div class="boekkaart-info">
-            <h3>Ecclesia Pressa et Libera</h3>
-            <div class="boekkaart-meta">Editie 1.2 · PDF · Leo Crucis</div>
-          </div>
-        </div>
-        <p>Een handboek voor het christelijk geloofsleven. Gebeden, kalender, devoties, uitleg over de sacramenten en praktische begeleiding voor het dagelijks leven vanuit het geloof. Bedoeld als metgezel voor de huiskerk, voor ouders die het geloof willen doorgeven, voor catechisten en voor kleine gemeenschappen.</p>
-        <div class="boekkaart-acties">
-          <a href="pdfs/geloof/ecclesia-pressa-et-libera.pdf" class="btn-download" download>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
-            Download PDF
-          </a>
-          <span class="gebruikslicentie">Gratis · niet-commercieel gebruik</span>
-        </div>
-      </div>
-
-      <div class="boekkaart" id="boek-vasten">
-        <button class="boekkaart-sluiten" onclick="sluitBoek('boek-vasten')" aria-label="Sluiten">×</button>
-        <div class="boekkaart-kop">
-          <div class="boekcover-mini" style="background: linear-gradient(to bottom, #3a5090, #2a3f6a);">
-            <svg width="20" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(200,153,31,0.8)" stroke-width="1.5"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>
-          </div>
-          <div class="boekkaart-info">
-            <h3>Het rooms-katholieke vastensysteem</h3>
-            <div class="boekkaart-meta">PDF · Leo Crucis</div>
-          </div>
-        </div>
-        <p>Geschiedenis, canoniek recht, praktijk en theologische betekenis van vasten en onthouding in de rooms-katholieke Kerk. Een degelijke studie van dit onderschatte aspect van het christelijk leven.</p>
-        <div class="boekkaart-acties">
-          <a href="pdfs/geloof/vastensysteem.pdf" class="btn-download" download>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
-            Download PDF
-          </a>
-          <span class="gebruikslicentie">Gratis · niet-commercieel gebruik</span>
-        </div>
-      </div>
-
-      <div class="boekkaart" id="boek-bio">
-        <button class="boekkaart-sluiten" onclick="sluitBoek('boek-bio')" aria-label="Sluiten">×</button>
-        <div class="boekkaart-kop">
-          <div class="boekcover-mini" style="background: linear-gradient(to bottom, #2a6049, #1a4035);">
-            <svg width="20" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(200,153,31,0.8)" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-          </div>
-          <div class="boekkaart-info">
-            <h3>Wie wij zijn (2025–2026)</h3>
-            <div class="boekkaart-meta">Versie 4.0 · PDF · Lander Cocquit</div>
-          </div>
-        </div>
-        <p>De officiële biografie van Leo Crucis: ontstaan, naam, wapenschild, houding en kernprincipes. Een eerlijke neerslag van wie Leo Crucis is en waar het voor staat.</p>
-        <div class="boekkaart-acties">
-          <a href="pdfs/over/leo-crucis-bio.pdf" class="btn-download" download>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
-            Download PDF
-          </a>
-          <span class="gebruikslicentie">Gratis · niet-commercieel gebruik</span>
-        </div>
-      </div>
-
+  <div class="lv-header">
+    <div class="lv-header-inner">
+      <h1>LeoVault</h1>
+      <p>De bibliotheek van Leo Crucis. Alle documenten zijn gratis te downloaden, te printen en door te geven voor niet-commercieel gebruik.</p>
     </div>
   </div>
 
-  <!-- PLANK 2: SCHOOL -->
-  <div class="bibl-plank" style="background: var(--perkament);">
-    <div class="bibl-sectie">
-      <div class="bibl-plank-titel">Schoolmateriaal</div>
-
-      <div class="boekplank" id="plank-school">
-
-        <div class="boek-wrapper" onclick="toggleBoek('boek-techniek')" role="button" tabindex="0" aria-label="Techniek vakinhoud openen">
-          <div class="boekrug" style="background: linear-gradient(to right, #4a3068, #5a3a7a); height: 220px; width: 72px;">
-            <div class="boekrug-inhoud">
-              <div class="boekrug-titel">Techniek Vakinhoud 1</div>
-              <div class="boekrug-jaar">1e jaar bachelor</div>
-            </div>
-          </div>
-          <div class="boek-etiket">Informatie &amp; tekeningen</div>
-        </div>
-
-        <div class="boek-wrapper" onclick="toggleBoek('boek-wiskunde')" role="button" tabindex="0" aria-label="Wiskundige Vaktaal openen">
-          <div class="boekrug" style="background: linear-gradient(to right, #5a3c10, #7a5020); height: 220px; width: 72px;">
-            <div class="boekrug-inhoud">
-              <div class="boekrug-titel">Wiskundige Vaktaal</div>
-              <div class="boekrug-jaar">1e graad A-stroom</div>
-            </div>
-          </div>
-          <div class="boek-etiket">Symbolen &amp; notaties</div>
-        </div>
-
-      </div>
-      <div class="plankrand"></div>
-
-      <div class="boekkaart" id="boek-techniek">
-        <button class="boekkaart-sluiten" onclick="sluitBoek('boek-techniek')" aria-label="Sluiten">×</button>
-        <div class="boekkaart-kop">
-          <div class="boekcover-mini" style="background: linear-gradient(to bottom, #5a3a7a, #3a2050);">
-            <svg width="22" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(200,153,31,0.8)" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          </div>
-          <div class="boekkaart-info">
-            <h3>Techniek Vakinhoud 1</h3>
-            <div class="boekkaart-meta">2025–2026 · PDF · 1e jaar bachelor Techniek</div>
-          </div>
-        </div>
-        <p>Cursus voor het 1e jaar bachelor Techniek. Informatie, communicatie en technische tekeningen. Duidelijk en leerplangericht opgesteld, gratis beschikbaar voor wie het nodig heeft.</p>
-        <div class="boekkaart-acties">
-          <a href="pdfs/school/techniek-vakinhoud-1.pdf" class="btn-download" download>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
-            Download PDF
-          </a>
-          <span class="gebruikslicentie">Gratis · niet-commercieel gebruik</span>
-        </div>
-      </div>
-
-      <div class="boekkaart" id="boek-wiskunde">
-        <button class="boekkaart-sluiten" onclick="sluitBoek('boek-wiskunde')" aria-label="Sluiten">×</button>
-        <div class="boekkaart-kop">
-          <div class="boekcover-mini" style="background: linear-gradient(to bottom, #7a5020, #5a3c10);">
-            <svg width="22" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(200,153,31,0.8)" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-          </div>
-          <div class="boekkaart-info">
-            <h3>Wiskundige Vaktaal</h3>
-            <div class="boekkaart-meta">2025–2026 · PDF · 1e graad A-stroom</div>
-          </div>
-        </div>
-        <p>Cursus voor de 1e graad A-stroom. Symbolen, begrippen en notaties volgens het leerplan. Helder opgesteld zodat leerlingen de wiskundige taal snel beheersen.</p>
-        <div class="boekkaart-acties">
-          <a href="pdfs/school/wiskunde-vaktaal-1e-graad.pdf" class="btn-download" download>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
-            Download PDF
-          </a>
-          <span class="gebruikslicentie">Gratis · niet-commercieel gebruik</span>
-        </div>
-      </div>
-
+  <div class="lv-toolbar">
+    <div class="lv-search-wrap">
+      <svg class="lv-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="search" id="lvSearch" class="lv-search" placeholder="Zoek op titel of onderwerp…" autocomplete="off">
+    </div>
+    <div class="lv-filters" id="lvFilters">
+      <button class="lv-filter actief" data-cat="alles">Alles</button>
+      <button class="lv-filter" data-cat="geloof">Geloof &amp; Devotie</button>
+      <button class="lv-filter" data-cat="school">Schoolmateriaal</button>
+      <button class="lv-filter" data-cat="over">Over Leo Crucis</button>
     </div>
   </div>
 
-  <div class="bibl-gebruik" style="margin: 2rem auto;">
-    <div style="max-width:1100px; margin: 0 auto;">
-      <h3>Hoe gebruik je deze bestanden?</h3>
-      <p>Alle PDF's mag je vrij downloaden, printen en doorgeven, zolang je ze niet commercieel gebruikt en de inhoud ongewijzigd blijft. Vermeld bij voorkeur de bron (Leo Crucis).</p>
-      <p>Ontbreekt er iets of heb je een suggestie? <button class="kaart-link" onclick="toonPagina('contact')" style="font-size:0.95rem;">Laat het ons weten via de contactpagina.</button></p>
-    </div>
+  <div class="lv-grid" id="lvGrid">
+
+    <!-- Geloof -->
+    <article class="lv-card" data-cat="geloof" data-title="Ecclesia Pressa et Libera" data-desc="handboek christelijk geloofsleven gebeden kalender devoties sacramenten">
+      <div class="lv-card-top">
+        <span class="lv-badge">Geloof &amp; Devotie</span>
+        <span class="lv-meta">Editie 1.2 · PDF</span>
+      </div>
+      <h3>Ecclesia Pressa et Libera</h3>
+      <p>Een handboek voor het christelijk geloofsleven. Gebeden, kalender, devoties, sacramenten en praktische begeleiding voor het dagelijks leven vanuit het geloof.</p>
+      <div class="lv-card-foot">
+        <a href="pdfs/geloof/ecclesia-pressa-et-libera.pdf" class="lv-btn" download>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
+          Download PDF
+        </a>
+      </div>
+    </article>
+
+    <!-- School -->
+    <article class="lv-card" data-cat="school" data-title="Wiskundige Vaktaal" data-desc="wiskunde vaktaal symbolen begrippen notaties 1e graad">
+      <div class="lv-card-top">
+        <span class="lv-badge">Schoolmateriaal</span>
+        <span class="lv-meta">1e graad A-stroom · PDF</span>
+      </div>
+      <h3>Wiskundige Vaktaal</h3>
+      <p>Cursus voor de 1e graad A-stroom. Symbolen, begrippen en notaties volgens het leerplan. Helder en direct bruikbaar in de klas.</p>
+      <div class="lv-card-foot">
+        <a href="pdfs/school/Wiskunde_Vaktaal_1eGraad.pdf" class="lv-btn" download>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
+          Download PDF
+        </a>
+      </div>
+    </article>
+
+    <!-- Over -->
+    <article class="lv-card" data-cat="over" data-title="Wie wij zijn Leo Crucis" data-desc="biografie ontstaan naam wapenschild houding kernprincipes">
+      <div class="lv-card-top">
+        <span class="lv-badge">Over Leo Crucis</span>
+        <span class="lv-meta">2025–2026 · PDF</span>
+      </div>
+      <h3>Wie wij zijn</h3>
+      <p>De officiële biografie van Leo Crucis: ontstaan, naam, wapenschild, houding en kernprincipes. Een eerlijke neerslag van wie we zijn en waar we voor staan.</p>
+      <div class="lv-card-foot">
+        <a href="pdfs/over/Leo_Crucis_bio.pdf" class="lv-btn" download>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
+          Download PDF
+        </a>
+      </div>
+    </article>
+
+  </div>
+
+  <p class="lv-empty" id="lvEmpty" hidden>Geen documenten gevonden voor deze zoekopdracht of filter.</p>
+
+  <div class="lv-note">
+    <h3>Hoe gebruik je deze bestanden?</h3>
+    <p>Alle PDF’s mag je vrij downloaden, printen en doorgeven, zolang je ze niet commercieel gebruikt en de inhoud ongewijzigd blijft. Vermeld bij voorkeur de bron (Leo Crucis).</p>
+    <p>Ontbreekt er iets of heb je een suggestie? <button class="kaart-link" onclick="toonPagina('contact')">Laat het ons weten via de contactpagina.</button></p>
   </div>
 </div>
 
@@ -475,34 +352,43 @@ function toonPagina(naam) {
   if (paginas.includes(hash)) toonPagina(hash);
 })();
 
-// Boek toggle (bibliotheek)
-function toggleBoek(id) {
-  const kaart = document.getElementById(id);
-  if (!kaart) return;
-  const wasOpen = kaart.classList.contains('open');
-  // Sluit alle kaarten
-  document.querySelectorAll('.boekkaart.open').forEach(k => k.classList.remove('open'));
-  if (!wasOpen) {
-    kaart.classList.add('open');
-    // Scroll kaart in beeld
-    setTimeout(() => kaart.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
-  }
-}
+// LeoVault filter & zoeken
+(function() {
+  const search = document.getElementById('lvSearch');
+  const filters = document.getElementById('lvFilters');
+  const grid = document.getElementById('lvGrid');
+  const empty = document.getElementById('lvEmpty');
+  if (!search || !filters || !grid) return;
 
-function sluitBoek(id) {
-  const kaart = document.getElementById(id);
-  if (kaart) kaart.classList.remove('open');
-}
+  let activeCat = 'alles';
 
-// Keyboard navigatie boekruggen
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Enter' && document.activeElement.classList.contains('boek-wrapper')) {
-    document.activeElement.click();
+  function applyFilter() {
+    const q = (search.value || '').trim().toLowerCase();
+    let visible = 0;
+    grid.querySelectorAll('.lv-card').forEach(card => {
+      const cat = card.dataset.cat || '';
+      const title = (card.dataset.title || '').toLowerCase();
+      const desc = (card.dataset.desc || '').toLowerCase();
+      const matchCat = activeCat === 'alles' || cat === activeCat;
+      const matchQ = !q || title.includes(q) || desc.includes(q) || (card.textContent || '').toLowerCase().includes(q);
+      const show = matchCat && matchQ;
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    if (empty) empty.hidden = visible > 0;
   }
-  if (e.key === 'Escape') {
-    document.querySelectorAll('.boekkaart.open').forEach(k => k.classList.remove('open'));
-  }
-});
+
+  search.addEventListener('input', applyFilter);
+
+  filters.addEventListener('click', function(e) {
+    const btn = e.target.closest('.lv-filter');
+    if (!btn) return;
+    filters.querySelectorAll('.lv-filter').forEach(b => b.classList.remove('actief'));
+    btn.classList.add('actief');
+    activeCat = btn.dataset.cat || 'alles';
+    applyFilter();
+  });
+})();
 </script>
 
 
