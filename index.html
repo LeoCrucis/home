@@ -1,396 +1,121 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Leo Crucis – Leeuw van het Kruis</title>
-  <meta name="description" content="Stevig, toegankelijk en volledig gratis leermateriaal dat het verstand én het geloof ernstig neemt.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="icon" href="img/logo.png" type="image/png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeoCrucis Vault — Digitaal Archief</title>
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-<!-- ============================================================
-     NAVIGATIE
-     ============================================================ -->
-<nav id="nav-bar" aria-label="Hoofdnavigatie">
-  <div class="nav-inner">
-    <div class="nav-logo" onclick="toonPagina('home')" role="button" tabindex="0" aria-label="Leo Crucis – naar startpagina">
-      <!-- Logo: plaats jouw bestand in img/logo.png of logo.png -->
-      <img class="nav-logo-img" src="img/logo.png" alt="Leo Crucis logo" width="46" height="54">
-      <div class="nav-logo-text">
-        <span class="nav-logo-name">Leo Crucis</span>
-        <span class="nav-logo-sub">Leeuw van het Kruis</span>
-      </div>
-    </div>
-
-    <ul class="nav-links" role="list">
-      <li><button class="actief" onclick="toonPagina('home')" id="nav-home">Home</button></li>
-      <li><button onclick="toonPagina('downloads')" id="nav-downloads">Downloads</button></li>
-      <li><button onclick="toonPagina('over')" id="nav-over">Over ons</button></li>
-      <li><button onclick="toonPagina('contact')" id="nav-contact">Contact</button></li>
-    </ul>
-  </div>
-</nav>
-
-<!-- ============================================================
-     HOME
-     ============================================================ -->
-<div class="pagina zichtbaar" id="p-home">
-  <div class="home-hero">
-    <div class="home-hero-inner">
-      <!-- Groot logo in hero -->
-      <img class="hero-logo-groot" src="img/logo.png" alt="Leo Crucis" width="110" height="128">
-
-      <h1>Leo Crucis</h1>
-      <p class="held-ondertitel">Leeuw van het Kruis</p>
-      <p>Stevig, toegankelijk en volledig gratis leermateriaal dat het verstand én het geloof ernstig neemt. Geen betaalmuren. Geen reclame. Alleen zorgvuldig gemaakt werk.</p>
-      <div class="held-knoppen">
-        <button class="btn btn-primair" onclick="toonPagina('downloads')">Naar de bibliotheek</button>
-        <button class="btn btn-omlijnd" onclick="toonPagina('over')">Over Leo Crucis</button>
-      </div>
-    </div>
-  </div>
-
-  <div style="max-width:820px; margin: 3rem auto 0; padding: 0 max(16px, env(safe-area-inset-left,0px));">
-    <div class="home-citaat">
-      «Scherpe leeuwen voor Christus zijn beter dan slaapende leeuwen.»
-      <cite>De houding die Leo Crucis nastreeft: niet slapend, niet luidruchtig, maar scherp, nuchter en werkzaam.</cite>
-    </div>
-  </div>
-
-  <div class="home-sectie" style="margin-top: 2.5rem;">
-    <h2 class="sectie-titel">Wat we aanbieden</h2>
-    <div class="home-kaarten">
-      <div class="kaart">
-        <h3>Geloofsleven</h3>
-        <p>Handboeken, gebeden, uitleg over vasten, sacramenten en het dagelijks geloofsleven. Van devotie tot diepere studie.</p>
-        <button class="kaart-link" onclick="toonPagina('downloads')">Naar de bibliotheek →</button>
-      </div>
-      <div class="kaart">
-        <h3>Lesmateriaal</h3>
-        <p>Duidelijke cursussen voor wiskunde, techniek en andere vakken. Leerplangericht en gratis beschikbaar.</p>
-        <button class="kaart-link" onclick="toonPagina('downloads')">Naar de bibliotheek →</button>
-      </div>
-      <div class="kaart">
-        <h3>En meer</h3>
-        <p>Praktische hulpmiddelen, achtergrondteksten en alles wat helpt om verstand en geloof samen te laten groeien.</p>
-        <button class="kaart-link" onclick="toonPagina('downloads')">Naar de bibliotheek →</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="home-sectie">
-    <h2 class="sectie-titel">Onze houding</h2>
-    <div class="tekst-blok">
-      <p>Leo Crucis maakt stevig, toegankelijk en gratis leermateriaal dat het verstand én het geloof ernstig neemt. We werken met zorg en geven het vrij door. Geen betaalmuren, geen reclame.</p>
-      <p>We bestaan omdat er te weinig van dit soort materiaal is. Daarom maken we het zelf: nuchter, helder en bruikbaar. Niet door grootse woorden, maar door te werken.</p>
-    </div>
-  </div>
-</div>
-
-<!-- ============================================================
-     DOWNLOADS — LEOVAULT
-     ============================================================ -->
-<div class="pagina" id="p-downloads">
-  <div class="lv-header">
-    <div class="lv-header-inner">
-      <h1>LeoVault</h1>
-      <p>De bibliotheek van Leo Crucis. Alle documenten zijn gratis te downloaden, te printen en door te geven voor niet-commercieel gebruik.</p>
-    </div>
-  </div>
-
-  <div class="lv-toolbar">
-    <div class="lv-search-wrap">
-      <svg class="lv-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="search" id="lvSearch" class="lv-search" placeholder="Zoek op titel of onderwerp…" autocomplete="off">
-    </div>
-    <div class="lv-filters" id="lvFilters">
-      <button class="lv-filter actief" data-cat="alles">Alles</button>
-      <button class="lv-filter" data-cat="geloof">Geloof &amp; Devotie</button>
-      <button class="lv-filter" data-cat="school">Schoolmateriaal</button>
-      <button class="lv-filter" data-cat="over">Over Leo Crucis</button>
-    </div>
-  </div>
-
-  <div class="lv-grid" id="lvGrid">
-
-    <!-- Geloof -->
-    <article class="lv-card" data-cat="geloof" data-title="Ecclesia Pressa et Libera" data-desc="handboek christelijk geloofsleven gebeden kalender devoties sacramenten">
-      <div class="lv-card-top">
-        <span class="lv-badge">Geloof &amp; Devotie</span>
-        <span class="lv-meta">Editie 1.2 · PDF</span>
-      </div>
-      <h3>Ecclesia Pressa et Libera</h3>
-      <p>Een handboek voor het christelijk geloofsleven. Gebeden, kalender, devoties, sacramenten en praktische begeleiding voor het dagelijks leven vanuit het geloof.</p>
-      <div class="lv-card-foot">
-        <a href="pdfs/geloof/ecclesia-pressa-et-libera.pdf" class="lv-btn" download>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
-          Download PDF
-        </a>
-      </div>
-    </article>
-
-    <!-- School -->
-    <article class="lv-card" data-cat="school" data-title="Wiskundige Vaktaal" data-desc="wiskunde vaktaal symbolen begrippen notaties 1e graad">
-      <div class="lv-card-top">
-        <span class="lv-badge">Schoolmateriaal</span>
-        <span class="lv-meta">1e graad A-stroom · PDF</span>
-      </div>
-      <h3>Wiskundige Vaktaal</h3>
-      <p>Cursus voor de 1e graad A-stroom. Symbolen, begrippen en notaties volgens het leerplan. Helder en direct bruikbaar in de klas.</p>
-      <div class="lv-card-foot">
-        <a href="pdfs/school/Wiskunde_Vaktaal_1eGraad.pdf" class="lv-btn" download>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
-          Download PDF
-        </a>
-      </div>
-    </article>
-
-    <!-- Over -->
-    <article class="lv-card" data-cat="over" data-title="Wie wij zijn Leo Crucis" data-desc="biografie ontstaan naam wapenschild houding kernprincipes">
-      <div class="lv-card-top">
-        <span class="lv-badge">Over Leo Crucis</span>
-        <span class="lv-meta">2025–2026 · PDF</span>
-      </div>
-      <h3>Wie wij zijn</h3>
-      <p>De officiële biografie van Leo Crucis: ontstaan, naam, wapenschild, houding en kernprincipes. Een eerlijke neerslag van wie we zijn en waar we voor staan.</p>
-      <div class="lv-card-foot">
-        <a href="pdfs/over/Leo_Crucis_bio.pdf" class="lv-btn" download>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
-          Download PDF
-        </a>
-      </div>
-    </article>
-
-  </div>
-
-  <p class="lv-empty" id="lvEmpty" hidden>Geen documenten gevonden voor deze zoekopdracht of filter.</p>
-
-  <div class="lv-note">
-    <h3>Hoe gebruik je deze bestanden?</h3>
-    <p>Alle PDF’s mag je vrij downloaden, printen en doorgeven, zolang je ze niet commercieel gebruikt en de inhoud ongewijzigd blijft. Vermeld bij voorkeur de bron (Leo Crucis).</p>
-    <p>Ontbreekt er iets of heb je een suggestie? <button class="kaart-link" onclick="toonPagina('contact')">Laat het ons weten via de contactpagina.</button></p>
-  </div>
-</div>
-
-<!-- ============================================================
-     OVER ONS
-     ============================================================ -->
-<div class="pagina" id="p-over">
-  <div class="over-header">
-    <h1>Over Leo Crucis</h1>
-    <p>Een eerlijke neerslag van wie we zijn, waar we vandaan komen en waar we voor staan.</p>
-  </div>
-
-  <div class="over-inhoud">
-
-    <div class="over-sectie">
-      <h2 class="over-sectie-kop">De naam</h2>
-      <p><strong>Leo Crucis</strong> betekent <em>Leeuw van het Kruis</em>. De leeuw is een oud symbool van kracht, waakzaamheid en koninklijke waardigheid. In de christelijke traditie herinnert hij aan de Leeuw van Juda. Het Kruis is het centrum van het geloof: Christus zelf, die overwon door zich over te geven.</p>
-      <p>Een leeuw voor Christus zijn betekent niet luid schreeuwen of anderen overstemmen. Het betekent wakker blijven, opkomen voor de waarheid en voor wie zwak is, en dat alleen met een <strong>scherp brein</strong>. Zonder helder denken wordt de leeuw dom en gevaarlijk. Met helder denken kan hij dienstbaar zijn.</p>
-      <p>Het wapenschild is geïnspireerd op de leeuw als oud christelijk symbool van waakzaamheid en kracht, verbonden met het kruis.</p>
-    </div>
-
-    <div class="over-sectie">
-      <h2 class="over-sectie-kop">Het wapenschild</h2>
-      <div class="wapen-sectie">
-        <img class="wapen-afbeelding" src="img/logo.png" alt="Wapenschild Leo Crucis" width="140">
-        <div class="wapen-uitleg">
-          <p style="font-size:0.95rem; color: var(--inkt-zacht); line-height:1.7;">Op 24 augustus 2025 kreeg de Oecumenische Orde van Christus haar wapenschild. Daarin kwamen theologie en identiteit samen:</p>
-          <ul>
-            <li>Rood en goud: het lichaam en bloed van Christus</li>
-            <li>Het Jeruzalemkruis: de apostolische oorsprong van het Evangelie</li>
-            <li>De leeuw met kruis: onderwerping aan Christus, de enige Koning</li>
-            <li>Twee kruisen: Vlaanderen en Nederland onder één Heer</li>
-          </ul>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+  <header class="border-b border-slate-800 bg-slate-900/90 sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="img/logo.png" alt="LeoCrucis logo" class="w-9 h-9 rounded-lg object-contain bg-slate-800 p-1" />
+        <div>
+          <span class="font-bold tracking-wide text-white">LEOCRUCIS // VAULT</span>
+          <p class="text-xs text-slate-400">Persoonlijk documenten- & kennisarchief</p>
         </div>
+      </a>
+
+      <nav class="flex items-center gap-4 text-sm text-slate-300">
+        <a href="index.html" class="text-white font-medium">Vault</a>
+        <a href="downloads.html" class="hover:text-white">Downloads</a>
+        <a href="over.html" class="hover:text-white">Over</a>
+        <a href="contact.html" class="hover:text-white">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      <div class="flex flex-wrap gap-2" id="vaultFilters">
+        <button data-vault="all" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950">Alle kluizen (3)</button>
+        <button data-vault="Geloof" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Geloof</button>
+        <button data-vault="School" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">School</button>
+        <button data-vault="Over" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Over</button>
       </div>
+      <input id="vaultSearch" type="search" placeholder="Zoek in kluizen..." class="bg-slate-900 border border-slate-700 rounded-lg px-3.5 py-2 text-sm text-white placeholder-slate-500 w-full sm:w-64 focus:outline-none focus:border-amber-500" />
     </div>
 
-    <div class="over-sectie">
-      <h2 class="over-sectie-kop">Korte geschiedenis</h2>
-      <div class="tijdlijn">
-        <div class="tijdlijn-item">
-          <div class="tijdlijn-datum">14 april 2025</div>
-          <div class="tijdlijn-tekst">De Orde van Christus ontstaat: een eerste kleine gemeenschap met apostolische geest.</div>
-        </div>
-        <div class="tijdlijn-item">
-          <div class="tijdlijn-datum">23 april 2025</div>
-          <div class="tijdlijn-tekst">Uitbreiding naar de Lage Landen: de naam wordt Orde van Christus, gebonden aan Christus zelf, niet aan één stad.</div>
-        </div>
-        <div class="tijdlijn-item">
-          <div class="tijdlijn-datum">29 april 2025</div>
-          <div class="tijdlijn-tekst">De oecumenische roeping: de OVC wil bijdragen aan de eenheid van christenen in de lijn van Vaticanum II.</div>
-        </div>
-        <div class="tijdlijn-item">
-          <div class="tijdlijn-datum">24 augustus 2025</div>
-          <div class="tijdlijn-tekst">Het wapenschild: rood en goud, de leeuw met kruis, het Jeruzalemkruis.</div>
-        </div>
-        <div class="tijdlijn-item">
-          <div class="tijdlijn-datum">15 november 2025</div>
-          <div class="tijdlijn-tekst">Eerste publieke getuigenis in Den Haag: een bescheiden maar concreet moment buiten de digitale sfeer.</div>
-        </div>
-        <div class="tijdlijn-item">
-          <div class="tijdlijn-datum">September 2026</div>
-          <div class="tijdlijn-tekst">Omvorming tot <strong>Leo Crucis</strong>: een uitgeverij en platform, volledig gericht op het vrij publiceren van degelijk leermateriaal.</div>
-        </div>
-      </div>
-    </div>
+    <div id="vaultGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+  </main>
 
-    <div class="over-sectie">
-      <h2 class="over-sectie-kop">Kern</h2>
-      <p>Leo Crucis is een uitgever van documenten en een bouwer van offline hulpmiddelen. Wij maken cursussen, handboeken, theologische teksten en ander leermateriaal. Het gaat om bruikbare instrumenten die mensen helpen om te leren, te denken en te geloven.</p>
-      <p>Alles wat Leo Crucis maakt, is gratis. Dit is geen marketingtruc. Goede vorming en betrouwbare informatie mogen niet achter een betaalmuur verdwijnen. Donaties zijn welkom, maar nooit een voorwaarde.</p>
+  <footer class="border-t border-slate-800 py-5 text-center text-xs text-slate-500">
+    LeoCrucis Vault · Statisch archief
+  </footer>
 
-      <div class="citaat-blok">
-        «Leo Crucis mag nooit een uitgeverij worden die geld vraagt voor informatie. Dat is de enige absolute grens.»
-        <cite>Uit de Kern: gratis</cite>
-      </div>
-    </div>
+  <script>
+    const items = [
+      {
+        title: "Ecclesia Pressa et Libera",
+        vault: "Geloof",
+        file: "pdfs/geloof/ecclesia-pressa-et-libera.pdf",
+        size: "10,2 MB",
+        note: "Document uit de kluis Geloof."
+      },
+      {
+        title: "Wiskunde Vaktaal — 1e Graad",
+        vault: "School",
+        file: "pdfs/school/Wiskunde_Vaktaal_1eGraad.pdf",
+        size: "0,8 MB",
+        note: "Overzicht en vaktaal voor de eerste graad."
+      },
+      {
+        title: "Leo Crucis — Biografie",
+        vault: "Over",
+        file: "pdfs/over/Leo_Crucis_bio.pdf",
+        size: "0,7 MB",
+        note: "Achtergrond en biografisch dossier."
+      }
+    ];
 
-    <div class="over-sectie">
-      <h2 class="over-sectie-kop">Houding</h2>
-      <div class="houding-rij">
-        <div class="houding-kaart">
-          <h4>Scherpe leeuwen</h4>
-          <p>Niet slapend, niet luidruchtig. Wel wakker, nuchter en met een helder verstand. Helder denken, zorgvuldig schrijven, nuchter oordelen.</p>
-        </div>
-        <div class="houding-kaart">
-          <h4>Nederigheid</h4>
-          <p>We maken materiaal en geven het weg. Wie fouten vindt, mag ze melden. We werken met zorg en openheid.</p>
-        </div>
-        <div class="houding-kaart">
-          <h4>Schoonheid</h4>
-          <p>Zorgvuldig gemaakt materiaal, met aandacht voor vorm én inhoud. Zorg voor de vorm zegt iets over zorg voor de inhoud.</p>
-        </div>
-      </div>
-    </div>
+    let activeVault = "all";
+    let query = "";
 
-    <div style="text-align:center; margin-top: 2rem;">
-      <button class="btn btn-primair" onclick="toonPagina('downloads')">Naar de bibliotheek</button>
-    </div>
+    function renderVault() {
+      const grid = document.getElementById("vaultGrid");
+      const filtered = items.filter(item => {
+        const matchVault = activeVault === "all" || item.vault === activeVault;
+        const matchQuery = !query || item.title.toLowerCase().includes(query) || item.vault.toLowerCase().includes(query);
+        return matchVault && matchQuery;
+      });
 
-  </div>
-</div>
+      grid.innerHTML = filtered.map(item => `
+        <article class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded bg-amber-500/15 text-amber-400 mb-3">
+              ${item.vault}
+            </span>
+            <h2 class="text-base font-bold text-white mb-1.5">${item.title}</h2>
+            <p class="text-xs text-slate-400 mb-4">${item.note}</p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-slate-800 text-xs">
+            <span class="text-slate-400">PDF · ${item.size}</span>
+            <a href="${item.file}" download class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold transition">
+              Open / Download
+            </a>
+          </div>
+        </article>
+      `).join("");
+    }
 
-<!-- ============================================================
-     CONTACT
-     ============================================================ -->
-<div class="pagina" id="p-contact">
-  <div class="contact-header">
-    <h1>Contact</h1>
-    <p>Vragen, opmerkingen of suggesties? We horen graag van je.</p>
-  </div>
-
-  <div class="contact-inhoud">
-    <div class="contact-blok">
-      <h3>E-mail</h3>
-      <div class="contact-email">
-        ✉ <a href="mailto:cocquit.lander@gmail.com">cocquit.lander@gmail.com</a>
-      </div>
-      <p class="contact-noot" style="font-style:italic; color: var(--grijs); font-size:0.9rem; margin-bottom:1.4rem;">Of kopieer het adres hierboven en mail rechtstreeks vanuit je e-mailprogramma.</p>
-
-      <h3 style="font-family: var(--font-display); font-size:1rem; color:var(--rood); margin-bottom:0.6rem;">Waarover mag je mailen?</h3>
-      <ul class="contact-lijst">
-        <li>Vragen over de materialen</li>
-        <li>Fouten of verbeteringen</li>
-        <li>Suggesties voor nieuwe publicaties</li>
-        <li>Aanvragen voor gedrukte exemplaren (indien beschikbaar)</li>
-        <li>Samenwerking of verspreiding</li>
-      </ul>
-
-      <p class="contact-noot" style="margin-top:1.2rem;">We proberen binnen een redelijke termijn te antwoorden. Leo Crucis is een klein initiatief, dus even geduld is soms nodig.</p>
-    </div>
-
-    <div style="text-align:center;">
-      <button class="btn btn-primair" onclick="toonPagina('downloads')">Terug naar de bibliotheek</button>
-    </div>
-  </div>
-</div>
-
-<!-- ============================================================
-     FOOTER
-     ============================================================ -->
-<footer>
-  <div class="footer-naam">Leo Crucis</div>
-  <div class="footer-regel">2025–2026 · <em>Leeuw van het Kruis</em></div>
-  <div class="footer-regel" style="margin-top:0.6rem;">
-    Al het materiaal is gratis te downloaden en te verspreiden voor niet-commercieel gebruik.
-  </div>
-  <div class="footer-regel" style="margin-top:1rem; opacity:0.8;">
-    <button onclick="toonPagina('contact')">Contact</button> ·
-    <button onclick="toonPagina('over')">Over ons</button> ·
-    <button onclick="toonPagina('downloads')">Downloads</button>
-  </div>
-</footer>
-
-<script>
-// Navigatie
-function toonPagina(naam) {
-  // Verberg alle pagina's
-  document.querySelectorAll('.pagina').forEach(p => p.classList.remove('zichtbaar'));
-  // Toon gevraagde pagina
-  const pagina = document.getElementById('p-' + naam);
-  if (pagina) {
-    pagina.classList.add('zichtbaar');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-  // Update nav
-  document.querySelectorAll('.nav-links button').forEach(btn => btn.classList.remove('actief'));
-  const navBtn = document.getElementById('nav-' + naam);
-  if (navBtn) navBtn.classList.add('actief');
-  // Update hash
-  try { history.replaceState(null, '', '#' + naam); } catch(e) {}
-}
-
-// Hash routing bij laden
-(function() {
-  const hash = location.hash.replace('#', '');
-  const paginas = ['home', 'downloads', 'over', 'contact'];
-  if (paginas.includes(hash)) toonPagina(hash);
-})();
-
-// LeoVault filter & zoeken
-(function() {
-  const search = document.getElementById('lvSearch');
-  const filters = document.getElementById('lvFilters');
-  const grid = document.getElementById('lvGrid');
-  const empty = document.getElementById('lvEmpty');
-  if (!search || !filters || !grid) return;
-
-  let activeCat = 'alles';
-
-  function applyFilter() {
-    const q = (search.value || '').trim().toLowerCase();
-    let visible = 0;
-    grid.querySelectorAll('.lv-card').forEach(card => {
-      const cat = card.dataset.cat || '';
-      const title = (card.dataset.title || '').toLowerCase();
-      const desc = (card.dataset.desc || '').toLowerCase();
-      const matchCat = activeCat === 'alles' || cat === activeCat;
-      const matchQ = !q || title.includes(q) || desc.includes(q) || (card.textContent || '').toLowerCase().includes(q);
-      const show = matchCat && matchQ;
-      card.style.display = show ? '' : 'none';
-      if (show) visible++;
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeVault = btn.dataset.vault;
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.className = "filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700";
+        });
+        btn.className = "filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-slate-950";
+        renderVault();
+      });
     });
-    if (empty) empty.hidden = visible > 0;
-  }
 
-  search.addEventListener('input', applyFilter);
+    document.getElementById("vaultSearch").addEventListener("input", (e) => {
+      query = e.target.value.trim().toLowerCase();
+      renderVault();
+    });
 
-  filters.addEventListener('click', function(e) {
-    const btn = e.target.closest('.lv-filter');
-    if (!btn) return;
-    filters.querySelectorAll('.lv-filter').forEach(b => b.classList.remove('actief'));
-    btn.classList.add('actief');
-    activeCat = btn.dataset.cat || 'alles';
-    applyFilter();
-  });
-})();
-</script>
-
-
+    renderVault();
+  </script>
 </body>
 </html>
