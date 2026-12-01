@@ -76,6 +76,6 @@ const pdfDocuments = [
   tags: ["wiskunde", "1ste_graad"],
   description: "Hoe je alle vaktaal moet gebruiken en spreken van de eerste graad Astroom.",
   toc: ["Inhoud"],
-  fileUrl: "pdfs/wiskunde/Wiskunde_Vaktaal_1eGraad.pdf"
+  fileUrl: "files/wiskunde/Wiskunde_Vaktaal_1eGraad.pdf"
 }
   ];
