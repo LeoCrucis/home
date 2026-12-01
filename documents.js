@@ -40,7 +40,8 @@ const CATEGORY_ICONS = {
   "Financieel & Juridisch": "scale",
   "Educatie & E-books": "graduation-cap",
   "Technische Docs": "cpu",
-  "Leo Crucis Intern": "shield"
+  "Leo Crucis Intern": "shield",
+  "Wiskunde": "shield"
 };
 
 const pdfDocuments = [
