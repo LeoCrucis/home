@@ -63,19 +63,19 @@ const pdfDocuments = [
     ]
   },
   {
-  id: "Wiskunde_Vaktaal_1eGraad",
-  code: "VIVES-011220261306",
+  id: "wiskunde-vaktaal-1egraad",
+  code: "VIVES-01122026",
   title: "Wiskunde Vaktaal 1ste Graad",
-  category: "Wiskunde",   // of een nieuwe naam
-  sizeMB: 0.849,
+  category: "Wiskunde",
+  sizeMB: 0.85,
   pages: 31,
-  date: "01-12-2026",
+  date: "2026-12-01",          // ← YYYY-MM-DD
   version: "v1.0",
   downloads: 0,
   author: "Lander Cocquit",
-  tags: ["wiskunde", "1ste_graad"],
-  description: "Hoe je alle vaktaal moet gebruiken en spreken van de eerste graad Astroom.",
+  tags: ["wiskunde", "1ste_graad", "vaktaal"],
+  description: "Hoe je alle vaktaal moet gebruiken…",
   toc: ["Inhoud"],
-  fileUrl: "files/wiskunde/Wiskunde_Vaktaal_1eGraad.pdf"
-}
-  ];
+  fileUrl: "files/wiskunde/Wiskunde_Vaktaal_1eGraad.pdf"  // ← pad naar de echte PDF
+} 
+];
