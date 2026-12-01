@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Over ons — Leo Crucis</title>
+  <meta name="description" content="Over Leo Crucis: missie, waarden en het documentenarchief.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            'lc-maroon': '#821516',
+            'lc-maroon-dark': '#6b1112',
+            'lc-gold': '#e8b864',
+            'lc-gold-dark': '#c99a45'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-red-100 selection:text-lc-maroon">
+
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 gap-3">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <img src="logo.png" alt="Leo Crucis" class="w-11 h-11 object-contain drop-shadow-sm">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-lg font-bold tracking-tight text-slate-900">Leo <span class="text-lc-maroon">Crucis</span></span>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-red-50 text-lc-maroon border border-red-100">Archief</span>
+            </div>
+            <p class="text-xs text-slate-500 hidden sm:block">Centraal Kennis- & Documentenarchief</p>
+          </div>
+        </a>
+
+        <nav class="flex items-center gap-4 text-sm font-medium">
+          <a href="index.html" class="text-slate-600 hover:text-lc-maroon transition-colors">Archief</a>
+          <a href="over-ons.html" class="text-lc-maroon">Over ons</a>
+          <a href="crucisos.html" class="text-slate-600 hover:text-lc-maroon transition-colors flex items-center gap-1">
+            CrucisOS
+            <span class="text-[10px] font-semibold uppercase tracking-wide bg-lc-gold/20 text-lc-gold-dark px-1.5 py-0.5 rounded">Soon</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero -->
+    <section class="relative overflow-hidden bg-lc-maroon text-white">
+      <div class="absolute inset-0 opacity-20">
+        <div class="absolute -right-20 -top-20 w-96 h-96 rounded-full bg-lc-gold blur-3xl"></div>
+        <div class="absolute left-10 bottom-0 w-64 h-64 rounded-full bg-black/30 blur-2xl"></div>
+      </div>
+      <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 text-center">
+        <img src="logo.png" alt="Leo Crucis wapen" class="w-28 h-28 mx-auto mb-6 object-contain drop-shadow-lg">
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Over Leo Crucis</h1>
+        <p class="text-red-100 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+          Kennis ordenen, documenten bewaren en klaarzetten voor de volgende generatie tools —
+          met zorg, precisie en een helder merk.
+        </p>
+      </div>
+    </section>
+
+    <!-- Content -->
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <h2 class="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-red-50 text-lc-maroon flex items-center justify-center">
+            <i data-lucide="target" class="w-4 h-4"></i>
+          </span>
+          Onze missie
+        </h2>
+        <p class="text-slate-600 leading-relaxed">
+          Leo Crucis bouwt een centraal, betrouwbaar documentenarchief voor professionals, teams en
+          organisaties. We verzamelen, structureren en ontsluiten PDF’s — van juridische sjablonen
+          tot technische handleidingen — zodat jij snel vindt wat je nodig hebt, zonder rommel of
+          verouderde bestanden.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-red-50 text-lc-maroon flex items-center justify-center mb-4">
+            <i data-lucide="shield" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-slate-900 mb-2">Betrouwbaarheid</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Documenten worden gecontroleerd op actualiteit en bruikbaarheid. Geen ruis, wel
+            overzichtelijke categorieën, tags en metadata.
+          </p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-lc-gold/15 text-lc-gold-dark flex items-center justify-center mb-4">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-slate-900 mb-2">Klaar voor de toekomst</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Dit archief is de basis onder <strong>CrucisOS</strong> — ons aankomende platform.
+            Geplande levering: <strong>april 2027</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <h2 class="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-red-50 text-lc-maroon flex items-center justify-center">
+            <i data-lucide="palette" class="w-4 h-4"></i>
+          </span>
+          Merk & identiteit
+        </h2>
+        <p class="text-slate-600 leading-relaxed mb-5">
+          Het wapen van Leo Crucis — leeuw, kruis en kroon — staat voor kracht, integriteit en
+          ambitie. Onze huisstijl gebruikt karmijnrood en goud als kernkleuren, precies zoals in
+          het officiële logo.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-lc-maroon border border-slate-200 shadow-sm"></div>
+            <div>
+              <p class="text-xs font-semibold text-slate-800">Karmijnrood</p>
+              <p class="text-[11px] text-slate-500 font-mono">#821516</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-lc-gold border border-slate-200 shadow-sm"></div>
+            <div>
+              <p class="text-xs font-semibold text-slate-800">Goud</p>
+              <p class="text-[11px] text-slate-500 font-mono">#E8B864</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-slate-900 rounded-2xl p-6 sm:p-8 text-white relative overflow-hidden">
+        <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-lc-gold/10 blur-2xl"></div>
+        <h2 class="text-xl font-bold mb-2 relative">CrucisOS komt eraan</h2>
+        <p class="text-slate-300 text-sm leading-relaxed mb-5 max-w-xl relative">
+          CrucisOS wordt het operationele hart bovenop dit archief: workflows, rechten, zoeken
+          en integraties. Geplande levering: <span class="text-lc-gold font-semibold">april 2027</span>.
+        </p>
+        <a href="crucisos.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-lc-gold text-slate-900 font-semibold text-sm hover:bg-lc-gold-dark transition-colors relative">
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          Meer over CrucisOS
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <img src="logo.png" alt="" class="w-6 h-6 object-contain opacity-80">
+        <span class="font-semibold text-slate-700">Leo Crucis</span>
+        <span>—</span>
+        <span>Documentenarchief</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="hover:text-lc-maroon">Archief</a>
+        <a href="crucisos.html" class="hover:text-lc-maroon">CrucisOS</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>lucide.createIcons();</script>
+</body>
+</html>

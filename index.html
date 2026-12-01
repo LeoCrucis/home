@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leo Crucis — Documentenarchief</title>
+  <meta name="description" content="Leo Crucis centraal kennis- en documentenarchief. Professionele PDF's, sjablonen en handleidingen.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            'lc-maroon': '#821516',
+            'lc-maroon-dark': '#6b1112',
+            'lc-gold': '#e8b864',
+            'lc-gold-dark': '#c99a45',
+            slate: { 850: '#172033', 900: '#0f172a' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .pdf-paper-shadow {
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-red-100 selection:text-lc-maroon">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 gap-3">
+
+        <!-- Logo & merk -->
+        <div class="flex items-center justify-between">
+          <a href="index.html" class="flex items-center gap-3 group">
+            <img src="logo.png" alt="Leo Crucis" class="w-11 h-11 object-contain drop-shadow-sm">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-lg font-bold tracking-tight text-slate-900">Leo <span class="text-lc-maroon">Crucis</span></span>
+                <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-red-50 text-lc-maroon border border-red-100">
+                  Archief
+                </span>
+              </div>
+              <p class="text-xs text-slate-500 hidden sm:block">Centraal Kennis- & Documentenarchief</p>
+            </div>
+          </a>
+
+          <button id="mobileFilterBtn" onclick="toggleMobileSidebar()" class="lg:hidden inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 text-sm font-medium hover:bg-slate-100">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+            <span>Categorieën</span>
+          </button>
+        </div>
+
+        <!-- Zoekbalk -->
+        <div class="flex-1 max-w-2xl">
+          <div class="relative group">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-lc-maroon transition-colors">
+              <i data-lucide="search" class="w-4 h-4"></i>
+            </div>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Zoek op titel, onderwerp, tag (bijv. 'factuur', 'AVG', 'API')..."
+              class="block w-full pl-10 pr-20 py-2.5 bg-slate-100/80 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-lc-maroon/20 focus:border-lc-maroon transition-all"
+            >
+            <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center gap-1">
+              <button id="clearSearchBtn" onclick="clearSearch()" class="hidden p-1 text-slate-400 hover:text-slate-600 rounded-md" title="Zoekopdracht wissen">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+              <kbd class="hidden sm:inline-block px-2 py-0.5 text-[11px] font-medium text-slate-400 bg-white border border-slate-200 rounded-md">/</kbd>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigatie + stats -->
+        <div class="hidden xl:flex items-center gap-5 text-xs text-slate-500 border-l border-slate-200 pl-4">
+          <nav class="flex items-center gap-3 text-sm font-medium">
+            <a href="index.html" class="text-lc-maroon">Archief</a>
+            <a href="over-ons.html" class="text-slate-600 hover:text-lc-maroon transition-colors">Over ons</a>
+            <a href="crucisos.html" class="text-slate-600 hover:text-lc-maroon transition-colors flex items-center gap-1">
+              CrucisOS
+              <span class="text-[10px] font-semibold uppercase tracking-wide bg-lc-gold/20 text-lc-gold-dark px-1.5 py-0.5 rounded">Soon</span>
+            </a>
+          </nav>
+          <div class="border-l border-slate-200 pl-4">
+            <span class="block font-semibold text-slate-800" id="headerTotalCount">— Documenten</span>
+            <span>Direct beschikbaar</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobiele nav -->
+      <nav class="xl:hidden flex items-center gap-4 pb-3 text-sm font-medium border-t border-slate-100 pt-2">
+        <a href="index.html" class="text-lc-maroon">Archief</a>
+        <a href="over-ons.html" class="text-slate-600 hover:text-lc-maroon">Over ons</a>
+        <a href="crucisos.html" class="text-slate-600 hover:text-lc-maroon flex items-center gap-1">
+          CrucisOS
+          <span class="text-[10px] font-semibold uppercase tracking-wide bg-lc-gold/20 text-lc-gold-dark px-1.5 py-0.5 rounded">Soon</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HOOFDCONTAINER -->
+  <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+    <div class="flex flex-col lg:flex-row gap-8">
+
+      <!-- ZIJBALK -->
+      <aside id="sidebar" class="hidden lg:block w-full lg:w-64 shrink-0 space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-2xs">
+          <div class="flex items-center justify-between mb-3 px-2">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Categorieën</h2>
+            <span class="text-xs text-slate-400" id="sidebarActiveBadge">Alle</span>
+          </div>
+          <nav id="categoryList" class="space-y-1" aria-label="Document categorieën"></nav>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-2xs">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Populaire Tags</h2>
+            <button id="resetTagBtn" onclick="selectTag(null)" class="hidden text-xs text-lc-maroon hover:underline font-medium">Wissen</button>
+          </div>
+          <div id="popularTagsContainer" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="bg-lc-maroon rounded-2xl p-5 text-white relative overflow-hidden">
+          <div class="absolute -right-4 -top-4 w-24 h-24 rounded-full bg-lc-gold/10 blur-xl"></div>
+          <div class="flex items-center gap-2.5 mb-2">
+            <div class="p-1.5 rounded-lg bg-white/10 text-lc-gold">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-semibold text-sm">Slimme Bundel Download</h3>
+          </div>
+          <p class="text-xs text-red-100 leading-relaxed mb-3">
+            Vink meerdere documenten aan om ze in één handeling als overzichtelijke verzamel-PDF te downloaden.
+          </p>
+          <button onclick="selectAllVisible()" class="w-full py-2 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-white transition-colors flex items-center justify-center gap-1.5 border border-white/10">
+            <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
+            <span>Selecteer huidige weergave</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- HOOFDCONTENT -->
+      <main class="flex-1 min-w-0">
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-3.5 sm:px-5 mb-6 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none group" title="Selecteer alle zichtbare PDF's">
+              <input type="checkbox" id="masterCheckbox" onchange="toggleMasterSelect(this.checked)" class="w-4 h-4 rounded border-slate-300 text-lc-maroon focus:ring-lc-maroon cursor-pointer">
+              <span class="text-xs font-medium text-slate-500 group-hover:text-slate-800">Alles</span>
+            </label>
+            <div class="h-4 w-px bg-slate-200"></div>
+            <p class="text-sm text-slate-600">
+              <span id="resultCount" class="font-bold text-slate-900">0</span> bestanden gevonden
+              <span id="activeFilterLabel" class="text-slate-400 text-xs ml-1"></span>
+            </p>
+          </div>
+
+          <div class="flex items-center justify-between sm:justify-end gap-3">
+            <div class="flex items-center gap-2">
+              <label for="sortSelect" class="text-xs font-medium text-slate-500 hidden md:inline">Sorteren:</label>
+              <div class="relative">
+                <select id="sortSelect" onchange="handleSortChange(this.value)" class="appearance-none bg-slate-50 border border-slate-200 text-slate-700 text-xs font-medium rounded-xl pl-3 pr-8 py-2 focus:outline-none focus:ring-2 focus:ring-lc-maroon/20 focus:border-lc-maroon cursor-pointer">
+                  <option value="popular">Meest gedownload</option>
+                  <option value="newest">Nieuwste eerst</option>
+                  <option value="title-asc">Titel (A - Z)</option>
+                  <option value="size-desc">Grootte (Groot - Klein)</option>
+                  <option value="size-asc">Grootte (Klein - Groot)</option>
+                  <option value="pages-desc">Meeste pagina's</option>
+                </select>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              </div>
+            </div>
+
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200/80" role="group" aria-label="Weergave wisselen">
+              <button id="viewGridBtn" onclick="setViewMode('grid')" class="p-1.5 rounded-lg bg-white text-slate-900 shadow-2xs transition-all" title="Rasterweergave">
+                <i data-lucide="layout-grid" class="w-4 h-4"></i>
+              </button>
+              <button id="viewListBtn" onclick="setViewMode('list')" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition-all" title="Compacte lijstweergave">
+                <i data-lucide="list" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center">
+          <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="file-search" class="w-7 h-7"></i>
+          </div>
+          <h3 class="text-base font-semibold text-slate-900 mb-1">Geen PDF-documenten gevonden</h3>
+          <p class="text-sm text-slate-500 max-w-md mx-auto mb-5">
+            We konden geen bestanden vinden die overeenkomen met je huidige zoekopdracht of filterselectie.
+          </p>
+          <button onclick="resetAllFilters()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-lc-maroon text-white text-sm font-medium hover:bg-lc-maroon-dark transition-colors">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span>Alle filters herstellen</span>
+          </button>
+        </div>
+
+        <div id="gridContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+
+        <div id="listContainer" class="hidden bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 bg-slate-50/80 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  <th class="py-3.5 pl-4 pr-2 w-10"><span class="sr-only">Selecteer</span></th>
+                  <th class="py-3.5 px-3">Document</th>
+                  <th class="py-3.5 px-3 hidden sm:table-cell">Categorie</th>
+                  <th class="py-3.5 px-3 hidden md:table-cell">Pagina's</th>
+                  <th class="py-3.5 px-3">Grootte</th>
+                  <th class="py-3.5 px-3 hidden xl:table-cell">Datum</th>
+                  <th class="py-3.5 pl-3 pr-4 text-right">Acties</th>
+                </tr>
+              </thead>
+              <tbody id="listTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- BULK ACTIEBALK -->
+  <div id="bulkActionBar" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-2xl transition-all duration-300 translate-y-28 opacity-0 pointer-events-none">
+    <div class="bg-slate-900 text-white rounded-2xl shadow-2xl border border-slate-700/80 px-4 py-3.5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="flex items-center justify-center w-8 h-8 rounded-xl bg-lc-maroon text-white font-bold text-sm shadow-sm" id="selectedCountBadge">0</span>
+        <div>
+          <p class="text-sm font-semibold leading-tight" id="selectedCountText">0 bestanden geselecteerd</p>
+          <p class="text-xs text-slate-400" id="selectedTotalSize">Totale omvang: 0.0 MB</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+        <button onclick="clearSelection()" class="px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-white/10 transition-colors">
+          Deselecteren
+        </button>
+        <button onclick="downloadSelectedBundle()" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-lc-maroon hover:bg-lc-maroon-dark text-white text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span>Download Bundel (.PDF)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PREVIEW MODAL -->
+  <div id="previewModal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity" onclick="closePreviewModal()"></div>
+    <div class="fixed inset-0 z-10 overflow-y-auto p-3 sm:p-6 flex items-center justify-center">
+      <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl overflow-hidden flex flex-col max-h-[90vh]">
+
+        <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/70">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-lg bg-red-50 border border-red-100 text-lc-maroon flex items-center justify-center shrink-0 font-bold text-xs">PDF</div>
+            <div class="min-w-0">
+              <h3 id="modalTitle" class="text-base font-bold text-slate-900 truncate">Document Titel</h3>
+              <p id="modalSubtitle" class="text-xs text-slate-500 truncate">Categorie • Versie 1.0</p>
+            </div>
+          </div>
+          <button onclick="closePreviewModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors" title="Sluiten (Esc)">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-7 bg-slate-100/90 p-5 sm:p-7 flex flex-col items-center justify-start border-b lg:border-b-0 lg:border-r border-slate-200">
+            <div class="w-full max-w-md bg-white rounded-lg border border-slate-200/90 pdf-paper-shadow p-6 sm:p-8 text-slate-800 relative">
+              <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-5">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Leo Crucis Archief Exemplaar</span>
+                <span id="previewDocCode" class="text-[10px] font-mono bg-slate-100 text-slate-600 px-2 py-0.5 rounded">DOC-001</span>
+              </div>
+              <div class="mb-6">
+                <span id="previewCategoryPill" class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-red-50 text-lc-maroon mb-2.5">Categorie</span>
+                <h4 id="previewPageTitle" class="text-xl font-bold text-slate-900 leading-snug mb-2">Titel van het document</h4>
+                <p id="previewPageDesc" class="text-xs text-slate-500 leading-relaxed">Korte samenvatting van het document.</p>
+              </div>
+              <div class="bg-slate-50 rounded-lg p-4 border border-slate-100 mb-6">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">Inhoudsopgave (Fragment)</p>
+                <ul id="previewTocList" class="space-y-2 text-xs text-slate-700"></ul>
+              </div>
+              <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-400">
+                <span id="previewAuthor">Auteur: Leo Crucis</span>
+                <span>Pagina 1 van <span id="previewTotalPages">12</span></span>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-3 flex items-center gap-1.5">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              <span>Voorvertoning van voorblad & inhoudsopgave</span>
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 p-5 sm:p-6 flex flex-col justify-between bg-white">
+            <div class="space-y-5">
+              <div>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Over dit document</h4>
+                <p id="modalFullDesc" class="text-sm text-slate-600 leading-relaxed">Volledige beschrijving.</p>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/70 space-y-2.5 text-xs">
+                <div class="flex justify-between py-1 border-b border-slate-200/60">
+                  <span class="text-slate-500">Bestandsformaat</span>
+                  <span class="font-semibold text-slate-800">PDF (Doorzoekbaar)</span>
+                </div>
+                <div class="flex justify-between py-1 border-b border-slate-200/60">
+                  <span class="text-slate-500">Bestandsgrootte</span>
+                  <span id="modalSize" class="font-semibold text-slate-800">2.4 MB</span>
+                </div>
+                <div class="flex justify-between py-1 border-b border-slate-200/60">
+                  <span class="text-slate-500">Aantal pagina's</span>
+                  <span id="modalPages" class="font-semibold text-slate-800">18 pagina's</span>
+                </div>
+                <div class="flex justify-between py-1 border-b border-slate-200/60">
+                  <span class="text-slate-500">Laatst bijgewerkt</span>
+                  <span id="modalDate" class="font-semibold text-slate-800">14 okt 2026</span>
+                </div>
+                <div class="flex justify-between py-1 border-b border-slate-200/60">
+                  <span class="text-slate-500">Versie</span>
+                  <span id="modalVersion" class="font-mono font-semibold text-slate-800">v2.4</span>
+                </div>
+                <div class="flex justify-between py-1">
+                  <span class="text-slate-500">Aantal downloads</span>
+                  <span id="modalDownloads" class="font-semibold text-slate-800">1.420x</span>
+                </div>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Trefwoorden</h4>
+                <div id="modalTags" class="flex flex-wrap gap-1.5"></div>
+              </div>
+            </div>
+
+            <div class="pt-6 mt-6 border-t border-slate-100 space-y-2.5">
+              <button id="modalDownloadBtn" class="w-full py-3 px-4 rounded-xl bg-lc-maroon hover:bg-lc-maroon-dark text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>Download PDF Bestand</span>
+              </button>
+              <button id="modalToggleSelectBtn" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-medium text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                <span>Toevoegen aan bulkselectie</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <img src="logo.png" alt="" class="w-6 h-6 object-contain opacity-80">
+        <span class="font-semibold text-slate-700">Leo Crucis</span>
+        <span>—</span>
+        <span>Openbaar Digitaal PDF Archief & Documentenbank</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="over-ons.html" class="hover:text-lc-maroon">Over ons</a>
+        <a href="crucisos.html" class="hover:text-lc-maroon">CrucisOS</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="documents.js"></script>
+  <script src="app.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>
