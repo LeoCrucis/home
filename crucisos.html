@@ -28,10 +28,11 @@
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-red-100 selection:text-lc-maroon">
 
+  <!-- HEADER (identiek op alle pagina's) -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 gap-3">
-        <a href="index.html" class="flex items-center gap-3 group">
+      <div class="flex items-center justify-between py-3.5 gap-4">
+        <a href="index.html" class="flex items-center gap-3 group shrink-0">
           <img src="logo.png" alt="Leo Crucis" class="w-11 h-11 object-contain drop-shadow-sm">
           <div>
             <div class="flex items-center gap-2">
@@ -42,10 +43,10 @@
           </div>
         </a>
 
-        <nav class="flex items-center gap-4 text-sm font-medium">
+        <nav class="flex items-center gap-4 sm:gap-5 text-sm font-medium">
           <a href="index.html" class="text-slate-600 hover:text-lc-maroon transition-colors">Archief</a>
           <a href="over-ons.html" class="text-slate-600 hover:text-lc-maroon transition-colors">Over ons</a>
-          <a href="crucisos.html" class="text-lc-maroon flex items-center gap-1">
+          <a href="crucisos.html" class="text-lc-maroon flex items-center gap-1.5">
             CrucisOS
             <span class="text-[10px] font-semibold uppercase tracking-wide bg-lc-gold/20 text-lc-gold-dark px-1.5 py-0.5 rounded">Soon</span>
           </a>
@@ -74,54 +75,12 @@
           Geplande levering: <strong class="text-slate-800">april 2027</strong>
         </p>
 
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 text-left space-y-5">
-          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-400">Wat komt eraan</h2>
-          <ul class="space-y-4">
-            <li class="flex gap-3">
-              <span class="mt-0.5 w-8 h-8 rounded-lg bg-red-50 text-lc-maroon flex items-center justify-center shrink-0">
-                <i data-lucide="folders" class="w-4 h-4"></i>
-              </span>
-              <div>
-                <p class="font-semibold text-slate-900 text-sm">Slimme documentworkflows</p>
-                <p class="text-xs text-slate-500">Versiebeheer, goedkeuringen en automatische archivering gekoppeld aan dit archief.</p>
-              </div>
-            </li>
-            <li class="flex gap-3">
-              <span class="mt-0.5 w-8 h-8 rounded-lg bg-red-50 text-lc-maroon flex items-center justify-center shrink-0">
-                <i data-lucide="users" class="w-4 h-4"></i>
-              </span>
-              <div>
-                <p class="font-semibold text-slate-900 text-sm">Rechten & teams</p>
-                <p class="text-xs text-slate-500">Rolgebaseerde toegang, gedeelde collecties en auditlogs.</p>
-              </div>
-            </li>
-            <li class="flex gap-3">
-              <span class="mt-0.5 w-8 h-8 rounded-lg bg-red-50 text-lc-maroon flex items-center justify-center shrink-0">
-                <i data-lucide="search" class="w-4 h-4"></i>
-              </span>
-              <div>
-                <p class="font-semibold text-slate-900 text-sm">Diep zoeken</p>
-                <p class="text-xs text-slate-500">Full-text in PDF’s, metadata-filters en opgeslagen zoekopdrachten.</p>
-              </div>
-            </li>
-            <li class="flex gap-3">
-              <span class="mt-0.5 w-8 h-8 rounded-lg bg-lc-gold/15 text-lc-gold-dark flex items-center justify-center shrink-0">
-                <i data-lucide="plug" class="w-4 h-4"></i>
-              </span>
-              <div>
-                <p class="font-semibold text-slate-900 text-sm">Integraties</p>
-                <p class="text-xs text-slate-500">API’s, webhooks en koppelingen met bestaande tools — vanaf de eerste release.</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-
-        <p class="mt-8 text-sm text-slate-500">
+        <p class="text-sm text-slate-500 mb-8">
           In de tussentijd kun je alvast gebruikmaken van het
           <a href="index.html" class="text-lc-maroon font-medium hover:underline">openbare documentenarchief</a>.
         </p>
 
-        <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
           <a href="index.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-lc-maroon hover:bg-lc-maroon-dark text-white text-sm font-semibold transition-colors">
             <i data-lucide="library" class="w-4 h-4"></i>
             Naar het archief

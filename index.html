@@ -38,79 +38,58 @@
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-red-100 selection:text-lc-maroon">
 
-  <!-- HEADER -->
+  <!-- HEADER (identiek logo+nav op alle pagina's; zoekbalk alleen hier) -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 gap-3">
-
-        <!-- Logo & merk -->
-        <div class="flex items-center justify-between">
-          <a href="index.html" class="flex items-center gap-3 group">
-            <img src="logo.png" alt="Leo Crucis" class="w-11 h-11 object-contain drop-shadow-sm">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-lg font-bold tracking-tight text-slate-900">Leo <span class="text-lc-maroon">Crucis</span></span>
-                <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-red-50 text-lc-maroon border border-red-100">
-                  Archief
-                </span>
-              </div>
-              <p class="text-xs text-slate-500 hidden sm:block">Centraal Kennis- & Documentenarchief</p>
+      <!-- Rij 1: logo + navigatie (zelfde structuur als over-ons & crucisos) -->
+      <div class="flex items-center justify-between py-3.5 gap-4">
+        <a href="index.html" class="flex items-center gap-3 group shrink-0">
+          <img src="logo.png" alt="Leo Crucis" class="w-11 h-11 object-contain drop-shadow-sm">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-lg font-bold tracking-tight text-slate-900">Leo <span class="text-lc-maroon">Crucis</span></span>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-red-50 text-lc-maroon border border-red-100">Archief</span>
             </div>
-          </a>
-
-          <button id="mobileFilterBtn" onclick="toggleMobileSidebar()" class="lg:hidden inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 text-sm font-medium hover:bg-slate-100">
-            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
-            <span>Categorieën</span>
-          </button>
-        </div>
-
-        <!-- Zoekbalk -->
-        <div class="flex-1 max-w-2xl">
-          <div class="relative group">
-            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-lc-maroon transition-colors">
-              <i data-lucide="search" class="w-4 h-4"></i>
-            </div>
-            <input
-              type="text"
-              id="searchInput"
-              placeholder="Zoek op titel, onderwerp, tag (bijv. 'factuur', 'AVG', 'API')..."
-              class="block w-full pl-10 pr-20 py-2.5 bg-slate-100/80 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-lc-maroon/20 focus:border-lc-maroon transition-all"
-            >
-            <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center gap-1">
-              <button id="clearSearchBtn" onclick="clearSearch()" class="hidden p-1 text-slate-400 hover:text-slate-600 rounded-md" title="Zoekopdracht wissen">
-                <i data-lucide="x" class="w-4 h-4"></i>
-              </button>
-              <kbd class="hidden sm:inline-block px-2 py-0.5 text-[11px] font-medium text-slate-400 bg-white border border-slate-200 rounded-md">/</kbd>
-            </div>
+            <p class="text-xs text-slate-500 hidden sm:block">Centraal Kennis- & Documentenarchief</p>
           </div>
-        </div>
+        </a>
 
-        <!-- Navigatie + stats -->
-        <div class="hidden xl:flex items-center gap-5 text-xs text-slate-500 border-l border-slate-200 pl-4">
-          <nav class="flex items-center gap-3 text-sm font-medium">
+        <div class="flex items-center gap-3 sm:gap-5">
+          <nav class="flex items-center gap-4 sm:gap-5 text-sm font-medium">
             <a href="index.html" class="text-lc-maroon">Archief</a>
             <a href="over-ons.html" class="text-slate-600 hover:text-lc-maroon transition-colors">Over ons</a>
-            <a href="crucisos.html" class="text-slate-600 hover:text-lc-maroon transition-colors flex items-center gap-1">
+            <a href="crucisos.html" class="text-slate-600 hover:text-lc-maroon transition-colors flex items-center gap-1.5">
               CrucisOS
               <span class="text-[10px] font-semibold uppercase tracking-wide bg-lc-gold/20 text-lc-gold-dark px-1.5 py-0.5 rounded">Soon</span>
             </a>
           </nav>
-          <div class="border-l border-slate-200 pl-4">
-            <span class="block font-semibold text-slate-800" id="headerTotalCount">— Documenten</span>
-            <span>Direct beschikbaar</span>
-          </div>
+          <button id="mobileFilterBtn" onclick="toggleMobileSidebar()" class="lg:hidden inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 text-sm font-medium hover:bg-slate-100">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+            <span class="hidden xs:inline">Categorieën</span>
+          </button>
         </div>
       </div>
 
-      <!-- Mobiele nav -->
-      <nav class="xl:hidden flex items-center gap-4 pb-3 text-sm font-medium border-t border-slate-100 pt-2">
-        <a href="index.html" class="text-lc-maroon">Archief</a>
-        <a href="over-ons.html" class="text-slate-600 hover:text-lc-maroon">Over ons</a>
-        <a href="crucisos.html" class="text-slate-600 hover:text-lc-maroon flex items-center gap-1">
-          CrucisOS
-          <span class="text-[10px] font-semibold uppercase tracking-wide bg-lc-gold/20 text-lc-gold-dark px-1.5 py-0.5 rounded">Soon</span>
-        </a>
-      </nav>
+      <!-- Rij 2: zoekbalk (alleen op archief) -->
+      <div class="pb-3.5">
+        <div class="relative group max-w-2xl">
+          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-lc-maroon transition-colors">
+            <i data-lucide="search" class="w-4 h-4"></i>
+          </div>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Zoek op titel, onderwerp, tag (bijv. 'factuur', 'AVG', 'API')..."
+            class="block w-full pl-10 pr-20 py-2.5 bg-slate-100/80 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-lc-maroon/20 focus:border-lc-maroon transition-all"
+          >
+          <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center gap-1">
+            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden p-1 text-slate-400 hover:text-slate-600 rounded-md" title="Zoekopdracht wissen">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <kbd class="hidden sm:inline-block px-2 py-0.5 text-[11px] font-medium text-slate-400 bg-white border border-slate-200 rounded-md">/</kbd>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 

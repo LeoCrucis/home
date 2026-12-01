@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Over ons — Leo Crucis</title>
-  <meta name="description" content="Over Leo Crucis: missie, waarden en het documentenarchief.">
+  <meta name="description" content="Over Leo Crucis: wie we zijn, waar we voor staan, en waarom alles gratis is.">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,10 +28,11 @@
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-red-100 selection:text-lc-maroon">
 
+  <!-- HEADER (identiek op alle pagina's) -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 gap-3">
-        <a href="index.html" class="flex items-center gap-3 group">
+      <div class="flex items-center justify-between py-3.5 gap-4">
+        <a href="index.html" class="flex items-center gap-3 group shrink-0">
           <img src="logo.png" alt="Leo Crucis" class="w-11 h-11 object-contain drop-shadow-sm">
           <div>
             <div class="flex items-center gap-2">
@@ -42,10 +43,10 @@
           </div>
         </a>
 
-        <nav class="flex items-center gap-4 text-sm font-medium">
+        <nav class="flex items-center gap-4 sm:gap-5 text-sm font-medium">
           <a href="index.html" class="text-slate-600 hover:text-lc-maroon transition-colors">Archief</a>
           <a href="over-ons.html" class="text-lc-maroon">Over ons</a>
-          <a href="crucisos.html" class="text-slate-600 hover:text-lc-maroon transition-colors flex items-center gap-1">
+          <a href="crucisos.html" class="text-slate-600 hover:text-lc-maroon transition-colors flex items-center gap-1.5">
             CrucisOS
             <span class="text-[10px] font-semibold uppercase tracking-wide bg-lc-gold/20 text-lc-gold-dark px-1.5 py-0.5 rounded">Soon</span>
           </a>
@@ -65,52 +66,158 @@
         <img src="logo.png" alt="Leo Crucis wapen" class="w-28 h-28 mx-auto mb-6 object-contain drop-shadow-lg">
         <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Over Leo Crucis</h1>
         <p class="text-red-100 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-          Kennis ordenen, documenten bewaren en klaarzetten voor de volgende generatie tools —
-          met zorg, precisie en een helder merk.
+          Leeuw van het Kruis — scherpe leeuwen voor Christus, beter dan slapende leeuwen.
         </p>
       </div>
     </section>
 
     <!-- Content -->
-    <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
+
+      <!-- Wat we zijn -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <h2 class="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-red-50 text-lc-maroon flex items-center justify-center">
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+          </span>
+          Wat Leo Crucis is
+        </h2>
+        <p class="text-slate-600 leading-relaxed mb-4">
+          Leo Crucis is een uitgever van documenten en een bouwer van offline hulpmiddelen.
+          Wij maken cursussen, handboeken, theologische teksten en ander leermateriaal.
+          Daarnaast bouwen we aan een offline platform waarop men onder meer de Bijbel kan lezen,
+          een rekenmachine kan gebruiken en een woordenboek kan raadplegen.
+        </p>
+        <p class="text-slate-600 leading-relaxed">
+          Leo Crucis is Rooms-katholiek van oorsprong en van hart. Tegelijk willen wij niemand
+          wegjagen. Het materiaal is er voor wie het kan gebruiken. Wij leggen geen geloofstest
+          op aan de lezer.
+        </p>
+      </div>
+
+      <!-- De naam -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <h2 class="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-red-50 text-lc-maroon flex items-center justify-center">
+            <i data-lucide="shield" class="w-4 h-4"></i>
+          </span>
+          De naam Leo Crucis
+        </h2>
+        <p class="text-slate-600 leading-relaxed mb-4">
+          <strong>Leo Crucis</strong> betekent <em>Leeuw van het Kruis</em>. De leeuw is een oud
+          symbool van kracht, waakzaamheid en koninklijke waardigheid — in de christelijke traditie
+          herinnert hij aan de Leeuw van Juda. Het Kruis is het centrum van het geloof: Christus
+          zelf, die overwon door zich over te geven.
+        </p>
+        <p class="text-slate-600 leading-relaxed">
+          Een leeuw voor Christus zijn betekent niet luid schreeuwen. Het betekent wakker blijven,
+          opkomen voor wie zwak is en voor de waarheid — en dat alleen met een <strong>scherp brein</strong>.
+          De naam ontstond in Brugge; het logo is geïnspireerd op de Brugse leeuw. Brugge is de
+          oorsprong, niet de grens.
+        </p>
+      </div>
+
+      <!-- Kern: gratis -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <h2 class="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-red-50 text-lc-maroon flex items-center justify-center">
+            <i data-lucide="gift" class="w-4 h-4"></i>
+          </span>
+          De kern: gratis
+        </h2>
+        <p class="text-slate-600 leading-relaxed mb-4">
+          Alles wat Leo Crucis maakt, is gratis. Dit is geen marketingtruc en geen tijdelijke actie.
+          Het is een principieel standpunt. Goede vorming en betrouwbare informatie mogen niet
+          achter een betaalmuur verdwijnen. Wie wil leren, moet kunnen leren.
+        </p>
+        <p class="text-slate-600 leading-relaxed mb-4">
+          Donaties zijn welkom — ze helpen om verder te kunnen werken — maar ze zijn nooit een
+          voorwaarde. Wie niets kan of wil geven, krijgt precies hetzelfde als wie wel geeft.
+        </p>
+        <div class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-lc-maroon font-medium">
+          Leo Crucis mag nooit een uitgeverij worden die geld vraagt voor informatie. Dat is de enige absolute grens.
+        </div>
+      </div>
+
+      <!-- Houding -->
+      <div class="grid sm:grid-cols-3 gap-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-red-50 text-lc-maroon flex items-center justify-center mb-3">
+            <i data-lucide="brain" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-slate-900 mb-2">Scherpe leeuwen</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Helder denken, zorgvuldig schrijven, nuchter oordelen. Geen slapende of luidruchtige
+            leeuwen — wel scherpte en trouw aan wat goed en waar is.
+          </p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-red-50 text-lc-maroon flex items-center justify-center mb-3">
+            <i data-lucide="heart" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-slate-900 mb-2">Nederigheid</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Wij claimen geen autoriteit. Wij kunnen fouten maken. Wie fouten vindt, mag ze melden.
+            Wij geven met liefde — dat is de enige echte reden om dit werk te doen.
+          </p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-lc-gold/15 text-lc-gold-dark flex items-center justify-center mb-3">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-slate-900 mb-2">Schoonheid</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Documenten en platform moeten verzorgd uitzien. Zorg voor de vorm zegt iets over zorg
+            voor de inhoud — zonder dat schoonheid een dekmantel wordt voor zwakke inhoud.
+          </p>
+        </div>
+      </div>
+
+      <!-- Korte geschiedenis -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <h2 class="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-red-50 text-lc-maroon flex items-center justify-center">
+            <i data-lucide="history" class="w-4 h-4"></i>
+          </span>
+          Waar we vandaan komen
+        </h2>
+        <p class="text-slate-600 leading-relaxed mb-4">
+          Leo Crucis begon in 2025 als de Orde van Christus Brugge, groeide uit tot de
+          Oecumenische Orde van Christus, en werd begin september 2026 omgevormd tot Leo Crucis:
+          een uitgeverij en vormingsinitiatief met meer ruimte om te werken en te publiceren.
+        </p>
+        <p class="text-slate-600 leading-relaxed">
+          Die vrijheid betekent onder meer dat wij duidelijk Rooms-katholiek materiaal mogen
+          maken, ook over andere onderwerpen mogen schrijven (geschiedenis, techniek, wetenschap, …),
+          en dat iedereen het materiaal mag gebruiken, ongeacht geloofsovertuiging.
+        </p>
+      </div>
+
+      <!-- Succes -->
       <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
         <h2 class="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
           <span class="w-8 h-8 rounded-lg bg-red-50 text-lc-maroon flex items-center justify-center">
             <i data-lucide="target" class="w-4 h-4"></i>
           </span>
-          Onze missie
+          Wat succes is
         </h2>
         <p class="text-slate-600 leading-relaxed">
-          Leo Crucis bouwt een centraal, betrouwbaar documentenarchief voor professionals, teams en
-          organisaties. We verzamelen, structureren en ontsluiten PDF’s — van juridische sjablonen
-          tot technische handleidingen — zodat jij snel vindt wat je nodig hebt, zonder rommel of
-          verouderde bestanden.
+          Succes is niet te meten in verkoopcijfers, volgers of downloads. Succes is bereikt wanneer
+          één mens hulp heeft gekregen door iets wat wij gemaakt hebben: wanneer één ouder het
+          geloof beter kan doorgeven, wanneer één leerling iets begrijpt dat hij eerder niet
+          begreep, wanneer één iemand de Bijbel oppakt omdat hij hem offline kan lezen.
         </p>
       </div>
 
-      <div class="grid sm:grid-cols-2 gap-6">
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-          <div class="w-10 h-10 rounded-xl bg-red-50 text-lc-maroon flex items-center justify-center mb-4">
-            <i data-lucide="shield" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-bold text-slate-900 mb-2">Betrouwbaarheid</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Documenten worden gecontroleerd op actualiteit en bruikbaarheid. Geen ruis, wel
-            overzichtelijke categorieën, tags en metadata.
-          </p>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-          <div class="w-10 h-10 rounded-xl bg-lc-gold/15 text-lc-gold-dark flex items-center justify-center mb-4">
-            <i data-lucide="sparkles" class="w-5 h-5"></i>
-          </div>
-          <h3 class="font-bold text-slate-900 mb-2">Klaar voor de toekomst</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Dit archief is de basis onder <strong>CrucisOS</strong> — ons aankomende platform.
-            Geplande levering: <strong>april 2027</strong>.
-          </p>
-        </div>
+      <!-- Citaat -->
+      <div class="rounded-2xl border-2 border-lc-maroon/20 bg-red-50/50 px-6 py-5 text-center">
+        <p class="text-lg sm:text-xl font-semibold text-lc-maroon tracking-tight">
+          “Scherpe leeuwen voor Christus zijn beter dan slapende leeuwen.”
+        </p>
+        <p class="mt-2 text-sm text-slate-500">— Leo Crucis · Brugge</p>
       </div>
 
+      <!-- Merkkleuren -->
       <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
         <h2 class="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
           <span class="w-8 h-8 rounded-lg bg-red-50 text-lc-maroon flex items-center justify-center">
@@ -119,9 +226,8 @@
           Merk & identiteit
         </h2>
         <p class="text-slate-600 leading-relaxed mb-5">
-          Het wapen van Leo Crucis — leeuw, kruis en kroon — staat voor kracht, integriteit en
-          ambitie. Onze huisstijl gebruikt karmijnrood en goud als kernkleuren, precies zoals in
-          het officiële logo.
+          Het wapen — leeuw, kruis en kroon — staat voor kracht onder Christus, de enige Koning.
+          Onze huisstijl gebruikt karmijnrood en goud als kernkleuren.
         </p>
         <div class="flex flex-wrap gap-4">
           <div class="flex items-center gap-3">
@@ -141,18 +247,6 @@
         </div>
       </div>
 
-      <div class="bg-slate-900 rounded-2xl p-6 sm:p-8 text-white relative overflow-hidden">
-        <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-lc-gold/10 blur-2xl"></div>
-        <h2 class="text-xl font-bold mb-2 relative">CrucisOS komt eraan</h2>
-        <p class="text-slate-300 text-sm leading-relaxed mb-5 max-w-xl relative">
-          CrucisOS wordt het operationele hart bovenop dit archief: workflows, rechten, zoeken
-          en integraties. Geplande levering: <span class="text-lc-gold font-semibold">april 2027</span>.
-        </p>
-        <a href="crucisos.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-lc-gold text-slate-900 font-semibold text-sm hover:bg-lc-gold-dark transition-colors relative">
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          Meer over CrucisOS
-        </a>
-      </div>
     </section>
   </main>
 
