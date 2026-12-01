@@ -1,0 +1,330 @@
+/* Leo Crucis - Basis stylesheet */
+:root {
+  --rood: #6b1e2a;
+  --rood-donker: #4a1520;
+  --rood-licht: #8b2e3c;
+  --goud: #c9a227;
+  --creme: #f8f1e9;
+  --tekst: #2c1810;
+  --grijs: #5a4a42;
+  --wit: #ffffff;
+  --schaduw: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Georgia", "Times New Roman", serif;
+  background-color: var(--creme);
+  color: var(--tekst);
+  line-height: 1.65;
+  min-height: 100vh;
+}
+
+/* Header */
+header {
+  background: linear-gradient(135deg, var(--rood-donker), var(--rood));
+  color: var(--wit);
+  padding: 1.2rem 0;
+  border-bottom: 4px solid var(--goud);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--schaduw);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+  color: var(--wit);
+}
+
+.logo-shield {
+  width: 52px;
+  height: 60px;
+  background: var(--goud);
+  clip-path: polygon(50% 0%, 100% 15%, 100% 70%, 50% 100%, 0% 70%, 0% 15%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  color: var(--rood-donker);
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.logo-text h1 {
+  font-size: 1.55rem;
+  font-weight: normal;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+}
+
+.logo-text span {
+  font-size: 0.85rem;
+  opacity: 0.85;
+  display: block;
+  font-style: italic;
+}
+
+/* Navigatie */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--wit);
+  text-decoration: none;
+  padding: 0.45rem 0.9rem;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  transition: background 0.2s;
+}
+
+nav a:hover,
+nav a.active {
+  background: rgba(255,255,255,0.15);
+}
+
+/* Main content */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding: 2rem 1rem;
+  background: var(--wit);
+  border-radius: 8px;
+  box-shadow: var(--schaduw);
+  border-top: 5px solid var(--rood);
+}
+
+.hero h2 {
+  font-size: 1.9rem;
+  color: var(--rood);
+  margin-bottom: 0.8rem;
+  font-weight: normal;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  color: var(--grijs);
+  max-width: 700px;
+  margin: 0 auto 1.5rem;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--rood);
+  color: var(--wit);
+  padding: 0.75rem 1.6rem;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: background 0.2s, transform 0.15s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--rood-donker);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--rood);
+  color: var(--rood);
+  margin-left: 0.6rem;
+}
+
+.btn-outline:hover {
+  background: var(--rood);
+  color: var(--wit);
+}
+
+/* Secties */
+section {
+  margin-bottom: 3rem;
+}
+
+section h2 {
+  font-size: 1.5rem;
+  color: var(--rood);
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--goud);
+  font-weight: normal;
+}
+
+section h3 {
+  font-size: 1.2rem;
+  color: var(--rood-donker);
+  margin: 1.5rem 0 0.7rem;
+}
+
+/* Kaarten / Downloads */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.4rem;
+}
+
+.card {
+  background: var(--wit);
+  border-radius: 8px;
+  padding: 1.4rem;
+  box-shadow: var(--schaduw);
+  border-left: 5px solid var(--rood);
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.card h3 {
+  margin-top: 0;
+  font-size: 1.15rem;
+  color: var(--rood);
+}
+
+.card p {
+  font-size: 0.95rem;
+  color: var(--grijs);
+  margin: 0.6rem 0 1rem;
+}
+
+.card .meta {
+  font-size: 0.85rem;
+  color: #888;
+  margin-bottom: 1rem;
+}
+
+.download-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--rood);
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.download-link:hover {
+  text-decoration: underline;
+}
+
+/* Quote */
+.quote {
+  background: var(--wit);
+  border-left: 5px solid var(--goud);
+  padding: 1.3rem 1.6rem;
+  margin: 2rem 0;
+  font-style: italic;
+  color: var(--grijs);
+  box-shadow: var(--schaduw);
+}
+
+.quote cite {
+  display: block;
+  margin-top: 0.7rem;
+  font-style: normal;
+  font-size: 0.9rem;
+  color: var(--rood);
+}
+
+/* Over / tekstblokken */
+.text-block {
+  background: var(--wit);
+  padding: 1.8rem;
+  border-radius: 8px;
+  box-shadow: var(--schaduw);
+  margin-bottom: 1.5rem;
+}
+
+.text-block p {
+  margin-bottom: 1rem;
+}
+
+.text-block p:last-child {
+  margin-bottom: 0;
+}
+
+/* Footer */
+footer {
+  background: var(--rood-donker);
+  color: var(--wit);
+  text-align: center;
+  padding: 2rem 1.5rem;
+  font-size: 0.9rem;
+  margin-top: auto;
+}
+
+footer a {
+  color: var(--goud);
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  nav ul {
+    width: 100%;
+  }
+
+  .hero h2 {
+    font-size: 1.5rem;
+  }
+
+  .btn-outline {
+    margin-left: 0;
+    margin-top: 0.6rem;
+  }
+}
+
+/* Hulpklassen */
+.center {
+  text-align: center;
+}
+
+.mt-1 { margin-top: 1rem; }
+.mt-2 { margin-top: 2rem; }
