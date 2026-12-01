@@ -1,101 +1,510 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Leo Crucis – Gratis christelijk leermateriaal</title>
-  <meta name="description" content="Leo Crucis biedt stevig, toegankelijk en volledig gratis leermateriaal dat verstand én geloof ernstig neemt.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Leo Crucis — Leeuw van het Kruis</title>
+  <meta name="description" content="Stevig, toegankelijk en volledig gratis leermateriaal dat het verstand én het geloof ernstig neemt. Brugge, 2025.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="img/logo.svg" type="image/png">
 </head>
 <body>
-
-  <header>
-    <div class="header-inner">
-      <a href="index.html" class="logo-area">
-        <div class="logo-shield">†</div>
-        <div class="logo-text">
-          <h1>Leo Crucis</h1>
-          <span>Leeuw van het Kruis</span>
-        </div>
-      </a>
-      <nav>
-        <ul>
-          <li><a href="index.html" class="active">Home</a></li>
-          <li><a href="downloads.html">Downloads</a></li>
-          <li><a href="over.html">Over ons</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <h2>Stevig. Toegankelijk. Gratis.</h2>
-      <p>
-        Leo Crucis maakt leermateriaal dat het verstand én het geloof ernstig neemt.
-        Geen reclame, geen betaalmuren — alleen zorgvuldig gemaakt materiaal dat vrij beschikbaar is.
-      </p>
-      <a href="downloads.html" class="btn">Bekijk alle downloads</a>
-      <a href="over.html" class="btn btn-outline">Over Leo Crucis</a>
-    </section>
-
-    <div class="quote">
-      “Scherpe leeuwen voor Christus zijn beter dan slaapende leeuwen.”
-      <cite>— Leo Crucis</cite>
+<!-- ============================================================
+     NAVIGATIE
+     ============================================================ -->
+<nav id="nav-bar" aria-label="Hoofdnavigatie">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="toonPagina('home')" role="button" tabindex="0" aria-label="Leo Crucis — naar startpagina">
+      <!-- Logo: plaats jouw bestand in img/logo.svg of logo.png -->
+      <img class="nav-logo-img" src="img/logo.svg" alt="Leo Crucis logo" width="46" height="54">
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">Leo Crucis</span>
+        <span class="nav-logo-sub">Leeuw van het Kruis</span>
+      </div>
     </div>
 
-    <section>
-      <h2>Wat we aanbieden</h2>
-      <div class="cards">
-        <div class="card">
-          <h3>Geloof & devotie</h3>
-          <p>Praktische handboeken, gebeden, uitleg over vasten, sacramenten en het dagelijks geloofsleven.</p>
-          <a href="downloads.html#geloof" class="download-link">Bekijk materialen →</a>
+    <ul class="nav-links" role="list">
+      <li><button class="actief" onclick="toonPagina('home')" id="nav-home">Home</button></li>
+      <li><button onclick="toonPagina('downloads')" id="nav-downloads">Downloads</button></li>
+      <li><button onclick="toonPagina('over')" id="nav-over">Over ons</button></li>
+      <li><button onclick="toonPagina('contact')" id="nav-contact">Contact</button></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HOME
+     ============================================================ -->
+<div class="pagina zichtbaar" id="p-home">
+  <div class="home-hero">
+    <div class="home-hero-inner">
+      <!-- Groot logo in hero -->
+      <img class="hero-logo-groot" src="img/logo.svg" alt="Leo Crucis" width="110" height="128">
+
+      <h1>Leo Crucis</h1>
+      <p class="held-ondertitel">Leeuw van het Kruis — Brugge, 2025</p>
+      <p>Stevig, toegankelijk en volledig gratis leermateriaal dat het verstand én het geloof ernstig neemt. Geen betaalmuren. Geen reclame. Alleen zorgvuldig gemaakt werk.</p>
+      <div class="held-knoppen">
+        <button class="btn btn-primair" onclick="toonPagina('downloads')">Naar de bibliotheek</button>
+        <button class="btn btn-omlijnd" onclick="toonPagina('over')">Over Leo Crucis</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:820px; margin: 3rem auto 0; padding: 0 max(16px, env(safe-area-inset-left,0px));">
+    <div class="home-citaat">
+      "Scherpe leeuwen voor Christus zijn beter dan slaapende leeuwen."
+      <cite>— De houding die Leo Crucis nastreeft: niet slapend, niet luidruchtig, maar scherp, nuchter en werkzaam.</cite>
+    </div>
+  </div>
+
+  <div class="home-sectie" style="margin-top: 2.5rem;">
+    <h2 class="sectie-titel">Wat we aanbieden</h2>
+    <div class="home-kaarten">
+      <div class="kaart">
+        <h3>Geloof &amp; devotie</h3>
+        <p>Handboeken, gebeden, uitleg over vasten, sacramenten en het dagelijks geloofsleven. Praktisch en toegankelijk.</p>
+        <button class="kaart-link" onclick="toonPagina('downloads')">Naar de bibliotheek →</button>
+      </div>
+      <div class="kaart">
+        <h3>Schoolmateriaal</h3>
+        <p>Duidelijke cursussen voor techniek, wiskunde en andere vakken — gratis en leerplangericht.</p>
+        <button class="kaart-link" onclick="toonPagina('downloads')">Naar de bibliotheek →</button>
+      </div>
+      <div class="kaart">
+        <h3>Over Leo Crucis</h3>
+        <p>Wie we zijn, waar we vandaan komen en waar we voor staan. Transparant en eerlijk beschreven.</p>
+        <button class="kaart-link" onclick="toonPagina('over')">Lees meer →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="home-sectie">
+    <h2 class="sectie-titel">Onze houding</h2>
+    <div class="tekst-blok">
+      <p>Wij claimen geen autoriteit. Wij zijn niet beter dan andere uitgeverijen. Wat wij wel doen, is met zorg en liefde materiaal maken en het weggeven. Wie het kan gebruiken, mag het gebruiken.</p>
+      <p>Leo Crucis bestaat omdat er in de samenleving te weinig stevig, toegankelijk en gratis leermateriaal is dat het verstand én het geloof ernstig neemt. Wij willen daar iets aan doen — door te werken. Niet door grootse woorden.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     DOWNLOADS — BIBLIOTHEEK
+     ============================================================ -->
+<div class="pagina" id="p-downloads">
+  <div class="bibl-header">
+    <h1>Bibliotheek</h1>
+    <p>Al het materiaal is gratis. Kies een boek en download het vrij.</p>
+  </div>
+
+  <!-- PLANK 1: GELOOF -->
+  <div class="bibl-plank">
+    <div class="bibl-sectie">
+      <div class="bibl-plank-titel">Geloof &amp; Devotie</div>
+
+      <div class="boekplank" id="plank-geloof">
+
+        <!-- Boek 1 -->
+        <div class="boek-wrapper" onclick="toggleBoek('boek-ecclesia')" role="button" tabindex="0" aria-label="Ecclesia Pressa et Libera openen">
+          <div class="boekrug" style="background: linear-gradient(to right, #5a1620, #7a1e2e); height: 240px; width: 76px;">
+            <div class="boekrug-inhoud">
+              <div class="boekrug-titel">Ecclesia Pressa et Libera</div>
+              <div class="boekrug-jaar">Ed. 1.2 · PDF</div>
+            </div>
+            <svg class="boekrug-logo" viewBox="0 0 60 70" xmlns="http://www.w3.org/2000/svg">
+              <path d="M30 68 C30 68 3 57 3 36 L3 10 L57 10 L57 36 C57 57 30 68 30 68Z" fill="white"/>
+            </svg>
+          </div>
+          <div class="boek-etiket">Handboek geloof&shy;sleven</div>
         </div>
-        <div class="card">
-          <h3>Schoolmateriaal</h3>
-          <p>Duidelijke cursussen voor techniek, wiskunde en andere vakken — gratis en leerplangericht.</p>
-          <a href="downloads.html#school" class="download-link">Bekijk materialen →</a>
+
+        <!-- Boek 2 -->
+        <div class="boek-wrapper" onclick="toggleBoek('boek-vasten')" role="button" tabindex="0" aria-label="Vastensysteem openen">
+          <div class="boekrug" style="background: linear-gradient(to right, #2a3f6a, #3a5090); height: 200px; width: 68px;">
+            <div class="boekrug-inhoud">
+              <div class="boekrug-titel">Rooms-katholiek Vastensysteem</div>
+              <div class="boekrug-jaar">PDF</div>
+            </div>
+          </div>
+          <div class="boek-etiket">Geschiedenis &amp; praktijk</div>
         </div>
-        <div class="card">
-          <h3>Over Leo Crucis</h3>
-          <p>Wie we zijn, waar we vandaan komen en waar we voor staan. Transparant en eerlijk.</p>
-          <a href="over.html" class="download-link">Lees meer →</a>
+
+        <!-- Boek 3 -->
+        <div class="boek-wrapper" onclick="toggleBoek('boek-bio')" role="button" tabindex="0" aria-label="Wie wij zijn openen">
+          <div class="boekrug" style="background: linear-gradient(to right, #235040, #2a6049); height: 190px; width: 64px;">
+            <div class="boekrug-inhoud">
+              <div class="boekrug-titel">Wie wij zijn</div>
+              <div class="boekrug-jaar">2025–2026 · PDF</div>
+            </div>
+          </div>
+          <div class="boek-etiket">Bio Leo Crucis</div>
+        </div>
+
+      </div>
+      <div class="plankrand"></div>
+
+      <!-- Boekkaarten -->
+      <div class="boekkaart" id="boek-ecclesia">
+        <button class="boekkaart-sluiten" onclick="sluitBoek('boek-ecclesia')" aria-label="Sluiten">×</button>
+        <div class="boekkaart-kop">
+          <div class="boekcover-mini" style="background: linear-gradient(to bottom, #7a1e2e, #4e1220);">
+            <svg width="24" height="30" viewBox="0 0 60 70" xmlns="http://www.w3.org/2000/svg">
+              <path d="M30 68 C30 68 3 57 3 36 L3 10 L57 10 L57 36 C57 57 30 68 30 68Z" fill="rgba(200,153,31,0.6)"/>
+            </svg>
+          </div>
+          <div class="boekkaart-info">
+            <h3>Ecclesia Pressa et Libera</h3>
+            <div class="boekkaart-meta">Editie 1.2 · PDF · Leo Crucis</div>
+          </div>
+        </div>
+        <p>Een handboek voor het christelijk geloofsleven. Gebeden, kalender, devoties, uitleg over de sacramenten en praktische begeleiding voor het dagelijks leven vanuit het geloof. Bedoeld als metgezel voor de huiskerk, voor ouders die het geloof willen doorgeven, voor catechisten en voor kleine gemeenschappen.</p>
+        <div class="boekkaart-acties">
+          <a href="pdfs/geloof/ecclesia-pressa-et-libera.pdf" class="btn-download" download>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
+            Download PDF
+          </a>
+          <span class="gebruikslicentie">Gratis · niet-commercieel gebruik</span>
         </div>
       </div>
-    </section>
 
-    <section>
-      <h2>Onze houding</h2>
-      <div class="text-block">
-        <p>
-          Wij claimen geen autoriteit. Wij zijn niet beter dan andere uitgeverijen.
-          Wat wij wel doen, is met zorg en liefde materiaal maken en het weggeven.
-          Wie het kan gebruiken, mag het gebruiken.
-        </p>
-        <p>
-          Leo Crucis bestaat omdat er in de samenleving te weinig stevig, toegankelijk
-          en gratis leermateriaal is dat het verstand én het geloof ernstig neemt.
-          Wij willen daar iets aan doen — door te werken.
-        </p>
+      <div class="boekkaart" id="boek-vasten">
+        <button class="boekkaart-sluiten" onclick="sluitBoek('boek-vasten')" aria-label="Sluiten">×</button>
+        <div class="boekkaart-kop">
+          <div class="boekcover-mini" style="background: linear-gradient(to bottom, #3a5090, #2a3f6a);">
+            <svg width="20" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(200,153,31,0.8)" stroke-width="1.5"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>
+          </div>
+          <div class="boekkaart-info">
+            <h3>Het rooms-katholieke vastensysteem</h3>
+            <div class="boekkaart-meta">PDF · Leo Crucis</div>
+          </div>
+        </div>
+        <p>Geschiedenis, canoniek recht, praktijk en theologische betekenis van vasten en onthouding in de rooms-katholieke Kerk. Een degelijke studie van dit onderschatte aspect van het christelijk leven.</p>
+        <div class="boekkaart-acties">
+          <a href="pdfs/geloof/vastensysteem.pdf" class="btn-download" download>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
+            Download PDF
+          </a>
+          <span class="gebruikslicentie">Gratis · niet-commercieel gebruik</span>
+        </div>
       </div>
-    </section>
-  </main>
 
-  <footer>
-    <div class="footer-inner">
-      <p><strong>Leo Crucis</strong> — Brugge, 2025–2026</p>
-      <p style="margin-top: 0.5rem;">
-        Al het materiaal is gratis te downloaden en te verspreiden<br>
-        voor niet-commercieel gebruik.
-      </p>
-      <p style="margin-top: 1rem; opacity: 0.8;">
-        <a href="contact.html">Contact</a> · 
-        <a href="over.html">Over ons</a>
-      </p>
+      <div class="boekkaart" id="boek-bio">
+        <button class="boekkaart-sluiten" onclick="sluitBoek('boek-bio')" aria-label="Sluiten">×</button>
+        <div class="boekkaart-kop">
+          <div class="boekcover-mini" style="background: linear-gradient(to bottom, #2a6049, #1a4035);">
+            <svg width="20" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(200,153,31,0.8)" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          </div>
+          <div class="boekkaart-info">
+            <h3>Wie wij zijn (2025–2026)</h3>
+            <div class="boekkaart-meta">Versie 4.0 · PDF · Lander Cocquit</div>
+          </div>
+        </div>
+        <p>De officiële biografie van Leo Crucis: ontstaan vanuit de Oecumenische Orde van Christus in Brugge, de naam, het wapenschild, de houding en de kernprincipes. Een eerlijke neerslag van wie Leo Crucis is en waar het voor staat.</p>
+        <div class="boekkaart-acties">
+          <a href="pdfs/over/leo-crucis-bio.pdf" class="btn-download" download>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
+            Download PDF
+          </a>
+          <span class="gebruikslicentie">Gratis · niet-commercieel gebruik</span>
+        </div>
+      </div>
+
     </div>
-  </footer>
+  </div>
+
+  <!-- PLANK 2: SCHOOL -->
+  <div class="bibl-plank" style="background: var(--perkament);">
+    <div class="bibl-sectie">
+      <div class="bibl-plank-titel">Schoolmateriaal</div>
+
+      <div class="boekplank" id="plank-school">
+
+        <div class="boek-wrapper" onclick="toggleBoek('boek-techniek')" role="button" tabindex="0" aria-label="Techniek vakinhoud openen">
+          <div class="boekrug" style="background: linear-gradient(to right, #4a3068, #5a3a7a); height: 230px; width: 72px;">
+            <div class="boekrug-inhoud">
+              <div class="boekrug-titel">Techniek Vakinhoud 1</div>
+              <div class="boekrug-jaar">1e jaar bachelor</div>
+            </div>
+          </div>
+          <div class="boek-etiket">Informatie &amp; tekeningen</div>
+        </div>
+
+        <div class="boek-wrapper" onclick="toggleBoek('boek-wiskunde')" role="button" tabindex="0" aria-label="Wiskundige Vaktaal openen">
+          <div class="boekrug" style="background: linear-gradient(to right, #5a3c10, #7a5020); height: 210px; width: 70px;">
+            <div class="boekrug-inhoud">
+              <div class="boekrug-titel">Wiskundige Vaktaal</div>
+              <div class="boekrug-jaar">1e graad A-stroom</div>
+            </div>
+          </div>
+          <div class="boek-etiket">Symbolen &amp; notaties</div>
+        </div>
+
+      </div>
+      <div class="plankrand"></div>
+
+      <div class="boekkaart" id="boek-techniek">
+        <button class="boekkaart-sluiten" onclick="sluitBoek('boek-techniek')" aria-label="Sluiten">×</button>
+        <div class="boekkaart-kop">
+          <div class="boekcover-mini" style="background: linear-gradient(to bottom, #5a3a7a, #3a2050);">
+            <svg width="22" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(200,153,31,0.8)" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <div class="boekkaart-info">
+            <h3>Techniek Vakinhoud 1</h3>
+            <div class="boekkaart-meta">2025–2026 · PDF · 1e jaar bachelor Techniek</div>
+          </div>
+        </div>
+        <p>Cursus voor het 1e jaar bachelor Techniek. Informatie, communicatie en technische tekeningen. Duidelijk en leerplangericht opgesteld, gratis beschikbaar voor wie het nodig heeft.</p>
+        <div class="boekkaart-acties">
+          <a href="pdfs/school/techniek-vakinhoud-1.pdf" class="btn-download" download>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
+            Download PDF
+          </a>
+          <span class="gebruikslicentie">Gratis · niet-commercieel gebruik</span>
+        </div>
+      </div>
+
+      <div class="boekkaart" id="boek-wiskunde">
+        <button class="boekkaart-sluiten" onclick="sluitBoek('boek-wiskunde')" aria-label="Sluiten">×</button>
+        <div class="boekkaart-kop">
+          <div class="boekcover-mini" style="background: linear-gradient(to bottom, #7a5020, #5a3c10);">
+            <svg width="22" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(200,153,31,0.8)" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </div>
+          <div class="boekkaart-info">
+            <h3>Wiskundige Vaktaal</h3>
+            <div class="boekkaart-meta">2025–2026 · PDF · 1e graad A-stroom</div>
+          </div>
+        </div>
+        <p>Cursus voor de 1e graad A-stroom. Symbolen, begrippen en notaties volgens het leerplan. Helder opgesteld zodat leerlingen de wiskundige taal snel beheersen.</p>
+        <div class="boekkaart-acties">
+          <a href="pdfs/school/wiskunde-vaktaal-1e-graad.pdf" class="btn-download" download>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/></svg>
+            Download PDF
+          </a>
+          <span class="gebruikslicentie">Gratis · niet-commercieel gebruik</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="bibl-gebruik" style="margin: 2rem auto;">
+    <div style="max-width:1100px; margin: 0 auto;">
+      <h3>Hoe gebruik je deze bestanden?</h3>
+      <p>Alle PDF's mag je vrij downloaden, printen en doorgeven, zolang je ze niet commercieel gebruikt en de inhoud ongewijzigd blijft. Vermeld bij voorkeur de bron (Leo Crucis).</p>
+      <p>Ontbreekt er iets of heb je een suggestie? <button class="kaart-link" onclick="toonPagina('contact')" style="font-size:0.95rem;">Laat het ons weten via de contactpagina.</button></p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     OVER ONS
+     ============================================================ -->
+<div class="pagina" id="p-over">
+  <div class="over-header">
+    <h1>Over Leo Crucis</h1>
+    <p>Een eerlijke neerslag van wie we zijn, waar we vandaan komen en waar we voor staan.</p>
+  </div>
+
+  <div class="over-inhoud">
+
+    <div class="over-sectie">
+      <h2 class="over-sectie-kop">De naam</h2>
+      <p><strong>Leo Crucis</strong> betekent <em>Leeuw van het Kruis</em>. De leeuw is een oud symbool van kracht, waakzaamheid en koninklijke waardigheid. In de christelijke traditie herinnert hij aan de Leeuw van Juda. Het Kruis is het centrum van het geloof: Christus zelf, die overwon door zich over te geven.</p>
+      <p>Een leeuw voor Christus zijn betekent niet luid schreeuwen of anderen overstemmen. Het betekent wakker blijven, opkomen voor de waarheid en voor wie zwak is — en dat alleen met een <strong>scherp brein</strong>. Zonder helder denken wordt de leeuw dom en gevaarlijk. Met helder denken kan hij dienstbaar zijn.</p>
+      <p>De naam is ontstaan in Brugge. Het wapenschild is geïnspireerd op de Brugse leeuw die op de vlag van de stad staat.</p>
+    </div>
+
+    <div class="over-sectie">
+      <h2 class="over-sectie-kop">Het wapenschild</h2>
+      <div class="wapen-sectie">
+        <img class="wapen-afbeelding" src="img/logo.svg" alt="Wapenschild Leo Crucis" width="140">
+        <div class="wapen-uitleg">
+          <p style="font-size:0.95rem; color: var(--inkt-zacht); line-height:1.7;">Op 24 augustus 2025 kreeg de Oecumenische Orde van Christus haar wapenschild. Daarin kwamen theologie en identiteit samen:</p>
+          <ul>
+            <li>Rood en goud: het lichaam en bloed van Christus</li>
+            <li>Het Jeruzalemkruis: de apostolische oorsprong van het Evangelie</li>
+            <li>De Brugse leeuw met kruis: onderwerping aan Christus, de enige Koning</li>
+            <li>Twee kruisen: Vlaanderen en Nederland onder één Heer</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="over-sectie">
+      <h2 class="over-sectie-kop">Korte geschiedenis</h2>
+      <div class="tijdlijn">
+        <div class="tijdlijn-item">
+          <div class="tijdlijn-datum">14 april 2025</div>
+          <div class="tijdlijn-tekst">De Orde van Christus Brugge ontstaat — een eerste kleine gemeenschap met apostolische geest.</div>
+        </div>
+        <div class="tijdlijn-item">
+          <div class="tijdlijn-datum">23 april 2025</div>
+          <div class="tijdlijn-tekst">Uitbreiding naar de Lage Landen: de naam wordt Orde van Christus, gebonden aan Christus zelf, niet aan één stad.</div>
+        </div>
+        <div class="tijdlijn-item">
+          <div class="tijdlijn-datum">29 april 2025</div>
+          <div class="tijdlijn-tekst">De oecumenische roeping: de OVC wil bijdragen aan de eenheid van christenen in de lijn van Vaticanum II.</div>
+        </div>
+        <div class="tijdlijn-item">
+          <div class="tijdlijn-datum">24 augustus 2025</div>
+          <div class="tijdlijn-tekst">Het wapenschild: rood en goud, de Brugse leeuw met kruis, het Jeruzalemkruis.</div>
+        </div>
+        <div class="tijdlijn-item">
+          <div class="tijdlijn-datum">15 november 2025</div>
+          <div class="tijdlijn-tekst">Eerste publieke getuigenis in Den Haag — een bescheiden maar concreet moment buiten de digitale sfeer.</div>
+        </div>
+        <div class="tijdlijn-item">
+          <div class="tijdlijn-datum">September 2026</div>
+          <div class="tijdlijn-tekst">Omvorming tot <strong>Leo Crucis</strong>: een uitgeverij en platform, volledig gericht op het vrij publiceren van degelijk leermateriaal.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="over-sectie">
+      <h2 class="over-sectie-kop">Kern</h2>
+      <p>Leo Crucis is een uitgever van documenten en een bouwer van offline hulpmiddelen. Wij maken cursussen, handboeken, theologische teksten en ander leermateriaal. Het gaat om bruikbare instrumenten die mensen helpen om te leren, te denken en te geloven.</p>
+      <p>Alles wat Leo Crucis maakt, is gratis. Dit is geen marketingtruc. Goede vorming en betrouwbare informatie mogen niet achter een betaalmuur verdwijnen. Donaties zijn welkom, maar nooit een voorwaarde.</p>
+
+      <div class="citaat-blok">
+        "Leo Crucis mag nooit een uitgeverij worden die geld vraagt voor informatie. Dat is de enige absolute grens."
+        <cite>— Uit de Kern: gratis</cite>
+      </div>
+    </div>
+
+    <div class="over-sectie">
+      <h2 class="over-sectie-kop">Houding</h2>
+      <div class="houding-rij">
+        <div class="houding-kaart">
+          <h4>Scherpe leeuwen</h4>
+          <p>Niet slapend, niet luidruchtig. Wel wakker, nuchter en met een helder verstand. Helder denken, zorgvuldig schrijven, nuchter oordelen.</p>
+        </div>
+        <div class="houding-kaart">
+          <h4>Nederigheid</h4>
+          <p>Wij claimen geen autoriteit. We maken materiaal en geven het weg. Wie fouten vindt, mag ze melden. Wij geven met liefde.</p>
+        </div>
+        <div class="houding-kaart">
+          <h4>Schoonheid</h4>
+          <p>Zorgvuldig gemaakt materiaal, met aandacht voor vorm én inhoud. Schoonheid is geen luxe — zorg voor de vorm zegt iets over zorg voor de inhoud.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top: 2rem;">
+      <button class="btn btn-primair" onclick="toonPagina('downloads')">Naar de bibliotheek</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================
+     CONTACT
+     ============================================================ -->
+<div class="pagina" id="p-contact">
+  <div class="contact-header">
+    <h1>Contact</h1>
+    <p>Vragen, opmerkingen of suggesties? We horen graag van je.</p>
+  </div>
+
+  <div class="contact-inhoud">
+    <div class="contact-blok">
+      <h3>E-mail</h3>
+      <div class="contact-email">
+        ✉ <a href="mailto:cocquit.lander@gmail.com">cocquit.lander@gmail.com</a>
+      </div>
+      <p class="contact-noot" style="font-style:italic; color: var(--grijs); font-size:0.9rem; margin-bottom:1.4rem;">Of kopieer het adres hierboven en mail rechtstreeks vanuit je e-mailprogramma.</p>
+
+      <h3 style="font-family: var(--font-display); font-size:1rem; color:var(--rood); margin-bottom:0.6rem;">Waarover mag je mailen?</h3>
+      <ul class="contact-lijst">
+        <li>Vragen over de materialen</li>
+        <li>Fouten of verbeteringen</li>
+        <li>Suggesties voor nieuwe publicaties</li>
+        <li>Aanvragen voor gedrukte exemplaren (indien beschikbaar)</li>
+        <li>Samenwerking of verspreiding</li>
+      </ul>
+
+      <p class="contact-noot" style="margin-top:1.2rem;">We proberen binnen een redelijke termijn te antwoorden. Leo Crucis is een klein initiatief, dus even geduld is soms nodig.</p>
+    </div>
+
+    <div style="text-align:center;">
+      <button class="btn btn-primair" onclick="toonPagina('downloads')">Terug naar de bibliotheek</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="footer-naam">Leo Crucis</div>
+  <div class="footer-regel">Brugge, 2025–2026 — <em>Leeuw van het Kruis</em></div>
+  <div class="footer-regel" style="margin-top:0.6rem;">
+    Al het materiaal is gratis te downloaden en te verspreiden voor niet-commercieel gebruik.
+  </div>
+  <div class="footer-regel" style="margin-top:1rem; opacity:0.8;">
+    <button onclick="toonPagina('contact')">Contact</button> ·
+    <button onclick="toonPagina('over')">Over ons</button> ·
+    <button onclick="toonPagina('downloads')">Downloads</button>
+  </div>
+</footer>
+
+<script>
+// Navigatie
+function toonPagina(naam) {
+  // Verberg alle pagina's
+  document.querySelectorAll('.pagina').forEach(p => p.classList.remove('zichtbaar'));
+  // Toon gevraagde pagina
+  const pagina = document.getElementById('p-' + naam);
+  if (pagina) {
+    pagina.classList.add('zichtbaar');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  // Update nav
+  document.querySelectorAll('.nav-links button').forEach(btn => btn.classList.remove('actief'));
+  const navBtn = document.getElementById('nav-' + naam);
+  if (navBtn) navBtn.classList.add('actief');
+  // Update hash
+  try { history.replaceState(null, '', '#' + naam); } catch(e) {}
+}
+
+// Hash routing bij laden
+(function() {
+  const hash = location.hash.replace('#', '');
+  const paginas = ['home', 'downloads', 'over', 'contact'];
+  if (paginas.includes(hash)) toonPagina(hash);
+})();
+
+// Boek toggle (bibliotheek)
+function toggleBoek(id) {
+  const kaart = document.getElementById(id);
+  if (!kaart) return;
+  const wasOpen = kaart.classList.contains('open');
+  // Sluit alle kaarten
+  document.querySelectorAll('.boekkaart.open').forEach(k => k.classList.remove('open'));
+  if (!wasOpen) {
+    kaart.classList.add('open');
+    // Scroll kaart in beeld
+    setTimeout(() => kaart.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+  }
+}
+
+function sluitBoek(id) {
+  const kaart = document.getElementById(id);
+  if (kaart) kaart.classList.remove('open');
+}
+
+// Keyboard navigatie boekruggen
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' && document.activeElement.classList.contains('boek-wrapper')) {
+    document.activeElement.click();
+  }
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.boekkaart.open').forEach(k => k.classList.remove('open'));
+  }
+});
+</script>
+
 
 </body>
 </html>
