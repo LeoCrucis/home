@@ -595,15 +595,15 @@ function sanitizePdfText(str) {
   return String(str)
     .replace(/[^\x20-\x7E]/g, char => {
       const map = {
-        ë: "e",
-        é: "e",
-        è: "e",
-        ï: "i",
-        ö: "o",
-        ü: "u",
-        €: "EUR",
-        "—": "-",
-        "–": "-"
+        "\u00eb": "e",
+        "\u00e9": "e",
+        "\u00e8": "e",
+        "\u00ef": "i",
+        "\u00f6": "o",
+        "\u00fc": "u",
+        "\u20ac": "EUR",
+        "\u2014": "-",
+        "\u2013": "-"
       };
       return map[char] || " ";
     })
@@ -828,8 +828,22 @@ function formatDateNL(isoDate) {
     "nov",
     "dec"
   ];
-  const [year, month, day] = isoDate.split("-");
-  return `${parseInt(day, 10)} ${months[parseInt(month, 10) - 1]} ${year}`;
+  // Accepteer YYYY-MM-DD (voorkeur) of DD-MM-YYYY
+  const parts = String(isoDate || "").split("-");
+  let year, month, day;
+  if (parts.length === 3 && parts[0].length === 4) {
+    year = parts[0];
+    month = parts[1];
+    day = parts[2];
+  } else if (parts.length === 3) {
+    day = parts[0];
+    month = parts[1];
+    year = parts[2];
+  } else {
+    return isoDate || "";
+  }
+  const m = months[parseInt(month, 10) - 1] || "?";
+  return `${parseInt(day, 10)} ${m} ${year}`;
 }
 
 function setText(id, value) {
