@@ -34,31 +34,33 @@
     .pdf-paper-shadow {
       box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
     }
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+    .page-view.active.flex-page { display: flex; flex-direction: column; flex: 1; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-red-100 selection:text-lc-maroon">
 
-  <!-- HEADER (identiek logo+nav op alle pagina's; zoekbalk alleen hier) -->
+  <!-- ÉÉN GEMEENSCHAPPELIJKE HEADER -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Rij 1: logo + navigatie (zelfde structuur als over-ons & crucisos) -->
       <div class="flex items-center justify-between py-3.5 gap-4">
-        <a href="index.html" class="flex items-center gap-3 group shrink-0">
+        <a href="#archief" data-nav="archief" class="flex items-center gap-3 group shrink-0">
           <img src="logo.png" alt="Leo Crucis" class="w-11 h-11 object-contain drop-shadow-sm">
           <div>
             <div class="flex items-center gap-2">
               <span class="text-lg font-bold tracking-tight text-slate-900">Leo <span class="text-lc-maroon">Crucis</span></span>
-              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-red-50 text-lc-maroon border border-red-100">Archief</span>
+              <span id="headerBadge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-red-50 text-lc-maroon border border-red-100">Archief</span>
             </div>
             <p class="text-xs text-slate-500 hidden sm:block">Centraal Kennis- & Documentenarchief</p>
           </div>
         </a>
 
         <div class="flex items-center gap-3 sm:gap-5">
-          <nav class="flex items-center gap-4 sm:gap-5 text-sm font-medium">
-            <a href="index.html" class="text-lc-maroon">Archief</a>
-            <a href="over-ons.html" class="text-slate-600 hover:text-lc-maroon transition-colors">Over ons</a>
-            <a href="crucisos.html" class="text-slate-600 hover:text-lc-maroon transition-colors flex items-center gap-1.5">
+          <nav class="flex items-center gap-4 sm:gap-5 text-sm font-medium" id="mainNav">
+            <a href="#archief" data-nav="archief" class="nav-link text-lc-maroon">Archief</a>
+            <a href="#over-ons" data-nav="over-ons" class="nav-link text-slate-600 hover:text-lc-maroon transition-colors">Over ons</a>
+            <a href="#crucisos" data-nav="crucisos" class="nav-link text-slate-600 hover:text-lc-maroon transition-colors flex items-center gap-1.5">
               CrucisOS
               <span class="text-[10px] font-semibold uppercase tracking-wide bg-lc-gold/20 text-lc-gold-dark px-1.5 py-0.5 rounded">Soon</span>
             </a>
@@ -70,8 +72,8 @@
         </div>
       </div>
 
-      <!-- Rij 2: zoekbalk (alleen op archief) -->
-      <div class="pb-3.5">
+      <!-- Zoekbalk alleen op archief -->
+      <div id="searchBarRow" class="pb-3.5">
         <div class="relative group max-w-2xl">
           <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-lc-maroon transition-colors">
             <i data-lucide="search" class="w-4 h-4"></i>
@@ -86,14 +88,15 @@
             <button id="clearSearchBtn" onclick="clearSearch()" class="hidden p-1 text-slate-400 hover:text-slate-600 rounded-md" title="Zoekopdracht wissen">
               <i data-lucide="x" class="w-4 h-4"></i>
             </button>
-            <kbd class="hidden sm:inline-block px-2 py-0.5 text-[11px] font-medium text-slate-400 bg-white border border-slate-200 rounded-md">/</kbd>
           </div>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- HOOFDCONTAINER -->
+  <!-- PAGINA ARCHIEF -->
+  <div id="page-archief" class="page-view active flex-1">
+<!-- HOOFDCONTAINER -->
   <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
     <div class="flex flex-col lg:flex-row gap-8">
 
@@ -213,7 +216,249 @@
     </div>
   </div>
 
-  <!-- BULK ACTIEBALK -->
+  
+  </div>
+
+  <!-- PAGINA OVER ONS -->
+  <div id="page-over-ons" class="page-view flex-1">
+<main class="flex-1">
+    <!-- Hero -->
+    <section class="relative overflow-hidden bg-lc-maroon text-white">
+      <div class="absolute inset-0 opacity-20">
+        <div class="absolute -right-20 -top-20 w-96 h-96 rounded-full bg-lc-gold blur-3xl"></div>
+        <div class="absolute left-10 bottom-0 w-64 h-64 rounded-full bg-black/30 blur-2xl"></div>
+      </div>
+      <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 text-center">
+        <img src="logo.png" alt="Leo Crucis wapen" class="w-28 h-28 mx-auto mb-6 object-contain drop-shadow-lg">
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Over Leo Crucis</h1>
+        <p class="text-red-100 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+          Leeuw van het Kruis — scherpe leeuwen voor Christus, beter dan slapende leeuwen.
+        </p>
+      </div>
+    </section>
+
+    <!-- Content -->
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
+
+      <!-- Wat we zijn -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <h2 class="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-red-50 text-lc-maroon flex items-center justify-center">
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+          </span>
+          Wat Leo Crucis is
+        </h2>
+        <p class="text-slate-600 leading-relaxed mb-4">
+          Leo Crucis is een uitgever van documenten en een bouwer van offline hulpmiddelen.
+          Wij maken cursussen, handboeken, theologische teksten en ander leermateriaal.
+          Daarnaast bouwen we aan een offline platform waarop men onder meer de Bijbel kan lezen,
+          een rekenmachine kan gebruiken en een woordenboek kan raadplegen.
+        </p>
+        <p class="text-slate-600 leading-relaxed">
+          Leo Crucis is Rooms-katholiek van oorsprong en van hart. Tegelijk willen wij niemand
+          wegjagen. Het materiaal is er voor wie het kan gebruiken. Wij leggen geen geloofstest
+          op aan de lezer.
+        </p>
+      </div>
+
+      <!-- De naam -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <h2 class="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-red-50 text-lc-maroon flex items-center justify-center">
+            <i data-lucide="shield" class="w-4 h-4"></i>
+          </span>
+          De naam Leo Crucis
+        </h2>
+        <p class="text-slate-600 leading-relaxed mb-4">
+          <strong>Leo Crucis</strong> betekent <em>Leeuw van het Kruis</em>. De leeuw is een oud
+          symbool van kracht, waakzaamheid en koninklijke waardigheid — in de christelijke traditie
+          herinnert hij aan de Leeuw van Juda. Het Kruis is het centrum van het geloof: Christus
+          zelf, die overwon door zich over te geven.
+        </p>
+        <p class="text-slate-600 leading-relaxed">
+          Een leeuw voor Christus zijn betekent niet luid schreeuwen. Het betekent wakker blijven,
+          opkomen voor wie zwak is en voor de waarheid — en dat alleen met een <strong>scherp brein</strong>.
+          De naam ontstond in Brugge; het logo is geïnspireerd op de Brugse leeuw. Brugge is de
+          oorsprong, niet de grens.
+        </p>
+      </div>
+
+      <!-- Kern: gratis -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <h2 class="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-red-50 text-lc-maroon flex items-center justify-center">
+            <i data-lucide="gift" class="w-4 h-4"></i>
+          </span>
+          De kern: gratis
+        </h2>
+        <p class="text-slate-600 leading-relaxed mb-4">
+          Alles wat Leo Crucis maakt, is gratis. Dit is geen marketingtruc en geen tijdelijke actie.
+          Het is een principieel standpunt. Goede vorming en betrouwbare informatie mogen niet
+          achter een betaalmuur verdwijnen. Wie wil leren, moet kunnen leren.
+        </p>
+        <p class="text-slate-600 leading-relaxed mb-4">
+          Donaties zijn welkom — ze helpen om verder te kunnen werken — maar ze zijn nooit een
+          voorwaarde. Wie niets kan of wil geven, krijgt precies hetzelfde als wie wel geeft.
+        </p>
+        <div class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-lc-maroon font-medium">
+          Leo Crucis mag nooit een uitgeverij worden die geld vraagt voor informatie. Dat is de enige absolute grens.
+        </div>
+      </div>
+
+      <!-- Houding -->
+      <div class="grid sm:grid-cols-3 gap-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-red-50 text-lc-maroon flex items-center justify-center mb-3">
+            <i data-lucide="brain" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-slate-900 mb-2">Scherpe leeuwen</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Helder denken, zorgvuldig schrijven, nuchter oordelen. Geen slapende of luidruchtige
+            leeuwen — wel scherpte en trouw aan wat goed en waar is.
+          </p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-red-50 text-lc-maroon flex items-center justify-center mb-3">
+            <i data-lucide="heart" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-slate-900 mb-2">Nederigheid</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Wij claimen geen autoriteit. Wij kunnen fouten maken. Wie fouten vindt, mag ze melden.
+            Wij geven met liefde — dat is de enige echte reden om dit werk te doen.
+          </p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-lc-gold/15 text-lc-gold-dark flex items-center justify-center mb-3">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-slate-900 mb-2">Schoonheid</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Documenten en platform moeten verzorgd uitzien. Zorg voor de vorm zegt iets over zorg
+            voor de inhoud — zonder dat schoonheid een dekmantel wordt voor zwakke inhoud.
+          </p>
+        </div>
+      </div>
+
+      <!-- Korte geschiedenis -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <h2 class="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-red-50 text-lc-maroon flex items-center justify-center">
+            <i data-lucide="history" class="w-4 h-4"></i>
+          </span>
+          Waar we vandaan komen
+        </h2>
+        <p class="text-slate-600 leading-relaxed mb-4">
+          Leo Crucis begon in 2025 als de Orde van Christus Brugge, groeide uit tot de
+          Oecumenische Orde van Christus, en werd begin september 2026 omgevormd tot Leo Crucis:
+          een uitgeverij en vormingsinitiatief met meer ruimte om te werken en te publiceren.
+        </p>
+        <p class="text-slate-600 leading-relaxed">
+          Die vrijheid betekent onder meer dat wij duidelijk Rooms-katholiek materiaal mogen
+          maken, ook over andere onderwerpen mogen schrijven (geschiedenis, techniek, wetenschap, …),
+          en dat iedereen het materiaal mag gebruiken, ongeacht geloofsovertuiging.
+        </p>
+      </div>
+
+      <!-- Succes -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <h2 class="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-red-50 text-lc-maroon flex items-center justify-center">
+            <i data-lucide="target" class="w-4 h-4"></i>
+          </span>
+          Wat succes is
+        </h2>
+        <p class="text-slate-600 leading-relaxed">
+          Succes is niet te meten in verkoopcijfers, volgers of downloads. Succes is bereikt wanneer
+          één mens hulp heeft gekregen door iets wat wij gemaakt hebben: wanneer één ouder het
+          geloof beter kan doorgeven, wanneer één leerling iets begrijpt dat hij eerder niet
+          begreep, wanneer één iemand de Bijbel oppakt omdat hij hem offline kan lezen.
+        </p>
+      </div>
+
+      <!-- Citaat -->
+      <div class="rounded-2xl border-2 border-lc-maroon/20 bg-red-50/50 px-6 py-5 text-center">
+        <p class="text-lg sm:text-xl font-semibold text-lc-maroon tracking-tight">
+          “Scherpe leeuwen voor Christus zijn beter dan slapende leeuwen.”
+        </p>
+        <p class="mt-2 text-sm text-slate-500">— Leo Crucis · Brugge</p>
+      </div>
+
+      <!-- Merkkleuren -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <h2 class="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-red-50 text-lc-maroon flex items-center justify-center">
+            <i data-lucide="palette" class="w-4 h-4"></i>
+          </span>
+          Merk & identiteit
+        </h2>
+        <p class="text-slate-600 leading-relaxed mb-5">
+          Het wapen — leeuw, kruis en kroon — staat voor kracht onder Christus, de enige Koning.
+          Onze huisstijl gebruikt karmijnrood en goud als kernkleuren.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-lc-maroon border border-slate-200 shadow-sm"></div>
+            <div>
+              <p class="text-xs font-semibold text-slate-800">Karmijnrood</p>
+              <p class="text-[11px] text-slate-500 font-mono">#821516</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-lc-gold border border-slate-200 shadow-sm"></div>
+            <div>
+              <p class="text-xs font-semibold text-slate-800">Goud</p>
+              <p class="text-[11px] text-slate-500 font-mono">#E8B864</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+  </div>
+
+  <!-- PAGINA CRUCISOS -->
+  <div id="page-crucisos" class="page-view flex-page flex-1">
+<main class="flex-1 flex flex-col">
+    <section class="flex-1 flex items-center justify-center px-4 py-16 sm:py-24">
+      <div class="max-w-2xl w-full text-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-lc-gold/15 text-lc-gold-dark text-xs font-semibold uppercase tracking-wider mb-6 border border-lc-gold/30">
+          <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+          Binnenkort beschikbaar
+        </div>
+
+        <img src="logo.png" alt="Leo Crucis" class="w-24 h-24 mx-auto mb-6 object-contain opacity-90">
+
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 mb-3">
+          Crucis<span class="text-lc-maroon">OS</span>
+        </h1>
+        <p class="text-lg text-slate-600 mb-2">
+          Het operationele platform bovenop het Leo Crucis-archief.
+        </p>
+        <p class="text-sm text-slate-500 mb-10 max-w-md mx-auto">
+          Geplande levering: <strong class="text-slate-800">april 2027</strong>
+        </p>
+
+        <p class="text-sm text-slate-500 mb-8">
+          In de tussentijd kun je alvast gebruikmaken van het
+          <a href="#archief" data-nav="archief" class="text-lc-maroon font-medium hover:underline">openbare documentenarchief</a>.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a href="#archief" data-nav="archief" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-lc-maroon hover:bg-lc-maroon-dark text-white text-sm font-semibold transition-colors">
+            <i data-lucide="library" class="w-4 h-4"></i>
+            Naar het archief
+          </a>
+          <a href="#over-ons" data-nav="over-ons" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-medium hover:bg-slate-50 transition-colors">
+            Over Leo Crucis
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  </div>
+
+<!-- BULK ACTIEBALK -->
   <div id="bulkActionBar" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-2xl transition-all duration-300 translate-y-28 opacity-0 pointer-events-none">
     <div class="bg-slate-900 text-white rounded-2xl shadow-2xl border border-slate-700/80 px-4 py-3.5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
       <div class="flex items-center gap-3">
@@ -335,26 +580,106 @@
     </div>
   </div>
 
+  
+
   <div id="toastContainer" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- FOOTER -->
-  <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+  <!-- ÉÉN GEMEENSCHAPPELIJKE FOOTER -->
+  <footer class="bg-white border-t border-slate-200 mt-auto py-6">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
       <div class="flex items-center gap-2">
         <img src="logo.png" alt="" class="w-6 h-6 object-contain opacity-80">
         <span class="font-semibold text-slate-700">Leo Crucis</span>
         <span>—</span>
-        <span>Openbaar Digitaal PDF Archief & Documentenbank</span>
+        <span id="footerTagline">Openbaar Digitaal PDF Archief & Documentenbank</span>
       </div>
       <div class="flex items-center gap-4">
-        <a href="over-ons.html" class="hover:text-lc-maroon">Over ons</a>
-        <a href="crucisos.html" class="hover:text-lc-maroon">CrucisOS</a>
+        <a href="#archief" data-nav="archief" class="hover:text-lc-maroon">Archief</a>
+        <a href="#over-ons" data-nav="over-ons" class="hover:text-lc-maroon">Over ons</a>
+        <a href="#crucisos" data-nav="crucisos" class="hover:text-lc-maroon">CrucisOS</a>
       </div>
     </div>
   </footer>
 
   <script src="documents.js"></script>
   <script src="app.js"></script>
-  <script>lucide.createIcons();</script>
+  <script>
+    const PAGES = {
+      archief: {
+        title: 'Leo Crucis — Documentenarchief',
+        badge: 'Archief',
+        tagline: 'Openbaar Digitaal PDF Archief & Documentenbank',
+        showSearch: true
+      },
+      'over-ons': {
+        title: 'Over ons — Leo Crucis',
+        badge: 'Over ons',
+        tagline: 'Documentenarchief',
+        showSearch: false
+      },
+      crucisos: {
+        title: 'CrucisOS — Leo Crucis',
+        badge: 'CrucisOS',
+        tagline: 'CrucisOS · gepland april 2027',
+        showSearch: false
+      }
+    };
+
+    function showPage(pageId) {
+      if (!PAGES[pageId]) pageId = 'archief';
+
+      document.querySelectorAll('.page-view').forEach(el => {
+        el.classList.remove('active', 'flex-page');
+      });
+
+      const pageEl = document.getElementById('page-' + pageId);
+      if (pageEl) {
+        pageEl.classList.add('active');
+        if (pageId === 'crucisos') pageEl.classList.add('flex-page');
+      }
+
+      document.querySelectorAll('.nav-link').forEach(a => {
+        const isActive = a.getAttribute('data-nav') === pageId;
+        a.classList.toggle('text-lc-maroon', isActive);
+        a.classList.toggle('text-slate-600', !isActive);
+        a.classList.toggle('hover:text-lc-maroon', !isActive);
+      });
+
+      const conf = PAGES[pageId];
+      document.title = conf.title;
+      const badge = document.getElementById('headerBadge');
+      if (badge) badge.textContent = conf.badge;
+      const tagline = document.getElementById('footerTagline');
+      if (tagline) tagline.textContent = conf.tagline;
+
+      const searchRow = document.getElementById('searchBarRow');
+      const mobileBtn = document.getElementById('mobileFilterBtn');
+      if (searchRow) searchRow.style.display = conf.showSearch ? '' : 'none';
+      if (mobileBtn) mobileBtn.style.display = conf.showSearch ? '' : 'none';
+
+      window.scrollTo(0, 0);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function handleHash() {
+      const hash = (location.hash || '#archief').replace('#', '') || 'archief';
+      showPage(hash);
+    }
+
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('[data-nav]');
+      if (!link) return;
+      e.preventDefault();
+      const page = link.getAttribute('data-nav');
+      if (location.hash !== '#' + page) {
+        location.hash = page;
+      } else {
+        showPage(page);
+      }
+    });
+
+    window.addEventListener('hashchange', handleHash);
+    document.addEventListener('DOMContentLoaded', handleHash);
+  </script>
 </body>
 </html>
