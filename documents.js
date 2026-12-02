@@ -18,7 +18,7 @@ const CATEGORIES = [
   "Handleidingen",
   "Financieel & Juridisch",
   "Educatie & E-books",
-  "Technische Docs",
+  "Techniek",
   "Leo Crucis Intern",
   "Wiskunde"
 ];
@@ -29,7 +29,7 @@ const CATEGORY_ICONS = {
   "Handleidingen": "book-open",
   "Financieel & Juridisch": "scale",
   "Educatie & E-books": "graduation-cap",
-  "Technische Docs": "cpu",
+  "Techniek": "cpu",
   "Leo Crucis Intern": "shield",
   "Wiskunde": "calculator"
 };
@@ -70,5 +70,22 @@ const pdfDocuments = [
       "Hoe je alle vaktaal moet gebruiken en spreken van de eerste graad A-stroom.",
     toc: ["Inhoud"],
     fileUrl: "files/wiskunde/Wiskunde_Vaktaal_1eGraad.pdf"
+  },
+  {
+    id: "Techniek vakinhoud 1",
+    code: "VIVES-021220261419",
+    title: "Techniek vankinhoud 1",
+    category: "Techniek",
+    sizeMB: 3.6,
+    pages: 56,
+    date: "2026-12-02",
+    version: "v1.0",
+    downloads: 0,
+    author: "Lander Cocquit",
+    tags: ["techniek", "1ste_graad", "astroom"],
+    description:
+      "De helft van de leerstof van techniek S1F1",
+    toc: ["Inhoud"],
+    fileUrl: "files/techniek/Techniek_vakinhoud_1.pdf"
   }
 ];
