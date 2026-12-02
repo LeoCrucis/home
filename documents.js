@@ -36,25 +36,6 @@ const CATEGORY_ICONS = {
 
 const pdfDocuments = [
   {
-    id: "doc-01",
-    code: "LC-2026-01",
-    title: "Factuur Sjabloon ZZP & MKB (Inclusief BTW-berekening)",
-    category: "Sjablonen & Formulieren",
-    sizeMB: 0.8,
-    pages: 2,
-    date: "2026-11-18",
-    version: "v3.2",
-    downloads: 4890,
-    author: "Leo Crucis Finance",
-    tags: ["factuur", "btw", "zzp", "boekhouding", "sjabloon"],
-    description:
-      "Direct bruikbaar, professioneel opgemaakt factuursjabloon voor Nederlandse ondernemers. Voldoet aan alle wettelijke eisen van de Belastingdienst (KvK, BTW-id, IBAN en betalingstermijn).",
-    toc: [
-      "1. Standaard Factuurvoorblad (21% en 9% BTW)",
-      "2. Specificatie Uren & Onkosten Bijlage"
-    ]
-  },
-  {
     id: "wiskunde-vaktaal-1egraad",
     code: "VIVES-01122026",
     title: "Wiskunde Vaktaal 1ste Graad",
