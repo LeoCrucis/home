@@ -20,7 +20,8 @@ const CATEGORIES = [
   "Educatie & E-books",
   "Techniek",
   "Leo Crucis Intern",
-  "Wiskunde"
+  "Wiskunde",
+  "Latex"
 ];
 
 const CATEGORY_ICONS = {
@@ -31,7 +32,8 @@ const CATEGORY_ICONS = {
   "Educatie & E-books": "graduation-cap",
   "Techniek": "cpu",
   "Leo Crucis Intern": "shield",
-  "Wiskunde": "calculator"
+  "Wiskunde": "calculator",
+  "Latex": "cpu"
 };
 
 const pdfDocuments = [
@@ -68,5 +70,22 @@ const pdfDocuments = [
       "De helft van de leerstof van techniek S1F1",
     toc: ["Inhoud"],
     fileUrl: "files/techniek/Techniek_vakinhoud_1.pdf"
-  }
+  },
+  {
+  id: "Latex cursus",
+  code: "LaC-031220261019",
+  title: "Latex cursus",
+  category: "Latex",
+  sizeMB: 1,
+  pages: 35,
+  date: "2026-12-03",
+  version: "v1.0",
+  downloads: 0,
+  author: "Lander Cocquit",
+  tags: ["Latex"],
+  description:
+    "Hoe ga je te werk met latex voor beginners",
+  toc: ["Inhoud"],
+  fileUrl: "files/latex/LaTeX_Cursus_Leo_Crucis.pdf"
+}
 ];
