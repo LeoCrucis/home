@@ -9,7 +9,6 @@ let state = {
   selectedTag: null,
   sortBy: "popular",
   viewMode: "grid",
-  typeFilter: "all", // "all" | "pdf" | "html"
   selectedIds: new Set(),
   activeModalDocId: null
 };
@@ -19,56 +18,99 @@ function isHtmlDoc(doc) {
   return doc && (doc.type === "html" || (doc.fileUrl && doc.fileUrl.toLowerCase().endsWith(".html")));
 }
 
-function openAppletInNewTab(docId) {
-  const doc = pdfDocuments.find(d => d.id === docId);
-  if (!doc || !doc.fileUrl) return;
-  window.open(doc.fileUrl, "_blank", "noopener,noreferrer");
-  doc.downloads = (doc.downloads || 0) + 1;
-  showToast(`"${doc.title}" geopend in nieuw tabblad`, "success");
-  if (state.activeModalDocId === doc.id) {
-    setText("modalDownloads", `${doc.downloads.toLocaleString("nl-NL")}x`);
-  }
+function openAppletInNewTab(appletId) {
+  const list = typeof htmlApplets !== "undefined" ? htmlApplets : [];
+  const applet = list.find(a => a.id === appletId) || pdfDocuments.find(d => d.id === appletId);
+  if (!applet || !applet.fileUrl) return;
+  window.open(applet.fileUrl, "_blank", "noopener,noreferrer");
+  showToast(`"${applet.title}" geopend in nieuw tabblad`, "success");
 }
 
+function downloadApplet(appletId) {
+  const list = typeof htmlApplets !== "undefined" ? htmlApplets : [];
+  const applet = list.find(a => a.id === appletId);
+  if (!applet || !applet.fileUrl) return;
+  const a = document.createElement("a");
+  a.href = applet.fileUrl;
+  a.download = applet.fileUrl.split("/").pop() || "applet.html";
+  a.rel = "noopener";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  showToast(`"${applet.title}" wordt gedownload...`, "success");
+}
 
-function setTypeFilter(filter) {
-  if (!["all", "pdf", "html"].includes(filter)) return;
-  state.typeFilter = filter;
-  updateTypeTabs();
-  renderDocuments();
+function renderAppletsPage() {
+  const grid = document.getElementById("appletsGrid");
+  const empty = document.getElementById("appletsEmpty");
+  if (!grid) return;
+
+  const list = typeof htmlApplets !== "undefined" ? htmlApplets : [];
+  if (!list.length) {
+    grid.innerHTML = "";
+    if (empty) empty.classList.remove("hidden");
+    return;
+  }
+  if (empty) empty.classList.add("hidden");
+
+  grid.innerHTML = list
+    .map(applet => {
+      const tags = (applet.tags || [])
+        .slice(0, 4)
+        .map(
+          t =>
+            `<span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">#${escapeHtml(
+              t
+            )}</span>`
+        )
+        .join("");
+      return `
+      <article class="group bg-white rounded-2xl border border-slate-200/90 hover:border-slate-300 hover:shadow-md transition-all duration-200 flex flex-col overflow-hidden">
+        <div class="p-5 flex-1">
+          <div class="flex items-start gap-3 mb-3.5">
+            <div class="w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 text-blue-700 flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600 transition-colors">
+              <i data-lucide="play-circle" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-base font-bold text-slate-900 leading-snug">${escapeHtml(
+                applet.title
+              )}</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(
+                applet.version || "v1.0"
+              )} · ${escapeHtml(applet.date || "")}</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">${escapeHtml(
+            applet.description || ""
+          )}</p>
+          <div class="flex flex-wrap gap-1.5">${tags}</div>
+        </div>
+        <div class="px-5 py-3.5 bg-slate-50/80 border-t border-slate-100 flex items-center justify-end gap-2">
+          <button onclick="downloadApplet('${applet.id}')"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50 transition-colors cursor-pointer">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Download</span>
+          </button>
+          <button onclick="openAppletInNewTab('${applet.id}')"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            <span>Openen in nieuw tabblad</span>
+          </button>
+        </div>
+      </article>`;
+    })
+    .join("");
+
   if (window.lucide) lucide.createIcons();
 }
 
-function updateTypeTabs() {
-  const counts = {
-    all: pdfDocuments.length,
-    pdf: pdfDocuments.filter(d => !isHtmlDoc(d)).length,
-    html: pdfDocuments.filter(d => isHtmlDoc(d)).length
-  };
-  const elAll = document.getElementById("typeCountAll");
-  const elPdf = document.getElementById("typeCountPdf");
-  const elHtml = document.getElementById("typeCountHtml");
-  if (elAll) elAll.textContent = String(counts.all);
-  if (elPdf) elPdf.textContent = String(counts.pdf);
-  if (elHtml) elHtml.textContent = String(counts.html);
 
-  document.querySelectorAll(".type-tab").forEach(btn => {
-    const f = btn.getAttribute("data-type-filter");
-    const active = f === state.typeFilter;
-    if (active) {
-      btn.className = "type-tab flex-1 min-w-[7rem] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-lc-maroon text-white shadow-sm";
-    } else {
-      btn.className = "type-tab flex-1 min-w-[7rem] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer text-slate-600 hover:bg-slate-50";
-    }
-  });
-}
 
 document.addEventListener("DOMContentLoaded", () => {
   if (typeof pdfDocuments === "undefined") {
     console.error("documents.js niet geladen");
     return;
   }
-  updateTypeTabs();
   renderCategories();
   renderPopularTags();
   renderDocuments();
@@ -80,10 +122,6 @@ function getFilteredDocuments() {
   const q = state.searchQuery.trim().toLowerCase();
 
   let filtered = pdfDocuments.filter(doc => {
-    // Sectiefilter: Alles / Bestanden (PDF) / Applets (HTML)
-    if (state.typeFilter === "pdf" && isHtmlDoc(doc)) return false;
-    if (state.typeFilter === "html" && !isHtmlDoc(doc)) return false;
-
     const matchesCategory =
       state.selectedCategory === "Alle bestanden" ||
       doc.category === state.selectedCategory;
@@ -221,14 +259,6 @@ function renderDocuments() {
 
   const resultCount = document.getElementById("resultCount");
   if (resultCount) resultCount.textContent = docs.length;
-
-  // Label naast teller aanpassen aan actieve sectie
-  const resultLabel = document.getElementById("resultCountLabel");
-  if (resultLabel) {
-    if (state.typeFilter === "html") resultLabel.textContent = "applets gevonden";
-    else if (state.typeFilter === "pdf") resultLabel.textContent = "bestanden gevonden";
-    else resultLabel.textContent = "items gevonden";
-  }
 
   const headerTotal = document.getElementById("headerTotalCount");
   if (headerTotal) {
@@ -501,12 +531,10 @@ function resetAllFilters() {
   state.searchQuery = "";
   state.selectedCategory = "Alle bestanden";
   state.selectedTag = null;
-  state.typeFilter = "all";
   const searchInput = document.getElementById("searchInput");
   const clearSearchBtn = document.getElementById("clearSearchBtn");
   if (searchInput) searchInput.value = "";
   if (clearSearchBtn) clearSearchBtn.classList.add("hidden");
-  updateTypeTabs();
   renderCategories();
   renderPopularTags();
   renderDocuments();

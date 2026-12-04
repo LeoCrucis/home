@@ -9,8 +9,10 @@
  * - Een PDF in de map "files/" is NIET genoeg.
  *   Je moet het document HIER in de array pdfDocuments zetten.
  * - date altijd als YYYY-MM-DD (bijv. "2026-12-01")
- * - fileUrl: relatief pad naar de echte PDF of HTML, bijv. "files/wiskunde/naam.pdf"
- * - type: "pdf" (standaard) of "html" voor interactieve applets
+ * - fileUrl: relatief pad naar de echte PDF, bijv. "files/wiskunde/naam.pdf"
+ *
+ * HTML-applets horen NIET in pdfDocuments.
+ * Zet die in htmlApplets (eigen tabblad in de header).
  */
 
 const CATEGORIES = [
@@ -22,8 +24,7 @@ const CATEGORIES = [
   "Techniek",
   "Leo Crucis Intern",
   "Wiskunde",
-  "Latex",
-  "Simulaties"
+  "Latex"
 ];
 
 const CATEGORY_ICONS = {
@@ -35,8 +36,7 @@ const CATEGORY_ICONS = {
   "Techniek": "cpu",
   "Leo Crucis Intern": "shield",
   "Wiskunde": "calculator",
-  "Latex": "cpu",
-  "Simulaties": "play-circle"
+  "Latex": "cpu"
 };
 
 const pdfDocuments = [
@@ -93,41 +93,32 @@ const pdfDocuments = [
       "Hoe ga je te werk met latex voor beginners",
     toc: ["Inhoud"],
     fileUrl: "files/latex/LaTeX_Cursus_Leo_Crucis.pdf"
-  },
+  }
+];
+
+/**
+ * Interactieve HTML-applets — eigen tabblad in de header.
+ * Verschijnen NIET in het documentenarchief.
+ */
+const htmlApplets = [
   {
     id: "applet-tandwiel-simulatie",
-    code: "SIM-TAND-04122026",
     title: "Tandwiel Simulatie",
-    category: "Simulaties",
-    type: "html",
-    sizeMB: 0.05,
-    pages: 0,
-    date: "2026-12-04",
-    version: "v1.0",
-    downloads: 0,
-    author: "Lander Cocquit",
-    tags: ["tandwiel", "simulatie", "techniek", "interactief", "applet"],
     description:
-      "Interactieve HTML-simulatie van tandwielen. Voeg tandwielen toe, pas het aantal tanden aan, wijzig snelheid en draairichting, en zie live hoe de overbrenging werkt.",
-    toc: ["Canvas-simulatie", "Bedieningspaneel", "Thema licht/donker"],
-    fileUrl: "applets/tandwiel_simulatie.html"
+      "Interactieve simulatie van tandwielen. Voeg tandwielen toe, pas het aantal tanden aan, wijzig snelheid en draairichting, en zie live hoe de overbrenging werkt.",
+    fileUrl: "applets/tandwiel_simulatie.html",
+    tags: ["tandwiel", "techniek", "simulatie"],
+    version: "v1.0",
+    date: "2026-12-04"
   },
   {
     id: "applet-overbrengingen-simulatie",
-    code: "SIM-OVER-04122026",
     title: "Overbrengingen Simulatie — Riem, Ketting & Spanrol",
-    category: "Simulaties",
-    type: "html",
-    sizeMB: 0.07,
-    pages: 0,
-    date: "2026-12-04",
-    version: "v1.0",
-    downloads: 0,
-    author: "Lander Cocquit",
-    tags: ["riem", "ketting", "spanrol", "overbrenging", "simulatie", "techniek", "interactief", "applet"],
     description:
-      "Interactieve HTML-simulatie van vijf overbrengingstypes: gewone riem, gekruiste riem, tandriem, ketting en riemschijf met spanrol. Stel diameters/tanden in en bekijk trek- en slappe zijde live.",
-    toc: ["Canvas-simulatie", "5 overbrengingstypes", "Spanrol-instellingen", "Thema licht/donker"],
-    fileUrl: "applets/overbrengingen_simulatie.html"
+      "Vijf overbrengingstypes: gewone riem, gekruiste riem, tandriem, ketting en riemschijf met spanrol. Stel diameters/tanden in en bekijk trek- en slappe zijde live.",
+    fileUrl: "applets/overbrengingen_simulatie.html",
+    tags: ["riem", "ketting", "spanrol", "overbrenging", "techniek"],
+    version: "v1.0",
+    date: "2026-12-04"
   }
 ];

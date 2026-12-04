@@ -1,6 +1,6 @@
 # Leo Crucis — Documentenarchief (single-page)
 
-Alles in **één HTML-pagina** met hash-navigatie (`#archief`, `#over-ons`, `#crucisos`).
+Alles in **één HTML-pagina** met hash-navigatie (`#archief`, `#applets`, `#over-ons`, `#crucisos`).
 
 ## Waarom single-page?
 
@@ -17,15 +17,25 @@ Eén HTML + lichte client-side routing lost dat permanent op:
 
 | Bestand | Doel |
 |---------|------|
-| `index.html` | De hele site (archief + over-ons + CrucisOS) |
-| `documents.js` | Alle documenten — hier voeg je nieuwe PDF’s toe |
-| `app.js` | Applicatielogica van het archief |
+| `index.html` | De hele site (archief + applets + over-ons + CrucisOS) |
+| `documents.js` | PDF-documenten (`pdfDocuments`) én applets (`htmlApplets`) |
+| `app.js` | Applicatielogica |
 | `logo.png` | Logo |
 | `files/` | PDF-bestanden |
+| `applets/` | HTML-simulaties |
 
 ## Documenten toevoegen
 
-Open `documents.js` en voeg een object toe aan `pdfDocuments` (zie oude README voor het formaat).
+Open `documents.js` en voeg een object toe aan `pdfDocuments`.
+
+## Applets toevoegen
+
+1. Zet het `.html`-bestand in `applets/`
+2. Voeg een object toe aan `htmlApplets` in `documents.js`
+
+Applets staan **niet** in het archief. Ze hebben een eigen tabblad **Applets** in de header.
+- **Openen in nieuw tabblad**
+- **Download** van het HTML-bestand
 
 ## Lokaal testen
 
@@ -34,25 +44,8 @@ npx serve .
 ```
 
 Open daarna `http://localhost:3000` (of de poort die serve toont).  
-Navigeer met de header of direct via `#over-ons` / `#crucisos`.
+Navigeer met de header of direct via `#applets` / `#over-ons` / `#crucisos`.
 
 ## Publiceren op GitHub Pages
 
-Zelfde als voorheen: push de inhoud van deze map naar de root (of `/docs`) van je repo en zet Pages aan.
-
-## HTML-applets (Simulaties)
-
-Interactieve HTML-bestanden staan in de map `applets/`.
-
-| Bestand | Beschrijving |
-|---------|--------------|
-| `applets/tandwiel_simulatie.html` | Tandwiel-simulatie |
-| `applets/overbrengingen_simulatie.html` | Riem / ketting / spanrol |
-
-Ze verschijnen in het archief onder categorie **Simulaties**.
-- **Openen** → opent in een nieuw tabblad
-- **Download** → downloadt het HTML-bestand
-
-Nieuwe applet toevoegen:
-1. Zet het `.html`-bestand in `applets/`
-2. Voeg een object toe in `documents.js` met `type: "html"` en `fileUrl: "applets/jouwbestand.html"`
+Push de inhoud van deze map naar de root (of `/docs`) van je repo en zet Pages aan.
