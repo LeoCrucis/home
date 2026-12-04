@@ -110,6 +110,18 @@ const APPLET_CATEGORIES = [
 
 const htmlApplets = [
   {
+    id: "applet-bijbel",
+    title: "Bijbel",
+    category: "Overig",
+    description:
+      "Lees de Bijbel digitaal. Neem even de tijd om tot rust te komen en dichter bij Christus te komen.",
+    fileUrl: "applets/bijbel.html",
+    tags: ["bijbel", "geloof", "lezen"],
+    version: "v1.0",
+    date: "2026-12-04",
+    author: "Leo Crucis"
+  },
+  {
     id: "applet-tandwiel-simulatie",
     title: "Tandwiel Simulatie",
     category: "Mechanica",
@@ -121,6 +133,7 @@ const htmlApplets = [
     date: "2026-12-04",
     author: "Lander Cocquit"
   },
+
   {
     id: "applet-overbrengingen-simulatie",
     title: "Overbrengingen Simulatie — Riem, Ketting & Spanrol",

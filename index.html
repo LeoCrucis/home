@@ -43,9 +43,67 @@
       padding: 0 2px;
       border-radius: 3px;
     }
+    /* Bijbel welcome popup */
+    #bijbelPopupOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    #bijbelPopupOverlay.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+    #bijbelPopup {
+      background: white;
+      border-radius: 1.25rem;
+      max-width: 28rem;
+      width: 100%;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+      border: 1px solid #e2e8f0;
+      transform: translateY(12px) scale(0.98);
+      transition: transform 0.25s ease;
+    }
+    #bijbelPopupOverlay.visible #bijbelPopup {
+      transform: translateY(0) scale(1);
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-red-100 selection:text-lc-maroon">
+
+  <!-- Bijbel welkomst-popup (alleen 1× per browser via localStorage) -->
+  <div id="bijbelPopupOverlay" role="dialog" aria-modal="true" aria-labelledby="bijbelPopupTitle">
+    <div id="bijbelPopup" class="p-6 sm:p-7">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-lc-maroon/10 text-lc-maroon flex items-center justify-center shrink-0">
+          <i data-lucide="book-open" class="w-5 h-5"></i>
+        </div>
+        <h2 id="bijbelPopupTitle" class="text-lg font-semibold text-slate-900 leading-snug">Even tot rust komen?</h2>
+      </div>
+      <p class="text-sm text-slate-600 leading-relaxed mb-6">
+        Tussen alles wat vandaag om je aandacht vraagt door: alles gaat snel en je bent hier vast om iets op te zoeken, te downloaden of uit te proberen. Maar heb je niet even zin om te kalmeren bij de Bijbel, al is het maar kort, om dichter bij Christus te komen?
+      </p>
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button type="button" id="bijbelPopupOpenBtn"
+          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-lc-maroon hover:bg-lc-maroon-dark text-white text-sm font-semibold transition-colors cursor-pointer">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          Bijbel
+        </button>
+        <button type="button" id="bijbelPopupDismissBtn"
+          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium transition-colors cursor-pointer">
+          Verder naar de site
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- ÉÉN GEMEENSCHAPPELIJKE HEADER -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
@@ -61,6 +119,7 @@
 
         <div class="flex items-center gap-3 sm:gap-5">
           <nav class="flex items-center gap-4 sm:gap-5 text-sm font-medium" id="mainNav">
+            <a href="applets/bijbel.html" target="_blank" rel="noopener noreferrer" class="text-slate-600 hover:text-lc-maroon transition-colors">Bijbel</a>
             <a href="#archief" data-nav="archief" class="nav-link text-lc-maroon">Archief</a>
             <a href="#applets" data-nav="applets" class="nav-link text-slate-600 hover:text-lc-maroon transition-colors">Applets</a>
             <a href="#crucisos" data-nav="crucisos" class="nav-link text-slate-600 hover:text-lc-maroon transition-colors flex items-center gap-1.5">
@@ -688,6 +747,45 @@
 
     window.addEventListener('hashchange', handleHash);
     document.addEventListener('DOMContentLoaded', handleHash);
+
+    // Bijbel-popup: toon één keer per browser (localStorage)
+    (function initBijbelPopup() {
+      const STORAGE_KEY = 'lc_bijbel_popup_seen';
+      const overlay = document.getElementById('bijbelPopupOverlay');
+      const openBtn = document.getElementById('bijbelPopupOpenBtn');
+      const dismissBtn = document.getElementById('bijbelPopupDismissBtn');
+      if (!overlay || !openBtn || !dismissBtn) return;
+
+      function closePopup() {
+        overlay.classList.remove('visible');
+        try { localStorage.setItem(STORAGE_KEY, '1'); } catch (e) {}
+      }
+
+      function openBijbel() {
+        window.open('applets/bijbel.html', '_blank', 'noopener,noreferrer');
+        closePopup();
+      }
+
+      openBtn.addEventListener('click', openBijbel);
+      dismissBtn.addEventListener('click', closePopup);
+
+      // Escape sluit ook
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && overlay.classList.contains('visible')) {
+          closePopup();
+        }
+      });
+
+      let seen = false;
+      try { seen = localStorage.getItem(STORAGE_KEY) === '1'; } catch (e) {}
+      if (!seen) {
+        // Klein uitstel zodat de pagina eerst kan renderen
+        setTimeout(function () {
+          overlay.classList.add('visible');
+          if (window.lucide) lucide.createIcons();
+        }, 400);
+      }
+    })();
   </script>
 </body>
 </html>
