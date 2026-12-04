@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tandwiel Simulatie</title>
+    <!-- Tailwind CSS voor een strakke, minimalistische interface -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+        }
+        /* Verberg standaard pijltjes van number input voor strakke custom stepper */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+        /* Strakke schuifregelaar styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            background: #3b82f6;
+            cursor: pointer;
+            margin-top: -6px;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+            transition: transform 0.1s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #334155;
+            border-radius: 999px;
+        }
+        body.light-mode input[type=range]::-webkit-slider-runnable-track {
+            background: #cbd5e1;
+        }
+    </style>
+</head>
+<body class="min-h-screen lg:h-screen flex flex-col lg:flex-row bg-slate-950 text-slate-50 select-none transition-colors duration-200">
+
+    <!-- LINKERGEDEELTE: Groot HTML5 Canvas voor de tandwiel-simulatie -->
+    <main id="canvas-wrapper" class="relative w-full lg:flex-1 h-[55vh] lg:h-full bg-slate-900 overflow-hidden transition-colors duration-200">
+        <canvas id="gearCanvas"></canvas>
+
+        <!-- Compacte thema- en cameraknoppen rechtsboven in het canvas -->
+        <div id="camera-toolbar" class="absolute top-3 right-3 flex items-center gap-1.5 bg-slate-950/80 backdrop-blur-xs p-1.5 rounded-xl border border-slate-800 transition-colors duration-200">
+            <button id="btn-theme-toggle" onclick="toggleTheme()" title="Wissel lichte / donkere modus" class="px-2.5 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
+                <span id="theme-icon">☀️</span>
+                <span id="theme-text">Licht</span>
+            </button>
+            <div id="toolbar-divider" class="w-px h-5 bg-slate-800 mx-0.5"></div>
+            <button onclick="zoomCamera(1.2)" title="Inzoomen" class="cam-btn w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm flex items-center justify-center transition-colors">+</button>
+            <button onclick="zoomCamera(1 / 1.2)" title="Uitzoomen" class="cam-btn w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm flex items-center justify-center transition-colors">−</button>
+            <button onclick="resetCamera()" title="Overzicht herstellen" class="cam-btn px-2.5 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs flex items-center justify-center transition-colors">Reset</button>
+        </div>
+    </main>
+
+    <!-- RECHTERGEDEELTE: Compact bedieningspaneel -->
+    <aside id="control-panel" class="w-full lg:w-[375px] lg:max-w-[375px] shrink-0 bg-slate-900/95 border-t lg:border-t-0 lg:border-l border-slate-800 p-4 sm:p-5 flex flex-col gap-3.5 lg:h-full lg:overflow-hidden transition-colors duration-200">
+        
+        <!-- 1. Afspeel-, Stap- en Resetknoppen -->
+        <section class="flex flex-col gap-2 shrink-0">
+            <div class="grid grid-cols-3 gap-2">
+                <button id="btn-play-pause" onclick="togglePlay()" class="py-2.5 px-2.5 rounded-xl font-semibold text-xs sm:text-sm text-white bg-blue-600 hover:bg-blue-500 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 shadow-sm">
+                    <span id="play-icon">⏸</span>
+                    <span id="play-text">Pauze</span>
+                </button>
+                <button id="btn-step" onclick="stepOneTooth()" title="Draai exact 1 tand verder" class="py-2.5 px-2.5 rounded-xl font-semibold text-xs sm:text-sm text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5">
+                    <span>⏭</span>
+                    <span>1 Stap</span>
+                </button>
+                <button id="btn-reset-angles" onclick="resetAngles()" title="Zet beginstand terug naar 0°" class="py-2.5 px-2.5 rounded-xl font-semibold text-xs sm:text-sm text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5">
+                    <span>↺</span>
+                    <span>0° Stand</span>
+                </button>
+            </div>
+
+            <button id="btn-direction" onclick="toggleDirection()" class="w-full py-2 px-3 rounded-xl font-semibold text-xs text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                <span id="dir-icon" class="text-sm text-blue-500 font-bold">↻</span>
+                <span id="dir-text">Draairichting: Rechtsom</span>
+            </button>
+        </section>
+
+        <!-- 2. Snelheidsregelaar -->
+        <section id="speed-box" class="flex flex-col gap-1.5 shrink-0 bg-slate-800/40 p-3 rounded-xl border border-slate-800 transition-colors duration-200">
+            <div id="speed-header" class="flex items-center justify-between text-xs font-semibold text-slate-400">
+                <span>Snelheid (Motor / Tandwiel 1)</span>
+                <span id="speed-display" class="text-slate-200 font-bold">20 RPM (1.0x)</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="text-[11px] text-slate-500">0.1x</span>
+                <input type="range" id="speed-slider" min="2" max="50" value="20" oninput="updateBaseSpeed(this.value)" class="w-full">
+                <span class="text-[11px] text-slate-500">2.5x</span>
+            </div>
+        </section>
+
+        <!-- 3. Tandwielen beheren (Onbeperkt toevoegen/verwijderen + natuurlijke getallen) -->
+        <section class="flex flex-col gap-2.5 flex-1 min-h-0">
+            <div class="flex items-center justify-between shrink-0">
+                <span id="gear-section-title" class="text-xs font-bold uppercase tracking-wider text-slate-400">Tandwielen (<span id="gear-count">2</span>)</span>
+                <button onclick="addGear()" class="py-1.5 px-3 rounded-xl font-semibold text-xs bg-blue-600 hover:bg-blue-500 text-white active:scale-[0.98] transition-all flex items-center gap-1.5 shadow-sm">
+                    <span class="text-sm font-bold leading-none">+</span>
+                    <span>Tandwiel</span>
+                </button>
+            </div>
+
+            <!-- Dynamische, scrollbare lijst van alle tandwielen -->
+            <div id="gear-list" class="flex flex-col gap-2 overflow-y-auto pr-1 flex-1 min-h-[160px]">
+                <!-- Wordt gevuld door renderGearList() -->
+            </div>
+        </section>
+
+        <!-- 4. Weergave-opties -->
+        <section id="options-section" class="grid grid-cols-1 gap-1.5 shrink-0 pt-2 border-t border-slate-800 transition-colors duration-200">
+            <label class="option-row flex items-center justify-between cursor-pointer bg-slate-800/40 hover:bg-slate-800/70 px-3 py-2 rounded-xl border border-slate-800/80 transition-colors">
+                <span class="option-label text-xs font-semibold text-slate-300">Draairichting pijlen</span>
+                <input type="checkbox" checked onchange="state.showArrows = this.checked" class="sr-only peer">
+                <div class="toggle-track w-8 h-4 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all relative peer-checked:bg-blue-600"></div>
+            </label>
+
+            <label class="option-row flex items-center justify-between cursor-pointer bg-slate-800/40 hover:bg-slate-800/70 px-3 py-2 rounded-xl border border-slate-800/80 transition-colors">
+                <span class="option-label text-xs font-semibold text-slate-300">Contactpunten</span>
+                <input type="checkbox" checked onchange="state.showContacts = this.checked" class="sr-only peer">
+                <div class="toggle-track w-8 h-4 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all relative peer-checked:bg-blue-600"></div>
+            </label>
+
+            <label class="option-row flex items-center justify-between cursor-pointer bg-slate-800/40 hover:bg-slate-800/70 px-3 py-2 rounded-xl border border-slate-800/80 transition-colors">
+                <span class="option-label text-xs font-semibold text-slate-300">RPM & Tanden labels</span>
+                <input type="checkbox" checked onchange="state.showLabels = this.checked" class="sr-only peer">
+                <div class="toggle-track w-8 h-4 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all relative peer-checked:bg-blue-600"></div>
+            </label>
+        </section>
+
+    </aside>
+
+    <script>
+        /**
+         * TANDWIEL SIMULATIE
+         * Exacte steekcirkel-ingrijping (R = m * z / 2) voor een willekeurig aantal tandwielen,
+         * met elektromotorbehuizing achter het aandrijvende tandwiel en natuurlijke getallen voor tanden.
+         */
+
+        const GEAR_PALETTE = [
+            { color: '#3b82f6', stroke: '#93c5fd', lightStroke: '#1d4ed8', dot: '#ef4444' }, // Blauw
+            { color: '#10b981', stroke: '#6ee7b7', lightStroke: '#047857', dot: '#facc15' }, // Groen
+            { color: '#f97316', stroke: '#fdba74', lightStroke: '#c2410c', dot: '#38bdf8' }, // Oranje
+            { color: '#8b5cf6', stroke: '#c4b5fd', lightStroke: '#6d28d9', dot: '#fde047' }, // Paars
+            { color: '#ec4899', stroke: '#f9a8d4', lightStroke: '#be185d', dot: '#a7f3d0' }, // Roze
+            { color: '#06b6d4', stroke: '#67e8f9', lightStroke: '#0e7490', dot: '#fca5a5' }, // Cyaan
+            { color: '#eab308', stroke: '#fef08a', lightStroke: '#a16207', dot: '#3b82f6' }  // Geel
+        ];
+
+        const TOOTH_OPTIONS = [12, 16, 20, 24, 30];
+
+        const state = {
+            theme: 'dark',        // 'dark' of 'light'
+            isPlaying: true,
+            baseRpm: 20,          // Toerental van tandwiel 1
+            direction1: 1,        // 1 = rechtsom (klok mee), -1 = linksom (tegen de klok in)
+            showArrows: true,
+            showContacts: true,
+            showLabels: true,
+            userZoom: 1,
+            panX: 0,
+            panY: 0,
+            gears: [
+                { z: 20, angle: 0, ...GEAR_PALETTE[0] },
+                { z: 12, angle: 0, ...GEAR_PALETTE[1] }
+            ]
+        };
+
+        const canvas = document.getElementById('gearCanvas');
+        const ctx = canvas.getContext('2d');
+        let lastTimestamp = 0;
+        const BASE_MODULE = 9; // Vaste tandmodulus in wereldcoördinaten
+
+        // --- INITIALISATIE & CAMERA INTERACTIE ---
+        window.onload = function () {
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            setupCanvasPanZoom();
+            syncMeshingAngles();
+            applyThemeStyles();
+            renderGearList();
+            updateUI();
+            requestAnimationFrame(animationLoop);
+        };
+
+        function resizeCanvas() {
+            const wrapper = document.getElementById('canvas-wrapper');
+            const dpr = window.devicePixelRatio || 1;
+            const rect = wrapper.getBoundingClientRect();
+
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        // Slepen (pannen) en scrollen (zoomen) op het canvas (muis + touch)
+        function setupCanvasPanZoom() {
+            let isDragging = false;
+            let lastX = 0;
+            let lastY = 0;
+
+            canvas.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                lastX = e.clientX;
+                lastY = e.clientY;
+                canvas.style.cursor = 'grabbing';
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                state.panX += e.clientX - lastX;
+                state.panY += e.clientY - lastY;
+                lastX = e.clientX;
+                lastY = e.clientY;
+            });
+
+            window.addEventListener('mouseup', () => {
+                isDragging = false;
+                canvas.style.cursor = 'grab';
+            });
+
+            canvas.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) {
+                    isDragging = true;
+                    lastX = e.touches[0].clientX;
+                    lastY = e.touches[0].clientY;
+                }
+            }, { passive: true });
+
+            canvas.addEventListener('touchmove', (e) => {
+                if (!isDragging || e.touches.length !== 1) return;
+                state.panX += e.touches[0].clientX - lastX;
+                state.panY += e.touches[0].clientY - lastY;
+                lastX = e.touches[0].clientX;
+                lastY = e.touches[0].clientY;
+            }, { passive: true });
+
+            canvas.addEventListener('touchend', () => {
+                isDragging = false;
+            });
+
+            canvas.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+                zoomCamera(factor);
+            }, { passive: false });
+
+            canvas.style.cursor = 'grab';
+        }
+
+        function zoomCamera(factor) {
+            state.userZoom = Math.max(0.25, Math.min(4, state.userZoom * factor));
+        }
+
+        function resetCamera() {
+            state.userZoom = 1;
+            state.panX = 0;
+            state.panY = 0;
+        }
+
+        // Berekent exacte tandfase voor de hele keten (i = 1 t/m N-1) zodat tanden zonder slip ingrijpen
+        function syncMeshingAngles() {
+            for (let i = 1; i < state.gears.length; i++) {
+                const prev = state.gears[i - 1];
+                const curr = state.gears[i];
+                // Raakpunt ligt horizontaal rechts van het vorige tandwiel (hoek = 0 radialen)
+                curr.angle = Math.PI - (prev.angle * prev.z) / curr.z + (Math.PI / curr.z);
+            }
+        }
+
+        // Hoofd animatielus
+        function animationLoop(timestamp) {
+            if (!lastTimestamp) lastTimestamp = timestamp;
+            const dt = (timestamp - lastTimestamp) / 1000;
+            lastTimestamp = timestamp;
+
+            if (state.isPlaying && dt < 0.1 && state.gears.length > 0) {
+                const omega1 = (state.baseRpm / 60) * Math.PI * 2 * state.direction1;
+                state.gears[0].angle += omega1 * dt;
+                syncMeshingAngles();
+            }
+
+            drawScene();
+            requestAnimationFrame(animationLoop);
+        }
+
+        // --- TEKENFUNCTIES ---
+        function drawScene() {
+            const wrapper = document.getElementById('canvas-wrapper');
+            const width = wrapper.clientWidth;
+            const height = wrapper.clientHeight;
+            const isLight = state.theme === 'light';
+
+            // Achtergrond
+            ctx.fillStyle = isLight ? '#f1f5f9' : '#0f172a';
+            ctx.fillRect(0, 0, width, height);
+            drawGrid(width, height, isLight);
+
+            if (state.gears.length === 0) return;
+
+            // 1. Bereken wereld-posities van alle tandwielen op basis van BASE_MODULE
+            const radii = state.gears.map(g => (BASE_MODULE * g.z) / 2);
+            const outerRadii = radii.map(r => r + BASE_MODULE * 0.85);
+
+            const worldPositions = [];
+            let currentX = 0;
+            for (let i = 0; i < state.gears.length; i++) {
+                worldPositions.push({ x: currentX, y: 0 });
+                if (i < state.gears.length - 1) {
+                    currentX += radii[i] + radii[i + 1];
+                }
+            }
+
+            // 2. Bounding box van de volledige opstelling (inclusief motorbehuizing links van tandwiel 1)
+            const motorExtentLeft = BASE_MODULE * 9.5;
+            const minX = worldPositions[0].x - Math.max(outerRadii[0] + 25, motorExtentLeft);
+            const maxX = worldPositions[worldPositions.length - 1].x + outerRadii[outerRadii.length - 1] + 25;
+            const maxOuterR = Math.max(...outerRadii, BASE_MODULE * 6.5);
+            const worldWidth = maxX - minX;
+            const worldHeight = (maxOuterR + 44) * 2;
+            const worldCenterX = (minX + maxX) / 2;
+
+            // Fit-to-screen schaalfactor * handmatige zoom
+            const fitScale = Math.min((width * 0.90) / worldWidth, (height * 0.84) / worldHeight, 1.35);
+            const finalScale = fitScale * state.userZoom;
+
+            ctx.save();
+            ctx.translate(width / 2 + state.panX, height / 2 + state.panY);
+            ctx.scale(finalScale, finalScale);
+            ctx.translate(-worldCenterX, 0);
+
+            // 3. Teken realistische elektromotorbehuizing achter Tandwiel 1
+            drawMotorHousing(ctx, worldPositions[0].x, 0, BASE_MODULE, isLight, state.isPlaying);
+
+            // 4. Verbindingsframe achter de tandwielassen
+            if (worldPositions.length > 1) {
+                ctx.save();
+                ctx.strokeStyle = isLight ? '#cbd5e1' : '#1e293b';
+                ctx.lineWidth = 16;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(worldPositions[0].x, 0);
+                ctx.lineTo(worldPositions[worldPositions.length - 1].x, 0);
+                ctx.stroke();
+
+                ctx.strokeStyle = isLight ? '#94a3b8' : '#334155';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // 5. Teken elk tandwiel in de keten
+            state.gears.forEach((gear, index) => {
+                const pos = worldPositions[index];
+                const dir = (index % 2 === 0) ? state.direction1 : -state.direction1;
+                const rpm = (state.baseRpm * state.gears[0].z) / gear.z;
+
+                drawGear(ctx, pos.x, pos.y, gear, BASE_MODULE, dir, index + 1, rpm, isLight);
+            });
+
+            // 6. Contactpunten (altijd in WIT #ffffff met contrastomlijning)
+            if (state.showContacts) {
+                for (let i = 0; i < state.gears.length - 1; i++) {
+                    const contactX = worldPositions[i].x + radii[i];
+                    drawContactPoint(ctx, contactX, 0, BASE_MODULE, isLight);
+                }
+            }
+
+            ctx.restore();
+        }
+
+        // Tekent een strakke elektromotorbehuizing achter Tandwiel 1
+        function drawMotorHousing(ctx, cx, cy, m, isLight, isRunning) {
+            ctx.save();
+            ctx.translate(cx, cy);
+
+            const bodyLeft = -m * 8.4;
+            const bodyRight = -m * 1.5;
+            const bodyWidth = bodyRight - bodyLeft;
+            const bodyHalfH = m * 4.5;
+
+            const shellFill = isLight ? '#cbd5e1' : '#1e293b';
+            const shellDark = isLight ? '#94a3b8' : '#0f172a';
+            const shellStroke = isLight ? '#475569' : '#64748b';
+            const finColor = isLight ? '#64748b' : '#334155';
+            const boxFill = isLight ? '#e2e8f0' : '#334155';
+
+            // 1. Montagevoet onderaan de motor
+            ctx.fillStyle = shellDark;
+            ctx.strokeStyle = shellStroke;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.roundRect(bodyLeft + m * 0.7, bodyHalfH - m * 0.3, bodyWidth - m * 1.2, m * 1.55, m * 0.35);
+            ctx.fill();
+            ctx.stroke();
+
+            // 2. Aansluitkast (terminal box) bovenop de motorbehuizing
+            ctx.fillStyle = boxFill;
+            ctx.beginPath();
+            ctx.roundRect(bodyLeft + bodyWidth * 0.24, -bodyHalfH - m * 1.75, bodyWidth * 0.48, m * 1.95, m * 0.4);
+            ctx.fill();
+            ctx.stroke();
+
+            // 3. Hoofdbehuizing van de elektromotor
+            ctx.fillStyle = shellFill;
+            ctx.beginPath();
+            ctx.roundRect(bodyLeft, -bodyHalfH, bodyWidth, bodyHalfH * 2, m * 0.9);
+            ctx.fill();
+            ctx.stroke();
+
+            // 4. Ventilatierooster / achterkap links
+            ctx.fillStyle = shellDark;
+            ctx.beginPath();
+            ctx.roundRect(bodyLeft, -bodyHalfH + m * 0.35, m * 1.35, (bodyHalfH - m * 0.35) * 2, [m * 0.8, 0, 0, m * 0.8]);
+            ctx.fill();
+            ctx.stroke();
+
+            // 5. Koelribben (horizontale lijnen op de behuizing)
+            const finCount = 5;
+            const finSpan = bodyHalfH * 1.35;
+            ctx.strokeStyle = finColor;
+            ctx.lineWidth = m * 0.28;
+            ctx.lineCap = 'round';
+            for (let i = 0; i < finCount; i++) {
+                const fy = -finSpan / 2 + (i * finSpan) / (finCount - 1);
+                ctx.beginPath();
+                ctx.moveTo(bodyLeft + m * 1.85, fy);
+                ctx.lineTo(bodyRight - m * 0.75, fy);
+                ctx.stroke();
+            }
+
+            // 6. Uitgaande aandrijfas richting Tandwiel 1
+            ctx.fillStyle = isLight ? '#64748b' : '#94a3b8';
+            ctx.strokeStyle = shellStroke;
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.rect(bodyRight, -m * 1.15, m * 1.5, m * 2.3);
+            ctx.fill();
+            ctx.stroke();
+
+            // 7. Status-LED op de motorbehuizing (groen = actief, amber = gepauzeerd)
+            const ledX = bodyRight - m * 1.05;
+            const ledY = -bodyHalfH + m * 1.1;
+            const ledColor = isRunning ? '#22c55e' : '#f59e0b';
+            ctx.save();
+            ctx.shadowColor = ledColor;
+            ctx.shadowBlur = isRunning ? 9 : 6;
+            ctx.fillStyle = ledColor;
+            ctx.beginPath();
+            ctx.arc(ledX, ledY, m * 0.4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            ctx.strokeStyle = isLight ? '#ffffff' : '#0f172a';
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            ctx.arc(ledX, ledY, m * 0.4, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        function drawGrid(w, h, isLight) {
+            ctx.strokeStyle = isLight ? 'rgba(15, 23, 42, 0.06)' : 'rgba(148, 163, 184, 0.06)';
+            ctx.lineWidth = 1;
+            const step = 32;
+            for (let x = 0; x < w; x += step) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, h);
+                ctx.stroke();
+            }
+            for (let y = 0; y < h; y += step) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(w, y);
+                ctx.stroke();
+            }
+        }
+
+        // Tekent witte contactpunten (#ffffff) met contrastomlijning en subtiele gloed
+        function drawContactPoint(ctx, x, y, m, isLight) {
+            ctx.save();
+            ctx.shadowColor = isLight ? 'rgba(15, 23, 42, 0.45)' : 'rgba(255, 255, 255, 0.75)';
+            ctx.shadowBlur = isLight ? 4 : 8;
+
+            // Buitenste witte gestippelde cirkel
+            ctx.beginPath();
+            ctx.arc(x, y, m * 1.35, 0, Math.PI * 2);
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2.2;
+            ctx.setLineDash([4, 3]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Centrale witte stip met subtiele donkere rand voor maximaal contrast in lichte modus
+            ctx.beginPath();
+            ctx.arc(x, y, 4.2, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+            ctx.lineWidth = 1.4;
+            ctx.strokeStyle = isLight ? '#0f172a' : 'rgba(15, 23, 42, 0.6)';
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        function drawGear(ctx, cx, cy, gear, m, dir, gearNumber, rpm, isLight) {
+            const teeth = gear.z;
+            const pitchRadius = (m * teeth) / 2;
+            const addendum = m * 0.85;
+            const dedendum = m * 1.05;
+            const outerRadius = pitchRadius + addendum;
+            const rootRadius = Math.max(12, pitchRadius - dedendum);
+
+            ctx.save();
+            ctx.translate(cx, cy);
+
+            // 1. Roterend tandwiel-lichaam
+            ctx.save();
+            ctx.rotate(gear.angle);
+
+            ctx.beginPath();
+            const stepAngle = (Math.PI * 2) / teeth;
+
+            for (let i = 0; i < teeth; i++) {
+                const a = i * stepAngle;
+                const a1 = a - stepAngle * 0.28;
+                const a2 = a - stepAngle * 0.16;
+                const a3 = a + stepAngle * 0.16;
+                const a4 = a + stepAngle * 0.28;
+                const a5 = a + stepAngle * 0.50;
+
+                if (i === 0) {
+                    ctx.moveTo(Math.cos(a1) * rootRadius, Math.sin(a1) * rootRadius);
+                } else {
+                    ctx.lineTo(Math.cos(a1) * rootRadius, Math.sin(a1) * rootRadius);
+                }
+                ctx.lineTo(Math.cos(a2) * outerRadius, Math.sin(a2) * outerRadius);
+                ctx.lineTo(Math.cos(a3) * outerRadius, Math.sin(a3) * outerRadius);
+                ctx.lineTo(Math.cos(a4) * rootRadius, Math.sin(a4) * rootRadius);
+                ctx.lineTo(Math.cos(a5) * rootRadius, Math.sin(a5) * rootRadius);
+            }
+            ctx.closePath();
+
+            ctx.fillStyle = gear.color;
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = isLight ? '#0f172a' : '#f8fafc';
+            ctx.stroke();
+
+            // Binnenste uitsparing met spaken
+            const innerRimRadius = rootRadius * 0.72;
+            if (innerRimRadius > 18) {
+                ctx.beginPath();
+                ctx.arc(0, 0, innerRimRadius, 0, Math.PI * 2);
+                ctx.fillStyle = isLight ? '#f8fafc' : '#0f172a';
+                ctx.fill();
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = isLight ? 'rgba(15,23,42,0.2)' : 'rgba(255,255,255,0.2)';
+                ctx.stroke();
+
+                ctx.strokeStyle = gear.color;
+                ctx.lineWidth = Math.max(6, m * 1.15);
+                for (let s = 0; s < 4; s++) {
+                    const sa = (s * Math.PI) / 2;
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.lineTo(Math.cos(sa) * innerRimRadius, Math.sin(sa) * innerRimRadius);
+                    ctx.stroke();
+                }
+            }
+
+            // Steekcirkel (stippellijn)
+            ctx.beginPath();
+            ctx.arc(0, 0, pitchRadius, 0, Math.PI * 2);
+            ctx.strokeStyle = isLight ? 'rgba(15, 23, 42, 0.35)' : 'rgba(255, 255, 255, 0.3)';
+            ctx.lineWidth = 1.2;
+            ctx.setLineDash([4, 4]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Gekleurde referentie-stip (altijd zichtbaar om omwentelingen te tellen)
+            const markerDist = Math.max(14, rootRadius * 0.78);
+            ctx.beginPath();
+            ctx.arc(markerDist, 0, Math.max(6, m * 0.85), 0, Math.PI * 2);
+            ctx.fillStyle = gear.dot;
+            ctx.fill();
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = '#ffffff';
+            ctx.stroke();
+
+            // Centrale as
+            ctx.beginPath();
+            ctx.arc(0, 0, Math.max(9, m * 1.35), 0, Math.PI * 2);
+            ctx.fillStyle = isLight ? '#ffffff' : '#f8fafc';
+            ctx.fill();
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = '#0f172a';
+            ctx.stroke();
+
+            ctx.restore(); // Einde roterend deel
+
+            // 2. Nummer in het midden van de as
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 13px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(gearNumber, 0, 0.5);
+
+            // 3. Gebogen draairichting-pijl
+            if (state.showArrows) {
+                drawDirectionArrow(ctx, outerRadius + 15, dir, isLight ? gear.lightStroke : gear.stroke);
+            }
+
+            // 4. Compacte labels onder het tandwiel
+            if (state.showLabels) {
+                const labelY = outerRadius + 24;
+                ctx.fillStyle = isLight ? '#0f172a' : '#f8fafc';
+                ctx.font = 'bold 13px Inter, sans-serif';
+                ctx.fillText(`${teeth}T`, 0, labelY);
+
+                ctx.fillStyle = isLight ? '#475569' : '#94a3b8';
+                ctx.font = '600 12px Inter, sans-serif';
+                ctx.fillText(`${rpm.toFixed(1).replace('.0', '')} RPM`, 0, labelY + 16);
+            }
+
+            ctx.restore();
+        }
+
+        function drawDirectionArrow(ctx, radius, dir, color) {
+            ctx.save();
+            ctx.strokeStyle = color;
+            ctx.fillStyle = color;
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+
+            const startA = -Math.PI * 0.72;
+            const endA = -Math.PI * 0.28;
+
+            ctx.beginPath();
+            ctx.arc(0, 0, radius, startA, endA);
+            ctx.stroke();
+
+            const tipAngle = dir === 1 ? endA : startA;
+            const tipX = Math.cos(tipAngle) * radius;
+            const tipY = Math.sin(tipAngle) * radius;
+            const tangent = tipAngle + (dir === 1 ? Math.PI / 2 : -Math.PI / 2);
+
+            ctx.beginPath();
+            ctx.moveTo(tipX, tipY);
+            ctx.lineTo(tipX - Math.cos(tangent - 0.45) * 9, tipY - Math.sin(tangent - 0.45) * 9);
+            ctx.lineTo(tipX - Math.cos(tangent + 0.45) * 9, tipY - Math.sin(tangent + 0.45) * 9);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        // --- TANDWIELEN TOEVOEGEN, VERWIJDEREN & NATUURLIJKE GETALLEN INSTELLEN ---
+
+        function addGear() {
+            const idx = state.gears.length;
+            const palette = GEAR_PALETTE[idx % GEAR_PALETTE.length];
+            const defaultZ = idx % 2 === 0 ? 20 : 16;
+
+            state.gears.push({
+                z: defaultZ,
+                angle: 0,
+                ...palette
+            });
+
+            syncMeshingAngles();
+            renderGearList();
+        }
+
+        function removeGear(index) {
+            if (index <= 0 || state.gears.length <= 1) return;
+            state.gears.splice(index, 1);
+
+            state.gears.forEach((g, i) => {
+                const pal = GEAR_PALETTE[i % GEAR_PALETTE.length];
+                g.color = pal.color;
+                g.stroke = pal.stroke;
+                g.lightStroke = pal.lightStroke;
+                g.dot = pal.dot;
+            });
+
+            syncMeshingAngles();
+            renderGearList();
+        }
+
+        // Stelt het aantal tanden in als natuurlijk getal (geheel getal tussen 6 en 60)
+        function setGearTeeth(index, teeth) {
+            if (!state.gears[index]) return;
+            const parsed = Number(teeth);
+            if (!Number.isFinite(parsed)) {
+                renderGearList();
+                return;
+            }
+            const naturalTeeth = Math.max(6, Math.min(60, Math.round(parsed)));
+            state.gears[index].z = naturalTeeth;
+            syncMeshingAngles();
+            renderGearList();
+        }
+
+        function stepGearTeeth(index, delta) {
+            if (!state.gears[index]) return;
+            setGearTeeth(index, state.gears[index].z + delta);
+        }
+
+        function renderGearList() {
+            const listEl = document.getElementById('gear-list');
+            document.getElementById('gear-count').textContent = state.gears.length;
+            const isLight = state.theme === 'light';
+
+            listEl.innerHTML = state.gears.map((gear, idx) => {
+                const rpm = (state.baseRpm * state.gears[0].z) / gear.z;
+                const dirSymbol = ((idx % 2 === 0) ? state.direction1 : -state.direction1) === 1 ? '↻' : '↺';
+                const canDelete = idx > 0 && state.gears.length > 1;
+
+                const toothButtons = TOOTH_OPTIONS.map(t => {
+                    const active = gear.z === t;
+                    const cls = active
+                        ? 'bg-blue-600 text-white border-blue-500'
+                        : isLight
+                            ? 'bg-white text-slate-600 border-slate-300 hover:text-slate-900 hover:bg-slate-100'
+                            : 'bg-slate-900/70 text-slate-400 border-slate-700/80 hover:text-slate-200 hover:bg-slate-800';
+                    return `<button onclick="setGearTeeth(${idx}, ${t})" class="py-1 rounded-lg text-[11px] font-semibold border transition-all ${cls}">${t}T</button>`;
+                }).join('');
+
+                const cardCls = isLight
+                    ? 'bg-slate-50 border-slate-200'
+                    : 'bg-slate-800/70 border-slate-700/80';
+                const titleCls = isLight ? 'text-slate-900' : 'text-slate-100';
+                const badgeCls = isLight ? 'text-slate-600 bg-slate-200/80' : 'text-slate-400 bg-slate-900/80';
+                const delBtnCls = isLight
+                    ? 'bg-white hover:bg-rose-50 text-slate-500 hover:text-rose-600 border-slate-300 hover:border-rose-300'
+                    : 'bg-slate-900/80 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 border-slate-700/80 hover:border-rose-500/40';
+                const motorCls = isLight
+                    ? 'text-blue-700 bg-blue-100 border-blue-200'
+                    : 'text-blue-400 bg-blue-500/10 border-blue-500/20';
+                const stepperBtnCls = isLight
+                    ? 'bg-white hover:bg-slate-100 text-slate-700 border-slate-300'
+                    : 'bg-slate-900 hover:bg-slate-800 text-slate-200 border-slate-700';
+                const inputCls = isLight
+                    ? 'bg-white text-slate-900 border-slate-300 focus:border-blue-500'
+                    : 'bg-slate-950/80 text-slate-100 border-slate-700 focus:border-blue-500';
+
+                return `
+                    <div class="${cardCls} border rounded-xl p-2.5 flex flex-col gap-2 shrink-0 transition-colors duration-200">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="w-3 h-3 rounded-full shrink-0 border ${isLight ? 'border-slate-400/60' : 'border-white/40'}" style="background-color: ${gear.color}"></span>
+                                <span class="text-xs font-bold ${titleCls} truncate">Tandwiel ${idx + 1}</span>
+                                <span class="text-[11px] font-semibold ${badgeCls} px-1.5 py-0.5 rounded-md">${dirSymbol} ${rpm.toFixed(1).replace('.0', '')} RPM</span>
+                            </div>
+                            ${canDelete ? `
+                                <button onclick="removeGear(${idx})" title="Verwijderen" class="w-6 h-6 rounded-lg ${delBtnCls} border flex items-center justify-center text-xs font-bold transition-colors shrink-0">
+                                    ✕
+                                </button>
+                            ` : `
+                                <span class="text-[10px] font-bold uppercase tracking-wider ${motorCls} border px-1.5 py-0.5 rounded-md shrink-0">Motor</span>
+                            `}
+                        </div>
+
+                        <!-- Vrije keuze aantal tanden (natuurlijke getallen 6 t/m 60) -->
+                        <div class="flex items-center justify-between gap-1.5">
+                            <span class="text-[11px] font-semibold ${isLight ? 'text-slate-600' : 'text-slate-400'}">Aantal tanden:</span>
+                            <div class="flex items-center gap-1">
+                                <button onclick="stepGearTeeth(${idx}, -1)" title="1 tand minder" class="w-6 h-6 rounded-lg border ${stepperBtnCls} text-xs font-bold flex items-center justify-center transition-colors">−</button>
+                                <input type="number" min="6" max="60" step="1" value="${gear.z}"
+                                    oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                                    onchange="setGearTeeth(${idx}, this.value)"
+                                    onkeydown="if(event.key==='Enter'){this.blur();}"
+                                    class="w-12 h-6 text-center text-xs font-bold rounded-lg border outline-none ${inputCls}" />
+                                <button onclick="stepGearTeeth(${idx}, 1)" title="1 tand meer" class="w-6 h-6 rounded-lg border ${stepperBtnCls} text-xs font-bold flex items-center justify-center transition-colors">+</button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-5 gap-1">
+                            ${toothButtons}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // --- THEMA WISSELEN (LICHT / DONKER) ---
+        function toggleTheme() {
+            state.theme = state.theme === 'dark' ? 'light' : 'dark';
+            applyThemeStyles();
+            renderGearList();
+        }
+
+        function applyThemeStyles() {
+            const isLight = state.theme === 'light';
+            document.body.className = isLight
+                ? 'light-mode min-h-screen lg:h-screen flex flex-col lg:flex-row bg-slate-100 text-slate-900 select-none transition-colors duration-200'
+                : 'min-h-screen lg:h-screen flex flex-col lg:flex-row bg-slate-950 text-slate-50 select-none transition-colors duration-200';
+
+            document.getElementById('canvas-wrapper').className = isLight
+                ? 'relative w-full lg:flex-1 h-[55vh] lg:h-full bg-slate-100 overflow-hidden transition-colors duration-200'
+                : 'relative w-full lg:flex-1 h-[55vh] lg:h-full bg-slate-900 overflow-hidden transition-colors duration-200';
+
+            document.getElementById('camera-toolbar').className = isLight
+                ? 'absolute top-3 right-3 flex items-center gap-1.5 bg-white/90 backdrop-blur-xs p-1.5 rounded-xl border border-slate-200 shadow-sm transition-colors duration-200'
+                : 'absolute top-3 right-3 flex items-center gap-1.5 bg-slate-950/80 backdrop-blur-xs p-1.5 rounded-xl border border-slate-800 transition-colors duration-200';
+
+            document.getElementById('toolbar-divider').className = isLight
+                ? 'w-px h-5 bg-slate-200 mx-0.5'
+                : 'w-px h-5 bg-slate-800 mx-0.5';
+
+            const themeBtn = document.getElementById('btn-theme-toggle');
+            themeBtn.className = isLight
+                ? 'px-2.5 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors'
+                : 'px-2.5 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors';
+            document.getElementById('theme-icon').textContent = isLight ? '🌙' : '☀️';
+            document.getElementById('theme-text').textContent = isLight ? 'Donker' : 'Licht';
+
+            document.querySelectorAll('.cam-btn').forEach(btn => {
+                btn.className = btn.className.replace(/bg-\S+ hover:bg-\S+ text-\S+/g, '').trim() + (isLight
+                    ? ' bg-slate-100 hover:bg-slate-200 text-slate-700'
+                    : ' bg-slate-800 hover:bg-slate-700 text-slate-200');
+            });
+
+            document.getElementById('control-panel').className = isLight
+                ? 'w-full lg:w-[375px] lg:max-w-[375px] shrink-0 bg-white border-t lg:border-t-0 lg:border-l border-slate-200 p-4 sm:p-5 flex flex-col gap-3.5 lg:h-full lg:overflow-hidden transition-colors duration-200'
+                : 'w-full lg:w-[375px] lg:max-w-[375px] shrink-0 bg-slate-900/95 border-t lg:border-t-0 lg:border-l border-slate-800 p-4 sm:p-5 flex flex-col gap-3.5 lg:h-full lg:overflow-hidden transition-colors duration-200';
+
+            const secondaryBtnCls = isLight
+                ? 'py-2.5 px-2.5 rounded-xl font-semibold text-xs sm:text-sm text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5'
+                : 'py-2.5 px-2.5 rounded-xl font-semibold text-xs sm:text-sm text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5';
+
+            document.getElementById('btn-step').className = secondaryBtnCls;
+            document.getElementById('btn-reset-angles').className = secondaryBtnCls;
+
+            document.getElementById('btn-direction').className = isLight
+                ? 'w-full py-2 px-3 rounded-xl font-semibold text-xs text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 active:scale-[0.98] transition-all flex items-center justify-center gap-2'
+                : 'w-full py-2 px-3 rounded-xl font-semibold text-xs text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 active:scale-[0.98] transition-all flex items-center justify-center gap-2';
+
+            document.getElementById('speed-box').className = isLight
+                ? 'flex flex-col gap-1.5 shrink-0 bg-slate-50 p-3 rounded-xl border border-slate-200 transition-colors duration-200'
+                : 'flex flex-col gap-1.5 shrink-0 bg-slate-800/40 p-3 rounded-xl border border-slate-800 transition-colors duration-200';
+
+            document.getElementById('speed-header').className = isLight
+                ? 'flex items-center justify-between text-xs font-semibold text-slate-600'
+                : 'flex items-center justify-between text-xs font-semibold text-slate-400';
+
+            document.getElementById('speed-display').className = isLight
+                ? 'text-slate-900 font-bold'
+                : 'text-slate-200 font-bold';
+
+            document.getElementById('gear-section-title').className = isLight
+                ? 'text-xs font-bold uppercase tracking-wider text-slate-500'
+                : 'text-xs font-bold uppercase tracking-wider text-slate-400';
+
+            document.getElementById('options-section').className = isLight
+                ? 'grid grid-cols-1 gap-1.5 shrink-0 pt-2 border-t border-slate-200 transition-colors duration-200'
+                : 'grid grid-cols-1 gap-1.5 shrink-0 pt-2 border-t border-slate-800 transition-colors duration-200';
+
+            document.querySelectorAll('.option-row').forEach(row => {
+                row.className = isLight
+                    ? 'option-row flex items-center justify-between cursor-pointer bg-slate-50 hover:bg-slate-100 px-3 py-2 rounded-xl border border-slate-200 transition-colors'
+                    : 'option-row flex items-center justify-between cursor-pointer bg-slate-800/40 hover:bg-slate-800/70 px-3 py-2 rounded-xl border border-slate-800/80 transition-colors';
+            });
+
+            document.querySelectorAll('.option-label').forEach(lbl => {
+                lbl.className = isLight
+                    ? 'option-label text-xs font-semibold text-slate-700'
+                    : 'option-label text-xs font-semibold text-slate-300';
+            });
+
+            document.querySelectorAll('.toggle-track').forEach(track => {
+                track.className = track.className.replace(/bg-slate-\d+/, isLight ? 'bg-slate-300' : 'bg-slate-700');
+            });
+        }
+
+        // --- OVERIGE BEDIENING ---
+        function togglePlay() {
+            state.isPlaying = !state.isPlaying;
+            updateUI();
+        }
+
+        function stepOneTooth() {
+            state.isPlaying = false;
+            const g1 = state.gears[0];
+            const oneToothAngle = (Math.PI * 2) / g1.z;
+            g1.angle += oneToothAngle * state.direction1;
+            syncMeshingAngles();
+            updateUI();
+        }
+
+        function resetAngles() {
+            state.gears[0].angle = 0;
+            syncMeshingAngles();
+        }
+
+        function toggleDirection() {
+            state.direction1 *= -1;
+            renderGearList();
+            updateUI();
+        }
+
+        function updateBaseSpeed(val) {
+            state.baseRpm = parseInt(val, 10);
+            const multiplier = (state.baseRpm / 20).toFixed(1);
+            document.getElementById('speed-display').textContent = `${state.baseRpm} RPM (${multiplier}x)`;
+            renderGearList();
+        }
+
+        function updateUI() {
+            const playBtn = document.getElementById('btn-play-pause');
+            const playIcon = document.getElementById('play-icon');
+            const playText = document.getElementById('play-text');
+
+            if (state.isPlaying) {
+                playIcon.textContent = '⏸';
+                playText.textContent = 'Pauze';
+                playBtn.className = 'py-2.5 px-2.5 rounded-xl font-semibold text-xs sm:text-sm text-white bg-blue-600 hover:bg-blue-500 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 shadow-sm';
+            } else {
+                playIcon.textContent = '▶';
+                playText.textContent = 'Start';
+                playBtn.className = 'py-2.5 px-2.5 rounded-xl font-semibold text-xs sm:text-sm text-white bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5 shadow-sm';
+            }
+
+            document.getElementById('dir-icon').textContent = state.direction1 === 1 ? '↻' : '↺';
+            document.getElementById('dir-text').textContent = state.direction1 === 1 ? 'Draairichting: Rechtsom' : 'Draairichting: Linksom';
+        }
+    </script>
+</body>
+</html>
