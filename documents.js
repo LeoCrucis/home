@@ -64,7 +64,7 @@ const pdfDocuments = [
     date: "2026-12-01",
     version: "v1.0",
     downloads: 0,
-    author: "Lander Cocquit",
+    author: "Leo Crucis",
     language: "Nederlands",
     tags: ["wiskunde", "1ste_graad", "vaktaal", "astroom"],
     description:
@@ -83,7 +83,7 @@ const pdfDocuments = [
     date: "2026-12-02",
     version: "v1.0",
     downloads: 0,
-    author: "Lander Cocquit",
+    author: "Leo Crucis",
     language: "Nederlands",
     tags: ["techniek", "1ste_graad", "astroom"],
     description:
@@ -147,7 +147,7 @@ const htmlApplets = [
     tags: ["tandwielen", "techniek", "simulatie"],
     version: "v1.0",
     date: "2026-12-04",
-    author: "Lander Cocquit"
+    author: "Leo Crucis"
   },
 
   {
@@ -160,6 +160,6 @@ const htmlApplets = [
     tags: ["overbrengingen", "tandwielen", "techniek"],
     version: "v1.0",
     date: "2026-12-04",
-    author: "Lander Cocquit"
+    author: "Leo Crucis"
   }
 ];
