@@ -10,6 +10,9 @@
  *   Je moet het document HIER in de array pdfDocuments zetten.
  * - date altijd als YYYY-MM-DD (bijv. "2026-12-01")
  * - fileUrl: relatief pad naar de echte PDF, bijv. "files/wiskunde/naam.pdf"
+ * - language: taal van het document, bijv. "Nederlands" (voor de taalfilter)
+ * - year: (optioneel) publicatiejaar; ontbreekt het, dan wordt het jaar uit date gehaald
+ * - type: bestandstype, bijv. "pdf" (voor de documenttype-filter)
  * - author: "Leo Crucis" geeft automatisch de Leo Crucis-badge (zie LEO_CRUCIS_AUTHORS)
  * - Er worden max. 20 bestanden per pagina getoond; daarna verschijnt paginering onderaan.
  *
@@ -61,7 +64,8 @@ const pdfDocuments = [
     date: "2026-12-01",
     version: "v1.0",
     downloads: 0,
-    author: "Leo Crucis",
+    author: "Lander Cocquit",
+    language: "Nederlands",
     tags: ["wiskunde", "1ste_graad", "vaktaal", "astroom"],
     description:
       "Hoe je alle vaktaal moet gebruiken en spreken van de eerste graad A-stroom.",
@@ -79,7 +83,8 @@ const pdfDocuments = [
     date: "2026-12-02",
     version: "v1.0",
     downloads: 0,
-    author: "Leo Crucis",
+    author: "Lander Cocquit",
+    language: "Nederlands",
     tags: ["techniek", "1ste_graad", "astroom"],
     description:
       "De helft van de leerstof van techniek S1F1",
@@ -98,6 +103,7 @@ const pdfDocuments = [
     version: "v1.0",
     downloads: 0,
     author: "Lander Cocquit",
+    language: "Nederlands",
     tags: ["Latex"],
     description:
       "Hoe ga je te werk met latex voor beginners",
@@ -141,7 +147,7 @@ const htmlApplets = [
     tags: ["tandwielen", "techniek", "simulatie"],
     version: "v1.0",
     date: "2026-12-04",
-    author: "Leo Crucis"
+    author: "Lander Cocquit"
   },
 
   {
@@ -154,6 +160,6 @@ const htmlApplets = [
     tags: ["overbrengingen", "tandwielen", "techniek"],
     version: "v1.0",
     date: "2026-12-04",
-    author: "Leo Crucis"
+    author: "Lander Cocquit"
   }
 ];

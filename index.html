@@ -37,6 +37,9 @@
     .page-view { display: none; }
     .page-view.active { display: block; }
     .page-view.active.flex-page { display: flex; flex-direction: column; flex: 1; }
+    .filter-section.collapsed .fs-body { display: none; }
+    .filter-section.collapsed .fs-chevron { transform: rotate(-90deg); }
+    #popularTagsContainer::-webkit-scrollbar { width: 4px; }
     mark.search-highlight {
       background-color: rgba(232, 184, 100, 0.35);
       color: inherit;
@@ -176,25 +179,38 @@
       <div class="flex flex-col lg:flex-row gap-8">
 
         <!-- ZIJBALK MET SLIMME FILTERS -->
-        <aside id="sidebar" class="hidden lg:block w-full lg:w-72 shrink-0 space-y-5">
-          <!-- Categorieën -->
-          <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-2xs">
-            <div class="flex items-center justify-between mb-3 px-2">
-              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Categorieën</h2>
-              <span class="text-xs text-slate-400" id="sidebarActiveBadge">Alle</span>
+        <aside id="sidebar" class="hidden lg:block w-full lg:w-72 shrink-0 space-y-3">
+          <div class="flex items-center justify-between px-1 pb-1">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Filters</h2>
+            <div class="flex items-center gap-3 text-xs font-medium">
+              <button type="button" id="toggleAllFiltersBtn" onclick="toggleAllFilterSections()" class="text-slate-500 hover:text-slate-800 cursor-pointer">Alles inklappen</button>
+              <button type="button" onclick="resetSidebarFilters()" class="text-lc-maroon hover:underline cursor-pointer">Herstel</button>
             </div>
-            <nav id="categoryList" class="space-y-1" aria-label="Document categorieën"></nav>
           </div>
-
-          <!-- Extra Filters: Auteur & Pagina-omvang -->
-          <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-2xs space-y-4">
-            <div class="flex items-center justify-between">
-              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Slimme Filters</h2>
-              <button onclick="resetExtraFilters()" class="text-xs text-lc-maroon hover:underline font-medium cursor-pointer">Herstel</button>
+          <section class="filter-section bg-white rounded-2xl border border-slate-200/90 shadow-2xs" data-section="categories">
+            <button type="button" onclick="toggleFilterSection('categories')" aria-expanded="true" class="fs-header w-full flex items-center justify-between gap-2 px-4 py-3.5 cursor-pointer">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Categorieën</span>
+              <span class="flex items-center gap-2"><span class="text-xs text-slate-400" id="sidebarActiveBadge">Alle</span><span class="fs-chevron inline-flex transition-transform duration-200"><i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i></span></span>
+            </button>
+            <div class="fs-body px-4 pb-4">
+              <nav id="categoryList" class="space-y-1" aria-label="Document categorieën"></nav>
             </div>
-
-            <div>
-              <label for="authorFilter" class="block text-xs font-medium text-slate-600 mb-1.5">Auteur</label>
+          </section>
+          <section class="filter-section bg-white rounded-2xl border border-slate-200/90 shadow-2xs" data-section="types">
+            <button type="button" onclick="toggleFilterSection('types')" aria-expanded="true" class="fs-header w-full flex items-center justify-between gap-2 px-4 py-3.5 cursor-pointer">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Documenttype</span>
+              <span class="flex items-center gap-2"><span class="fs-chevron inline-flex transition-transform duration-200"><i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i></span></span>
+            </button>
+            <div class="fs-body px-4 pb-4">
+              <div id="typeFilterList" class="space-y-1"></div>
+            </div>
+          </section>
+          <section class="filter-section bg-white rounded-2xl border border-slate-200/90 shadow-2xs" data-section="author">
+            <button type="button" onclick="toggleFilterSection('author')" aria-expanded="true" class="fs-header w-full flex items-center justify-between gap-2 px-4 py-3.5 cursor-pointer">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Auteur</span>
+              <span class="flex items-center gap-2"><span class="fs-chevron inline-flex transition-transform duration-200"><i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i></span></span>
+            </button>
+            <div class="fs-body px-4 pb-4">
               <div class="relative">
                 <select id="authorFilter" onchange="handleAuthorChange(this.value)" class="w-full appearance-none bg-slate-50 border border-slate-200 text-slate-700 text-xs font-medium rounded-xl pl-3 pr-8 py-2 focus:outline-none focus:ring-2 focus:ring-lc-maroon/20 focus:border-lc-maroon cursor-pointer">
                   <option value="all">Alle auteurs</option>
@@ -202,31 +218,69 @@
                 <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
               </div>
             </div>
-
-            <div>
-              <label for="lengthFilter" class="block text-xs font-medium text-slate-600 mb-1.5">Lengte (pagina's)</label>
-              <div class="relative">
-                <select id="lengthFilter" onchange="handleLengthChange(this.value)" class="w-full appearance-none bg-slate-50 border border-slate-200 text-slate-700 text-xs font-medium rounded-xl pl-3 pr-8 py-2 focus:outline-none focus:ring-2 focus:ring-lc-maroon/20 focus:border-lc-maroon cursor-pointer">
-                  <option value="all">Alle lengtes</option>
-                  <option value="short">Kort (&le; 20 pagina's)</option>
-                  <option value="medium">Gemiddeld (21 – 50 pagina's)</option>
-                  <option value="long">Uitgebreid (&gt; 50 pagina's)</option>
-                </select>
-                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          </section>
+          <section class="filter-section bg-white rounded-2xl border border-slate-200/90 shadow-2xs" data-section="pages">
+            <button type="button" onclick="toggleFilterSection('pages')" aria-expanded="true" class="fs-header w-full flex items-center justify-between gap-2 px-4 py-3.5 cursor-pointer">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Aantal pagina's</span>
+              <span class="flex items-center gap-2"><span class="fs-chevron inline-flex transition-transform duration-200"><i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i></span></span>
+            </button>
+            <div class="fs-body px-4 pb-4">
+              <div class="flex items-center gap-2">
+                <div class="flex-1">
+                  <label for="pagesMin" class="block text-[11px] font-medium text-slate-500 mb-1">Min</label>
+                  <input type="number" id="pagesMin" min="0" step="1" inputmode="numeric" placeholder="0" oninput="handlePagesRange()" class="w-full bg-slate-50 border border-slate-200 text-slate-700 text-xs font-medium rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-lc-maroon/20 focus:border-lc-maroon">
+                </div>
+                <span class="text-slate-300 mt-5">–</span>
+                <div class="flex-1">
+                  <label for="pagesMax" class="block text-[11px] font-medium text-slate-500 mb-1">Max</label>
+                  <input type="number" id="pagesMax" min="0" step="1" inputmode="numeric" placeholder="∞" oninput="handlePagesRange()" class="w-full bg-slate-50 border border-slate-200 text-slate-700 text-xs font-medium rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-lc-maroon/20 focus:border-lc-maroon">
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- Populaire Tags -->
-          <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-2xs">
-            <div class="flex items-center justify-between mb-3 px-1">
-              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Trefwoorden</h2>
-              <button id="resetTagBtn" onclick="selectTag(null)" class="hidden text-xs text-lc-maroon hover:underline font-medium cursor-pointer">Wissen</button>
+          </section>
+          <section class="filter-section bg-white rounded-2xl border border-slate-200/90 shadow-2xs" data-section="biblio">
+            <button type="button" onclick="toggleFilterSection('biblio')" aria-expanded="true" class="fs-header w-full flex items-center justify-between gap-2 px-4 py-3.5 cursor-pointer">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Bibliografie</span>
+              <span class="flex items-center gap-2"><span class="fs-chevron inline-flex transition-transform duration-200"><i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i></span></span>
+            </button>
+            <div class="fs-body px-4 pb-4">
+              <div class="space-y-4">
+                <div>
+                  <p class="text-[11px] font-semibold text-slate-500 mb-1.5">Taal</p>
+                  <div id="languageFilterList" class="space-y-1"></div>
+                </div>
+                <div>
+                  <p class="text-[11px] font-semibold text-slate-500 mb-1.5">Publicatiejaar</p>
+                  <div class="flex items-center gap-2">
+                    <input type="number" id="yearMin" step="1" inputmode="numeric" placeholder="Van" aria-label="Publicatiejaar van" oninput="handleYearRange()" class="w-full bg-slate-50 border border-slate-200 text-slate-700 text-xs font-medium rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-lc-maroon/20 focus:border-lc-maroon">
+                    <span class="text-slate-300">–</span>
+                    <input type="number" id="yearMax" step="1" inputmode="numeric" placeholder="Tot" aria-label="Publicatiejaar tot" oninput="handleYearRange()" class="w-full bg-slate-50 border border-slate-200 text-slate-700 text-xs font-medium rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-lc-maroon/20 focus:border-lc-maroon">
+                  </div>
+                </div>
+              </div>
             </div>
-            <div id="popularTagsContainer" class="flex flex-wrap gap-1.5"></div>
-          </div>
-
-          <!-- Bundelkaart -->
+          </section>
+          <section class="filter-section bg-white rounded-2xl border border-slate-200/90 shadow-2xs" data-section="tags">
+            <button type="button" onclick="toggleFilterSection('tags')" aria-expanded="true" class="fs-header w-full flex items-center justify-between gap-2 px-4 py-3.5 cursor-pointer">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Trefwoorden</span>
+              <span class="flex items-center gap-2"><span class="fs-chevron inline-flex transition-transform duration-200"><i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i></span></span>
+            </button>
+            <div class="fs-body px-4 pb-4">
+              <div class="relative mb-2.5">
+                <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400"><i data-lucide="search" class="w-3.5 h-3.5"></i></div>
+                <input type="text" id="tagSearchInput" oninput="handleTagSearch(this.value)" placeholder="Zoek trefwoord..." class="w-full pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-lg focus:outline-none focus:ring-2 focus:ring-lc-maroon/20 focus:border-lc-maroon">
+              </div>
+              <div id="popularTagsContainer" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto pr-1"></div>
+              <div class="mt-3 flex items-center gap-2">
+                <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                <input type="range" id="tagSlider" min="0" max="100" value="0" step="1" oninput="handleTagSlider(this.value)" aria-label="Blader door trefwoorden" class="w-full accent-[#821516] cursor-pointer">
+              </div>
+              <div class="flex items-center justify-between mt-1.5">
+                <span id="tagCountLabel" class="text-[11px] text-slate-400"></span>
+                <button id="resetTagBtn" onclick="selectTag(null)" class="hidden text-xs text-lc-maroon hover:underline font-medium cursor-pointer">Wissen</button>
+              </div>
+            </div>
+          </section>
           <div class="bg-lc-maroon rounded-2xl p-5 text-white relative overflow-hidden">
             <div class="absolute -right-4 -top-4 w-24 h-24 rounded-full bg-lc-gold/10 blur-xl"></div>
             <div class="flex items-center gap-2.5 mb-2">

@@ -10,6 +10,14 @@ let state = {
   searchQuery: "",
   selectedCategory: "Alle bestanden",
   selectedTag: null,
+  selectedAuthor: "all",
+  pagesMin: null,
+  pagesMax: null,
+  selectedTypes: new Set(),
+  selectedLanguages: new Set(),
+  yearMin: null,
+  yearMax: null,
+  tagSearch: "",
   sortBy: "popular",
   viewMode: "grid",
   selectedIds: new Set(),
@@ -328,8 +336,7 @@ document.addEventListener("DOMContentLoaded", () => {
     console.error("documents.js niet geladen");
     return;
   }
-  renderCategories();
-  renderPopularTags();
+  renderSidebarFilters();
   renderDocuments();
   setupKeyboardShortcuts();
   if (window.lucide) lucide.createIcons();
@@ -346,6 +353,19 @@ function getFilteredDocuments() {
 
     const matchesTag = !state.selectedTag || doc.tags.includes(state.selectedTag);
     if (!matchesTag) return false;
+
+    if (state.selectedAuthor !== "all" && (doc.author || "") !== state.selectedAuthor) return false;
+
+    const pages = Number(doc.pages) || 0;
+    if (state.pagesMin !== null && pages < state.pagesMin) return false;
+    if (state.pagesMax !== null && pages > state.pagesMax) return false;
+
+    if (state.selectedTypes.size && !state.selectedTypes.has(getDocType(doc))) return false;
+    if (state.selectedLanguages.size && !state.selectedLanguages.has(doc.language || "")) return false;
+
+    const year = getDocYear(doc);
+    if (state.yearMin !== null && (year === null || year < state.yearMin)) return false;
+    if (state.yearMax !== null && (year === null || year > state.yearMax)) return false;
 
     if (q.length > 0) {
       const inTitle = doc.title.toLowerCase().includes(q);
@@ -396,7 +416,6 @@ function renderCategories() {
           ? pdfDocuments.length
           : pdfDocuments.filter(d => d.category === cat).length;
       const isActive = state.selectedCategory === cat;
-      const iconName = CATEGORY_ICONS[cat] || "file-text";
 
       return `
         <button
@@ -407,12 +426,7 @@ function renderCategories() {
               : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
           }"
         >
-          <span class="flex items-center gap-2.5 truncate">
-            <i data-lucide="${iconName}" class="w-4 h-4 shrink-0 ${
-              isActive ? "text-lc-gold" : "text-slate-400"
-            }"></i>
-            <span class="truncate">${cat}</span>
-          </span>
+          <span class="truncate">${cat}</span>
           <span class="ml-2 px-2 py-0.5 rounded-full text-[11px] font-semibold ${
             isActive ? "bg-white/15 text-white" : "bg-slate-100 text-slate-500"
           }">${count}</span>
@@ -429,43 +443,281 @@ function renderCategories() {
   if (window.lucide) lucide.createIcons();
 }
 
-function renderPopularTags() {
+/* ---------- Zijbalk: helpers ---------- */
+
+function getDocType(doc) {
+  if (isHtmlDoc(doc)) return "html";
+  const t = String(doc.type || "").trim().toLowerCase();
+  if (t) return t;
+  const m = String(doc.fileUrl || "").toLowerCase().match(/\.([a-z0-9]+)$/);
+  return m ? m[1] : "pdf";
+}
+
+const DOC_TYPE_LABELS = {
+  pdf: "PDF",
+  html: "HTML-applet",
+  docx: "Word (.docx)",
+  doc: "Word (.doc)",
+  pptx: "PowerPoint",
+  xlsx: "Excel",
+  csv: "CSV",
+  txt: "Tekst",
+  epub: "E-book (EPUB)"
+};
+
+function docTypeLabel(type) {
+  return DOC_TYPE_LABELS[type] || String(type).toUpperCase();
+}
+
+function getDocYear(doc) {
+  const y = Number(doc.year);
+  if (Number.isFinite(y) && y > 0) return Math.trunc(y);
+  const m = String(doc.date || "").match(/\d{4}/);
+  return m ? Number(m[0]) : null;
+}
+
+// veilig meegeven van tekst aan inline onclick/onchange
+function jsArg(value) {
+  return `decodeURIComponent('${encodeURIComponent(String(value)).replace(/'/g, "%27")}')`;
+}
+
+function countBy(list, fn) {
+  const counts = new Map();
+  list.forEach(item => {
+    const key = fn(item);
+    if (key === null || key === undefined || key === "") return;
+    counts.set(key, (counts.get(key) || 0) + 1);
+  });
+  return counts;
+}
+
+function checkboxRowHtml(label, count, checked, onchangeCall) {
+  return `
+    <label class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-50 cursor-pointer text-xs font-medium text-slate-600">
+      <span class="flex items-center gap-2 min-w-0">
+        <input type="checkbox" ${checked ? "checked" : ""} onchange="${onchangeCall}" class="w-4 h-4 rounded border-slate-300 text-lc-maroon focus:ring-lc-maroon cursor-pointer">
+        <span class="truncate">${escapeHtml(label)}</span>
+      </span>
+      <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-500">${count}</span>
+    </label>`;
+}
+
+/* ---------- Zijbalk: dichtklappen ---------- */
+
+function toggleFilterSection(id) {
+  const section = document.querySelector(`.filter-section[data-section="${id}"]`);
+  if (!section) return;
+  const collapsed = section.classList.toggle("collapsed");
+  const btn = section.querySelector(".fs-header");
+  if (btn) btn.setAttribute("aria-expanded", String(!collapsed));
+  updateToggleAllLabel();
+}
+
+function toggleAllFilterSections() {
+  const sections = [...document.querySelectorAll(".filter-section")];
+  const anyOpen = sections.some(sec => !sec.classList.contains("collapsed"));
+  sections.forEach(sec => {
+    sec.classList.toggle("collapsed", anyOpen);
+    const btn = sec.querySelector(".fs-header");
+    if (btn) btn.setAttribute("aria-expanded", String(!anyOpen));
+  });
+  updateToggleAllLabel();
+}
+
+function updateToggleAllLabel() {
+  const btn = document.getElementById("toggleAllFiltersBtn");
+  if (!btn) return;
+  const sections = [...document.querySelectorAll(".filter-section")];
+  const anyOpen = sections.some(sec => !sec.classList.contains("collapsed"));
+  btn.textContent = anyOpen ? "Alles inklappen" : "Alles uitklappen";
+}
+
+/* ---------- Zijbalk: filters renderen ---------- */
+
+function renderSidebarFilters() {
+  renderCategories();
+  renderTypeFilter();
+  renderAuthorFilter();
+  renderLanguageFilter();
+  renderYearPlaceholders();
+  renderPopularTags();
+  if (window.lucide) lucide.createIcons();
+}
+
+function renderTypeFilter() {
+  const el = document.getElementById("typeFilterList");
+  if (!el) return;
+  const counts = countBy(pdfDocuments, getDocType);
+  const types = [...counts.keys()].sort((a, b) => docTypeLabel(a).localeCompare(docTypeLabel(b), "nl"));
+  el.innerHTML = types.length
+    ? types
+        .map(t => checkboxRowHtml(docTypeLabel(t), counts.get(t), state.selectedTypes.has(t), `toggleTypeFilter(${jsArg(t)})`))
+        .join("")
+    : `<span class="text-xs text-slate-400">Geen types</span>`;
+}
+
+function toggleTypeFilter(type) {
+  if (state.selectedTypes.has(type)) state.selectedTypes.delete(type);
+  else state.selectedTypes.add(type);
+  state.page = 1;
+  renderTypeFilter();
+  renderDocuments();
+}
+
+function renderAuthorFilter() {
+  const select = document.getElementById("authorFilter");
+  if (!select) return;
+  const counts = countBy(pdfDocuments, d => (d.author || "").trim());
+  const authors = [...counts.keys()].sort((a, b) => a.localeCompare(b, "nl"));
+  if (state.selectedAuthor !== "all" && !counts.has(state.selectedAuthor)) state.selectedAuthor = "all";
+  select.innerHTML =
+    `<option value="all">Alle auteurs (${pdfDocuments.length})</option>` +
+    authors
+      .map(
+        a =>
+          `<option value="${escapeHtml(a)}" ${a === state.selectedAuthor ? "selected" : ""}>${escapeHtml(a)} (${counts.get(a)})</option>`
+      )
+      .join("");
+  select.value = state.selectedAuthor;
+}
+
+function handleAuthorChange(value) {
+  state.selectedAuthor = value || "all";
+  state.page = 1;
+  renderDocuments();
+}
+
+function handlePagesRange() {
+  const toNum = id => {
+    const el = document.getElementById(id);
+    const raw = el ? String(el.value).trim() : "";
+    if (raw === "") return null;
+    const n = Number(raw);
+    return Number.isFinite(n) ? Math.max(0, n) : null;
+  };
+  state.pagesMin = toNum("pagesMin");
+  state.pagesMax = toNum("pagesMax");
+  state.page = 1;
+  renderDocuments();
+}
+
+function renderLanguageFilter() {
+  const el = document.getElementById("languageFilterList");
+  if (!el) return;
+  const counts = countBy(pdfDocuments, d => (d.language || "").trim());
+  const langs = [...counts.keys()].sort((a, b) => a.localeCompare(b, "nl"));
+  el.innerHTML = langs.length
+    ? langs
+        .map(l => checkboxRowHtml(l, counts.get(l), state.selectedLanguages.has(l), `toggleLanguageFilter(${jsArg(l)})`))
+        .join("")
+    : `<span class="text-xs text-slate-400">Nog geen talen ingesteld</span>`;
+}
+
+function toggleLanguageFilter(lang) {
+  if (state.selectedLanguages.has(lang)) state.selectedLanguages.delete(lang);
+  else state.selectedLanguages.add(lang);
+  state.page = 1;
+  renderLanguageFilter();
+  renderDocuments();
+}
+
+function renderYearPlaceholders() {
+  const years = pdfDocuments.map(getDocYear).filter(y => y !== null);
+  const minEl = document.getElementById("yearMin");
+  const maxEl = document.getElementById("yearMax");
+  if (!years.length) return;
+  if (minEl) minEl.placeholder = String(Math.min(...years));
+  if (maxEl) maxEl.placeholder = String(Math.max(...years));
+}
+
+function handleYearRange() {
+  const toNum = id => {
+    const el = document.getElementById(id);
+    const raw = el ? String(el.value).trim() : "";
+    if (raw === "") return null;
+    const n = Number(raw);
+    return Number.isFinite(n) ? Math.trunc(n) : null;
+  };
+  state.yearMin = toNum("yearMin");
+  state.yearMax = toNum("yearMax");
+  state.page = 1;
+  renderDocuments();
+}
+
+/* ---------- Zijbalk: trefwoorden (zoeken + slider) ---------- */
+
+function renderPopularTags(resetScroll = false) {
   const container = document.getElementById("popularTagsContainer");
   if (!container) return;
+  const prevScroll = container.scrollTop;
 
   const tagCounts = {};
   pdfDocuments.forEach(doc => {
-    doc.tags.forEach(tag => {
+    (doc.tags || []).forEach(tag => {
       tagCounts[tag] = (tagCounts[tag] || 0) + 1;
     });
   });
 
-  const topTags = Object.entries(tagCounts)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 12)
-    .map(e => e[0]);
+  const q = state.tagSearch.trim().toLowerCase();
+  const allTags = Object.keys(tagCounts).sort(
+    (a, b) => tagCounts[b] - tagCounts[a] || a.localeCompare(b, "nl")
+  );
+  const tags = q ? allTags.filter(t => t.toLowerCase().includes(q)) : allTags;
 
-  container.innerHTML = topTags
-    .map(tag => {
-      const isSelected = state.selectedTag === tag;
-      return `
+  container.innerHTML = tags.length
+    ? tags
+        .map(tag => {
+          const isSelected = state.selectedTag === tag;
+          return `
         <button
-          onclick="selectTag('${tag}')"
+          onclick="selectTag(${jsArg(tag)})"
           class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer border ${
             isSelected
               ? "bg-lc-maroon text-white border-lc-maroon shadow-2xs"
               : "bg-slate-50 text-slate-600 border-slate-200/80 hover:bg-slate-100 hover:text-slate-900"
           }"
-        >#${tag}</button>
-      `;
-    })
-    .join("");
+        >#${escapeHtml(tag)} <span class="opacity-60">${tagCounts[tag]}</span></button>`;
+        })
+        .join("")
+    : `<span class="text-xs text-slate-400">Geen trefwoorden gevonden</span>`;
+
+  const countLabel = document.getElementById("tagCountLabel");
+  if (countLabel) {
+    countLabel.textContent = q ? `${tags.length} van ${allTags.length} trefwoorden` : `${allTags.length} trefwoorden`;
+  }
 
   const resetBtn = document.getElementById("resetTagBtn");
   if (resetBtn) {
     if (state.selectedTag) resetBtn.classList.remove("hidden");
     else resetBtn.classList.add("hidden");
   }
+
+  container.scrollTop = resetScroll ? 0 : prevScroll;
+  syncTagSlider();
+  if (!container.dataset.sliderBound) {
+    container.dataset.sliderBound = "1";
+    container.addEventListener("scroll", syncTagSlider);
+  }
+}
+
+function handleTagSearch(value) {
+  state.tagSearch = value || "";
+  renderPopularTags(true);
+}
+
+function handleTagSlider(value) {
+  const container = document.getElementById("popularTagsContainer");
+  if (!container) return;
+  const scrollable = container.scrollHeight - container.clientHeight;
+  container.scrollTop = (scrollable * Number(value)) / 100;
+}
+
+function syncTagSlider() {
+  const container = document.getElementById("popularTagsContainer");
+  const slider = document.getElementById("tagSlider");
+  if (!container || !slider) return;
+  const scrollable = container.scrollHeight - container.clientHeight;
+  slider.value = scrollable > 0 ? Math.round((container.scrollTop / scrollable) * 100) : 0;
 }
 
 function getVisibleDocuments() {
@@ -489,6 +741,14 @@ function renderDocuments() {
   if (state.selectedCategory !== "Alle bestanden")
     filterNotes.push(`in "${state.selectedCategory}"`);
   if (state.selectedTag) filterNotes.push(`met tag #${state.selectedTag}`);
+  if (state.selectedAuthor !== "all") filterNotes.push(`van ${state.selectedAuthor}`);
+  if (state.selectedTypes.size)
+    filterNotes.push(`type ${[...state.selectedTypes].map(docTypeLabel).join("/")}`);
+  if (state.selectedLanguages.size) filterNotes.push(`taal ${[...state.selectedLanguages].join("/")}`);
+  if (state.pagesMin !== null || state.pagesMax !== null)
+    filterNotes.push(`${state.pagesMin ?? 0}–${state.pagesMax ?? "∞"} pag.`);
+  if (state.yearMin !== null || state.yearMax !== null)
+    filterNotes.push(`jaar ${state.yearMin ?? "…"}–${state.yearMax ?? "…"}`);
   if (state.searchQuery.trim())
     filterNotes.push(`voor "${state.searchQuery.trim()}"`);
   const activeFilterLabel = document.getElementById("activeFilterLabel");
@@ -540,7 +800,7 @@ function renderDocuments() {
                 <div class="flex items-center gap-2.5 min-w-0">
                   <div class="w-10 h-11 rounded-xl ${isHtmlDoc(doc) ? "bg-blue-50 border-blue-100 text-blue-700 group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600" : "bg-red-50 border-red-100 text-lc-maroon group-hover:bg-lc-maroon group-hover:text-white group-hover:border-lc-maroon"} border flex flex-col items-center justify-center shrink-0 transition-colors">
                     <i data-lucide="${isHtmlDoc(doc) ? "play-circle" : "file-text"}" class="w-4 h-4 mb-0.5"></i>
-                    <span class="text-[9px] font-extrabold tracking-wider">${isHtmlDoc(doc) ? "HTML" : "PDF"}</span>
+                    <span class="text-[9px] font-extrabold tracking-wider">${escapeHtml(getDocType(doc).toUpperCase().slice(0, 4))}</span>
                   </div>
                   <div class="min-w-0">
                     <span class="inline-block text-[11px] font-semibold text-lc-maroon bg-red-50 px-2 py-0.5 rounded-md truncate max-w-full">
@@ -632,7 +892,7 @@ function renderDocuments() {
             <td class="py-3.5 px-3">
               <div class="flex items-center gap-3">
                 <div class="w-8 h-8 rounded-lg ${isHtmlDoc(doc) ? "bg-blue-50 border-blue-100 text-blue-700" : "bg-red-50 border-red-100 text-lc-maroon"} border flex items-center justify-center shrink-0 font-bold text-[10px]">
-                  ${isHtmlDoc(doc) ? "HTML" : "PDF"}
+                  ${escapeHtml(getDocType(doc).toUpperCase().slice(0, 4))}
                 </div>
                 <div class="min-w-0">
                   <span class="block font-semibold text-slate-900 text-left line-clamp-1">
@@ -672,7 +932,7 @@ function renderDocuments() {
                   class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-lc-maroon hover:bg-lc-maroon-dark text-white text-xs font-medium transition-colors cursor-pointer"
                   title="Downloaden">
                   <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                  <span class="hidden sm:inline">${isHtmlDoc(doc) ? "HTML" : "PDF"}</span>
+                  <span class="hidden sm:inline">${escapeHtml(getDocType(doc).toUpperCase().slice(0, 4))}</span>
                 </button>
               </div>
             </td>
@@ -745,24 +1005,43 @@ function setViewMode(mode) {
   renderDocuments();
 }
 
-function resetAllFilters() {
+function resetSidebarFilters() {
   state.page = 1;
-  state.searchQuery = "";
   state.selectedCategory = "Alle bestanden";
   state.selectedTag = null;
+  state.selectedAuthor = "all";
+  state.pagesMin = null;
+  state.pagesMax = null;
+  state.selectedTypes = new Set();
+  state.selectedLanguages = new Set();
+  state.yearMin = null;
+  state.yearMax = null;
+  state.tagSearch = "";
+  ["pagesMin", "pagesMax", "yearMin", "yearMax", "tagSearchInput"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = "";
+  });
+  renderSidebarFilters();
+  renderDocuments();
+}
+
+function resetExtraFilters() {
+  resetSidebarFilters();
+}
+
+function resetAllFilters() {
+  state.searchQuery = "";
   const searchInput = document.getElementById("searchInput");
   const clearSearchBtn = document.getElementById("clearSearchBtn");
   if (searchInput) searchInput.value = "";
   if (clearSearchBtn) clearSearchBtn.classList.add("hidden");
-  renderCategories();
-  renderPopularTags();
-  renderDocuments();
-  if (window.lucide) lucide.createIcons();
+  resetSidebarFilters();
 }
 
 function toggleMobileSidebar() {
   const sidebar = document.getElementById("sidebar");
   if (sidebar) sidebar.classList.toggle("hidden");
+  if (window.lucide) lucide.createIcons();
 }
 
 /* ---------- Bulk selectie ---------- */
@@ -999,7 +1278,7 @@ function downloadSinglePdf(docId) {
 function downloadSelectedBundle() {
   if (state.selectedIds.size === 0) return;
 
-  const selectedDocs = pdfDocuments.filter(d => state.selectedIds.has(d.id) && !isHtmlDoc(d));
+  const selectedDocs = pdfDocuments.filter(d => state.selectedIds.has(d.id) && getDocType(d) === "pdf");
   if (selectedDocs.length === 0) {
     showToast("Selecteer minstens één PDF (HTML-applets horen niet in de PDF-bundel).", "info");
     return;
