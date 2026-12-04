@@ -54,12 +54,8 @@
         <a href="#archief" data-nav="archief" class="flex items-center gap-3 group shrink-0">
           <img src="logo.png" alt="Leo Crucis" class="w-11 h-11 object-contain drop-shadow-sm">
           <div>
-            <div class="flex items-center gap-2">
-              <span class="text-lg font-bold tracking-tight text-slate-900">Leo <span class="text-lc-maroon">Crucis</span></span>
-              <span id="headerBadge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-red-50 text-lc-maroon border border-red-100">Archief</span>
-              <span id="headerTotalCount" class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600">0 Documenten</span>
-            </div>
-            <p class="text-xs text-slate-500 hidden sm:block">Centraal Kennis- & Documentenarchief</p>
+            <span class="text-lg font-bold tracking-tight text-slate-900 block">Leo <span class="text-lc-maroon">Crucis</span></span>
+            <p class="text-xs text-slate-500 hidden sm:block">Samen bouwen naar scherpe leeuwen</p>
           </div>
         </a>
 
@@ -67,61 +63,16 @@
           <nav class="flex items-center gap-4 sm:gap-5 text-sm font-medium" id="mainNav">
             <a href="#archief" data-nav="archief" class="nav-link text-lc-maroon">Archief</a>
             <a href="#applets" data-nav="applets" class="nav-link text-slate-600 hover:text-lc-maroon transition-colors">Applets</a>
-            <a href="#over-ons" data-nav="over-ons" class="nav-link text-slate-600 hover:text-lc-maroon transition-colors">Over ons</a>
             <a href="#crucisos" data-nav="crucisos" class="nav-link text-slate-600 hover:text-lc-maroon transition-colors flex items-center gap-1.5">
               CrucisOS
               <span class="text-[10px] font-semibold uppercase tracking-wide bg-lc-gold/20 text-lc-gold-dark px-1.5 py-0.5 rounded">Soon</span>
             </a>
+            <a href="#over-ons" data-nav="over-ons" class="nav-link text-slate-600 hover:text-lc-maroon transition-colors">Over ons</a>
           </nav>
           <button id="mobileFilterBtn" onclick="toggleMobileSidebar()" class="lg:hidden inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 text-sm font-medium hover:bg-slate-100">
             <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
             <span class="hidden xs:inline">Filters</span>
           </button>
-        </div>
-      </div>
-
-      <!-- Zoekbalk alleen op archief -->
-      <div id="searchBarRow" class="pb-3.5">
-        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
-          <div class="relative group flex-1 max-w-2xl">
-            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-lc-maroon transition-colors">
-              <i data-lucide="search" class="w-4 h-4"></i>
-            </div>
-            <input
-              type="text"
-              id="searchInput"
-              placeholder="Zoek op titel, code, auteur, tag of inhoud (druk '/' voor snelle zoek)..."
-              class="block w-full pl-10 pr-24 py-2.5 bg-slate-100/80 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-lc-maroon/20 focus:border-lc-maroon transition-all"
-            >
-            <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center gap-1.5">
-              <span class="hidden md:inline-block text-[10px] font-mono text-slate-400 bg-white border border-slate-200 px-1.5 py-0.5 rounded">/</span>
-              <button id="clearSearchBtn" onclick="clearSearch()" class="hidden p-1 text-slate-400 hover:text-slate-600 rounded-md cursor-pointer" title="Zoekopdracht wissen">
-                <i data-lucide="x" class="w-4 h-4"></i>
-              </button>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-2 text-xs">
-            <button
-              id="onlyRealFilesBtn"
-              onclick="toggleOnlyDirectFiles()"
-              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border font-medium transition-all cursor-pointer bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
-              title="Toon enkel documenten met een gekoppeld PDF-bestand"
-            >
-              <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i>
-              <span>Directe PDF's</span>
-            </button>
-
-            <button
-              id="resetAllHeaderBtn"
-              onclick="resetAllFilters()"
-              class="hidden inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-red-200 bg-red-50 text-lc-maroon font-medium hover:bg-red-100/70 transition-colors cursor-pointer"
-              title="Alle actieve filters wissen"
-            >
-              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-              <span>Reset</span>
-            </button>
-          </div>
         </div>
       </div>
     </div>
@@ -130,6 +81,39 @@
   <!-- PAGINA ARCHIEF -->
   <div id="page-archief" class="page-view active flex-1">
     <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+
+          <!-- Zoekbalk (in archief, niet in header) -->
+          <div id="searchBarRow" class="mb-5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+              <div class="relative group flex-1 max-w-2xl">
+                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-lc-maroon transition-colors">
+                  <i data-lucide="search" class="w-4 h-4"></i>
+                </div>
+                <input
+                  type="text"
+                  id="searchInput"
+                  placeholder="Zoek op titel, code, auteur, tag of inhoud (druk '/' voor snelle zoek)..."
+                  class="block w-full pl-10 pr-24 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-lc-maroon/20 focus:border-lc-maroon transition-all shadow-2xs"
+                >
+                <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center gap-1.5">
+                  <span class="hidden md:inline-block text-[10px] font-mono text-slate-400 bg-slate-50 border border-slate-200 px-1.5 py-0.5 rounded">/</span>
+                  <button id="clearSearchBtn" onclick="clearSearch()" class="hidden p-1 text-slate-400 hover:text-slate-600 rounded-md cursor-pointer" title="Zoekopdracht wissen">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+              <button
+                id="resetAllHeaderBtn"
+                onclick="resetAllFilters()"
+                class="hidden inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-red-200 bg-red-50 text-lc-maroon font-medium hover:bg-red-100/70 transition-colors cursor-pointer text-xs"
+                title="Alle actieve filters wissen"
+              >
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span>Reset</span>
+              </button>
+            </div>
+          </div>
+
       <div class="flex flex-col lg:flex-row gap-8">
 
         <!-- ZIJBALK MET SLIMME FILTERS -->
@@ -293,33 +277,87 @@
 
   <!-- PAGINA APPLETS -->
   <div id="page-applets" class="page-view flex-1">
-    <main class="flex-1">
-      <section class="relative overflow-hidden bg-slate-900 text-white">
-        <div class="absolute inset-0 opacity-30">
-          <div class="absolute -right-16 -top-16 w-80 h-80 rounded-full bg-blue-500 blur-3xl"></div>
-          <div class="absolute left-10 bottom-0 w-56 h-56 rounded-full bg-lc-maroon/60 blur-2xl"></div>
-        </div>
-        <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 text-center">
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-blue-200 text-xs font-semibold uppercase tracking-wider mb-5 border border-white/10">
-            <i data-lucide="play-circle" class="w-3.5 h-3.5"></i>
-            Interactieve simulaties
-          </div>
-          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Applets</h1>
-          <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            Open een simulatie in een nieuw tabblad of download het HTML-bestand om offline te gebruiken.
-          </p>
-        </div>
-      </section>
+    <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+      <div class="flex flex-col lg:flex-row gap-8">
 
-      <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-        <div id="appletsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <!-- gevuld door app.js -->
-        </div>
-        <p id="appletsEmpty" class="hidden text-center text-slate-500 text-sm py-12">
-          Er zijn nog geen applets beschikbaar.
-        </p>
-      </section>
-    </main>
+        <!-- ZIJBALK APPLETS -->
+        <aside id="appletsSidebar" class="hidden lg:block w-full lg:w-72 shrink-0 space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-2xs">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Tags</h2>
+              <button id="resetAppletTagBtn" onclick="selectAppletTag(null)" class="hidden text-xs text-lc-maroon hover:underline font-medium cursor-pointer">Wissen</button>
+            </div>
+            <div id="appletTagsContainer" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div class="bg-blue-600 rounded-2xl p-5 text-white relative overflow-hidden">
+            <div class="absolute -right-4 -top-4 w-24 h-24 rounded-full bg-white/10 blur-xl"></div>
+            <div class="flex items-center gap-2.5 mb-2">
+              <div class="p-1.5 rounded-lg bg-white/10">
+                <i data-lucide="play-circle" class="w-4 h-4"></i>
+              </div>
+              <h3 class="font-semibold text-sm">HTML-simulaties</h3>
+            </div>
+            <p class="text-xs text-blue-100 leading-relaxed">
+              Open een applet in een nieuw tabblad of download het bestand om offline te gebruiken.
+            </p>
+          </div>
+        </aside>
+
+        <!-- HOOFDCONTENT APPLETS -->
+        <main class="flex-1 min-w-0">
+          <!-- Zoekbalk applets -->
+          <div class="mb-5">
+            <div class="relative group max-w-2xl">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-blue-600 transition-colors">
+                <i data-lucide="search" class="w-4 h-4"></i>
+              </div>
+              <input
+                type="text"
+                id="appletSearchInput"
+                oninput="handleAppletSearch(this.value)"
+                placeholder="Zoek applets op titel, tag of beschrijving..."
+                class="block w-full pl-10 pr-10 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-2xs"
+              >
+              <button id="clearAppletSearchBtn" onclick="clearAppletSearch()" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer" title="Zoekopdracht wissen">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Werkbalk -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-3.5 sm:px-5 mb-6 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="text-sm text-slate-600">
+              <span id="appletResultCount" class="font-bold text-slate-900">0</span> applets gevonden
+            </p>
+            <div class="flex items-center gap-2">
+              <label for="appletSortSelect" class="text-xs font-medium text-slate-500 hidden md:inline">Sorteren:</label>
+              <div class="relative">
+                <select id="appletSortSelect" onchange="handleAppletSortChange(this.value)" class="appearance-none bg-slate-50 border border-slate-200 text-slate-700 text-xs font-medium rounded-xl pl-3 pr-8 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 cursor-pointer">
+                  <option value="title-asc">Titel (A - Z)</option>
+                  <option value="newest">Nieuwste eerst</option>
+                  <option value="oldest">Oudste eerst</option>
+                </select>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              </div>
+            </div>
+          </div>
+
+          <div id="appletsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+          <div id="appletsEmpty" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center shadow-2xs">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="search-x" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-base font-semibold text-slate-900 mb-1">Geen applets gevonden</h3>
+            <p class="text-sm text-slate-500 mb-4">Pas je zoekopdracht of tagfilter aan.</p>
+            <button onclick="clearAppletSearch(); selectAppletTag(null);" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              <span>Filters herstellen</span>
+            </button>
+          </div>
+        </main>
+      </div>
+    </div>
   </div>
 
   <!-- PAGINA OVER ONS -->
@@ -612,8 +650,8 @@
       <div class="flex items-center gap-4">
         <a href="#archief" data-nav="archief" class="hover:text-lc-maroon">Archief</a>
         <a href="#applets" data-nav="applets" class="hover:text-lc-maroon">Applets</a>
-        <a href="#over-ons" data-nav="over-ons" class="hover:text-lc-maroon">Over ons</a>
         <a href="#crucisos" data-nav="crucisos" class="hover:text-lc-maroon">CrucisOS</a>
+        <a href="#over-ons" data-nav="over-ons" class="hover:text-lc-maroon">Over ons</a>
       </div>
     </div>
   </footer>
@@ -670,14 +708,10 @@
 
       const conf = PAGES[pageId];
       document.title = conf.title;
-      const badge = document.getElementById('headerBadge');
-      if (badge) badge.textContent = conf.badge;
       const tagline = document.getElementById('footerTagline');
       if (tagline) tagline.textContent = conf.tagline;
 
-      const searchRow = document.getElementById('searchBarRow');
       const mobileBtn = document.getElementById('mobileFilterBtn');
-      if (searchRow) searchRow.style.display = conf.showSearch ? '' : 'none';
       if (mobileBtn) mobileBtn.style.display = conf.showSearch ? '' : 'none';
 
       window.scrollTo(0, 0);

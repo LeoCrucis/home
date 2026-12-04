@@ -18,9 +18,16 @@ function isHtmlDoc(doc) {
   return doc && (doc.type === "html" || (doc.fileUrl && doc.fileUrl.toLowerCase().endsWith(".html")));
 }
 
+
+const appletState = {
+  searchQuery: "",
+  selectedTag: null,
+  sortBy: "title-asc"
+};
+
 function openAppletInNewTab(appletId) {
   const list = typeof htmlApplets !== "undefined" ? htmlApplets : [];
-  const applet = list.find(a => a.id === appletId) || pdfDocuments.find(d => d.id === appletId);
+  const applet = list.find(a => a.id === appletId);
   if (!applet || !applet.fileUrl) return;
   window.open(applet.fileUrl, "_blank", "noopener,noreferrer");
   showToast(`"${applet.title}" geopend in nieuw tabblad`, "success");
@@ -40,15 +47,112 @@ function downloadApplet(appletId) {
   showToast(`"${applet.title}" wordt gedownload...`, "success");
 }
 
+function handleAppletSearch(value) {
+  appletState.searchQuery = value || "";
+  const clearBtn = document.getElementById("clearAppletSearchBtn");
+  if (clearBtn) {
+    if (appletState.searchQuery.trim()) clearBtn.classList.remove("hidden");
+    else clearBtn.classList.add("hidden");
+  }
+  renderAppletsPage();
+}
+
+function clearAppletSearch() {
+  appletState.searchQuery = "";
+  const input = document.getElementById("appletSearchInput");
+  if (input) input.value = "";
+  const clearBtn = document.getElementById("clearAppletSearchBtn");
+  if (clearBtn) clearBtn.classList.add("hidden");
+  renderAppletsPage();
+}
+
+function selectAppletTag(tag) {
+  appletState.selectedTag = tag || null;
+  const resetBtn = document.getElementById("resetAppletTagBtn");
+  if (resetBtn) {
+    if (appletState.selectedTag) resetBtn.classList.remove("hidden");
+    else resetBtn.classList.add("hidden");
+  }
+  renderAppletTags();
+  renderAppletsPage();
+}
+
+function handleAppletSortChange(value) {
+  appletState.sortBy = value || "title-asc";
+  renderAppletsPage();
+}
+
+function getFilteredApplets() {
+  const list = typeof htmlApplets !== "undefined" ? htmlApplets : [];
+  const q = appletState.searchQuery.trim().toLowerCase();
+
+  let filtered = list.filter(applet => {
+    if (appletState.selectedTag && !(applet.tags || []).includes(appletState.selectedTag)) {
+      return false;
+    }
+    if (!q) return true;
+    const inTitle = (applet.title || "").toLowerCase().includes(q);
+    const inDesc = (applet.description || "").toLowerCase().includes(q);
+    const inTags = (applet.tags || []).some(t => t.toLowerCase().includes(q));
+    return inTitle || inDesc || inTags;
+  });
+
+  filtered.sort((a, b) => {
+    switch (appletState.sortBy) {
+      case "newest":
+        return new Date(b.date || 0) - new Date(a.date || 0);
+      case "oldest":
+        return new Date(a.date || 0) - new Date(b.date || 0);
+      case "title-asc":
+      default:
+        return (a.title || "").localeCompare(b.title || "", "nl");
+    }
+  });
+
+  return filtered;
+}
+
+function renderAppletTags() {
+  const container = document.getElementById("appletTagsContainer");
+  if (!container) return;
+  const list = typeof htmlApplets !== "undefined" ? htmlApplets : [];
+  const tagCounts = {};
+  list.forEach(a => {
+    (a.tags || []).forEach(t => {
+      tagCounts[t] = (tagCounts[t] || 0) + 1;
+    });
+  });
+  const tags = Object.keys(tagCounts).sort((a, b) => a.localeCompare(b, "nl"));
+  if (!tags.length) {
+    container.innerHTML = `<span class="text-xs text-slate-400">Nog geen tags</span>`;
+    return;
+  }
+  container.innerHTML = tags
+    .map(tag => {
+      const active = appletState.selectedTag === tag;
+      const cls = active
+        ? "bg-blue-600 text-white border-blue-600"
+        : "bg-slate-100 text-slate-600 border-transparent hover:bg-slate-200";
+      return `<button onclick="selectAppletTag('${tag.replace(/'/g, "\\'")}')" class="text-[11px] px-2.5 py-1 rounded-lg border font-medium transition-colors cursor-pointer ${cls}">#${escapeHtml(tag)} <span class="opacity-70">${tagCounts[tag]}</span></button>`;
+    })
+    .join("");
+}
+
 function renderAppletsPage() {
   const grid = document.getElementById("appletsGrid");
   const empty = document.getElementById("appletsEmpty");
+  const countEl = document.getElementById("appletResultCount");
   if (!grid) return;
 
-  const list = typeof htmlApplets !== "undefined" ? htmlApplets : [];
+  renderAppletTags();
+
+  const list = getFilteredApplets();
+  if (countEl) countEl.textContent = String(list.length);
+
   if (!list.length) {
     grid.innerHTML = "";
     if (empty) empty.classList.remove("hidden");
+    if (window.lucide) lucide.createIcons();
     return;
   }
   if (empty) empty.classList.add("hidden");
@@ -57,12 +161,10 @@ function renderAppletsPage() {
     .map(applet => {
       const tags = (applet.tags || [])
         .slice(0, 4)
-        .map(
-          t =>
-            `<span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">#${escapeHtml(
-              t
-            )}</span>`
-        )
+        .map(t => {
+          const active = appletState.selectedTag === t;
+          return `<button onclick="selectAppletTag('${t.replace(/'/g, "\\'")}')" class="text-[11px] px-2 py-0.5 rounded-md transition-colors cursor-pointer ${active ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}">#${escapeHtml(t)}</button>`;
+        })
         .join("");
       return `
       <article class="group bg-white rounded-2xl border border-slate-200/90 hover:border-slate-300 hover:shadow-md transition-all duration-200 flex flex-col overflow-hidden">
@@ -72,17 +174,11 @@ function renderAppletsPage() {
               <i data-lucide="play-circle" class="w-5 h-5"></i>
             </div>
             <div class="min-w-0">
-              <h3 class="text-base font-bold text-slate-900 leading-snug">${escapeHtml(
-                applet.title
-              )}</h3>
-              <p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(
-                applet.version || "v1.0"
-              )} · ${escapeHtml(applet.date || "")}</p>
+              <h3 class="text-base font-bold text-slate-900 leading-snug">${escapeHtml(applet.title)}</h3>
+              <p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(applet.version || "v1.0")}${applet.date ? " · " + escapeHtml(applet.date) : ""}</p>
             </div>
           </div>
-          <p class="text-sm text-slate-600 leading-relaxed mb-4">${escapeHtml(
-            applet.description || ""
-          )}</p>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">${escapeHtml(applet.description || "")}</p>
           <div class="flex flex-wrap gap-1.5">${tags}</div>
         </div>
         <div class="px-5 py-3.5 bg-slate-50/80 border-t border-slate-100 flex items-center justify-end gap-2">
@@ -103,8 +199,6 @@ function renderAppletsPage() {
 
   if (window.lucide) lucide.createIcons();
 }
-
-
 
 document.addEventListener("DOMContentLoaded", () => {
   if (typeof pdfDocuments === "undefined") {
@@ -259,10 +353,6 @@ function renderDocuments() {
 
   const resultCount = document.getElementById("resultCount");
   if (resultCount) resultCount.textContent = docs.length;
-
-  const headerTotal = document.getElementById("headerTotalCount");
-  if (headerTotal) {
-    headerTotal.textContent = `${pdfDocuments.length} Documenten`;
   }
 
   const filterNotes = [];

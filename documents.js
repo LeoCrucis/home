@@ -100,25 +100,37 @@ const pdfDocuments = [
  * Interactieve HTML-applets — eigen tabblad in de header.
  * Verschijnen NIET in het documentenarchief.
  */
+const APPLET_CATEGORIES = [
+  "Alle applets",
+  "Mechanica",
+  "Wiskunde",
+  "Elektriciteit",
+  "Overig"
+];
+
 const htmlApplets = [
   {
     id: "applet-tandwiel-simulatie",
     title: "Tandwiel Simulatie",
+    category: "Mechanica",
     description:
       "Interactieve simulatie van tandwielen. Voeg tandwielen toe, pas het aantal tanden aan, wijzig snelheid en draairichting, en zie live hoe de overbrenging werkt.",
     fileUrl: "applets/tandwiel_simulatie.html",
     tags: ["tandwiel", "techniek", "simulatie"],
     version: "v1.0",
-    date: "2026-12-04"
+    date: "2026-12-04",
+    author: "Lander Cocquit"
   },
   {
     id: "applet-overbrengingen-simulatie",
     title: "Overbrengingen Simulatie — Riem, Ketting & Spanrol",
+    category: "Mechanica",
     description:
       "Vijf overbrengingstypes: gewone riem, gekruiste riem, tandriem, ketting en riemschijf met spanrol. Stel diameters/tanden in en bekijk trek- en slappe zijde live.",
     fileUrl: "applets/overbrengingen_simulatie.html",
     tags: ["riem", "ketting", "spanrol", "overbrenging", "techniek"],
     version: "v1.0",
-    date: "2026-12-04"
+    date: "2026-12-04",
+    author: "Lander Cocquit"
   }
 ];
