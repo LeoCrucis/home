@@ -200,6 +200,19 @@ function renderAppletsPage() {
   if (window.lucide) lucide.createIcons();
 }
 
+
+function updateAboutStats() {
+  const docs = typeof pdfDocuments !== "undefined" ? pdfDocuments : [];
+  const apps = typeof htmlApplets !== "undefined" ? htmlApplets : [];
+  const publications = docs.length + apps.length;
+  const pages = docs.reduce((sum, d) => sum + (Number(d.pages) || 0), 0);
+
+  const pubEl = document.getElementById("aboutStatPublications");
+  const pagesEl = document.getElementById("aboutStatPages");
+  if (pubEl) pubEl.textContent = String(publications);
+  if (pagesEl) pagesEl.textContent = pages.toLocaleString("nl-NL");
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   if (typeof pdfDocuments === "undefined") {
     console.error("documents.js niet geladen");
