@@ -353,7 +353,6 @@ function renderDocuments() {
 
   const resultCount = document.getElementById("resultCount");
   if (resultCount) resultCount.textContent = docs.length;
-  }
 
   const filterNotes = [];
   if (state.selectedCategory !== "Alle bestanden")
