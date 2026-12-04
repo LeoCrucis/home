@@ -116,7 +116,7 @@ const htmlApplets = [
     description:
       "Interactieve simulatie van tandwielen. Voeg tandwielen toe, pas het aantal tanden aan, wijzig snelheid en draairichting, en zie live hoe de overbrenging werkt.",
     fileUrl: "applets/tandwiel_simulatie.html",
-    tags: ["tandwiel", "techniek", "simulatie"],
+    tags: ["tandwielen", "techniek", "simulatie"],
     version: "v1.0",
     date: "2026-12-04",
     author: "Lander Cocquit"
@@ -128,7 +128,7 @@ const htmlApplets = [
     description:
       "Vijf overbrengingstypes: gewone riem, gekruiste riem, tandriem, ketting en riemschijf met spanrol. Stel diameters/tanden in en bekijk trek- en slappe zijde live.",
     fileUrl: "applets/overbrengingen_simulatie.html",
-    tags: ["riem", "ketting", "spanrol", "overbrenging", "techniek"],
+    tags: ["overbrengingen", "tandwielen", "techniek"],
     version: "v1.0",
     date: "2026-12-04",
     author: "Lander Cocquit"
