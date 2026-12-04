@@ -3,16 +3,115 @@
  * Afhankelijk van documents.js (pdfDocuments, CATEGORIES, CATEGORY_ICONS)
  */
 
+const PAGE_SIZE = 20; // maximaal aantal bestanden/applets per pagina
+
 let state = {
+  page: 1,
   searchQuery: "",
   selectedCategory: "Alle bestanden",
   selectedTag: null,
   sortBy: "popular",
   viewMode: "grid",
   selectedIds: new Set(),
-  activeModalDocId: null
 };
 
+
+
+/* ---------- Auteur + Leo Crucis-badge ---------- */
+
+// Auteurs die een officiële Leo Crucis-badge krijgen (lijst staat in documents.js)
+function isLeoCrucisAuthor(author) {
+  const list = typeof LEO_CRUCIS_AUTHORS !== "undefined" ? LEO_CRUCIS_AUTHORS : ["Leo Crucis"];
+  const a = String(author || "").trim().toLowerCase();
+  return list.some(name => String(name).trim().toLowerCase() === a);
+}
+
+// Kleine "geverifieerd"-badge met het Leo Crucis-wapen
+function leoCrucisBadgeHtml() {
+  return `<img src="logo.png" alt="Leo Crucis" title="Gemaakt door Leo Crucis" class="inline-block h-4 w-auto object-contain align-[-3px] shrink-0 drop-shadow-sm">`;
+}
+
+function authorLineHtml(author) {
+  const name = String(author || "").trim();
+  if (!name) return "";
+  const badge = isLeoCrucisAuthor(name) ? leoCrucisBadgeHtml() : "";
+  return `<p class="text-xs text-slate-500 flex items-center gap-1.5 min-w-0">
+    <i data-lucide="user" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+    <span class="truncate ${badge ? "font-semibold text-slate-700" : ""}">${escapeHtml(name)}</span>${badge}
+  </p>`;
+}
+
+/* ---------- Paginering ---------- */
+
+function getPageSlice(list, page) {
+  const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  const current = Math.min(Math.max(1, page), totalPages);
+  const start = (current - 1) * PAGE_SIZE;
+  return { items: list.slice(start, start + PAGE_SIZE), current, totalPages, start, total: list.length };
+}
+
+function pageNumbersToShow(current, totalPages) {
+  const pages = new Set([1, totalPages, current, current - 1, current + 1]);
+  const sorted = [...pages].filter(p => p >= 1 && p <= totalPages).sort((a, b) => a - b);
+  const out = [];
+  sorted.forEach((p, i) => {
+    if (i > 0 && p - sorted[i - 1] > 1) out.push("…");
+    out.push(p);
+  });
+  return out;
+}
+
+// handlerName = naam van de globale functie die de pagina wijzigt (bv. "goToPage")
+function renderPagination(containerId, info, handlerName) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  if (info.totalPages <= 1) {
+    el.classList.add("hidden");
+    el.innerHTML = "";
+    return;
+  }
+  el.classList.remove("hidden");
+
+  const btnBase = "inline-flex items-center justify-center gap-1 min-w-9 h-9 px-3 rounded-xl border text-sm font-medium transition-colors";
+  const enabled = "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer";
+  const disabled = "border-slate-200 bg-slate-50 text-slate-300 cursor-not-allowed";
+  const activeCls = "border-lc-maroon bg-lc-maroon text-white cursor-default";
+
+  const numbers = pageNumbersToShow(info.current, info.totalPages)
+    .map(p =>
+      p === "…"
+        ? `<span class="px-1 text-slate-400">…</span>`
+        : `<button type="button" onclick="${handlerName}(${p})" ${p === info.current ? 'aria-current="page"' : ""} class="${btnBase} ${p === info.current ? activeCls : enabled}">${p}</button>`
+    )
+    .join("");
+
+  const from = info.start + 1;
+  const to = Math.min(info.start + PAGE_SIZE, info.total);
+
+  el.innerHTML = `
+    <p class="text-xs text-slate-500">${from}–${to} van ${info.total}</p>
+    <nav class="flex flex-wrap items-center justify-center gap-1.5" aria-label="Paginering">
+      <button type="button" ${info.current === 1 ? "disabled" : ""} onclick="${handlerName}(${info.current - 1})" class="${btnBase} ${info.current === 1 ? disabled : enabled}">
+        <i data-lucide="chevron-left" class="w-4 h-4"></i><span>Vorige</span>
+      </button>
+      ${numbers}
+      <button type="button" ${info.current === info.totalPages ? "disabled" : ""} onclick="${handlerName}(${info.current + 1})" class="${btnBase} ${info.current === info.totalPages ? disabled : enabled}">
+        <span>Volgende</span><i data-lucide="chevron-right" class="w-4 h-4"></i>
+      </button>
+    </nav>`;
+}
+
+function goToPage(page) {
+  state.page = page;
+  renderDocuments();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goToAppletPage(page) {
+  appletState.page = page;
+  renderAppletsPage();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 
 function isHtmlDoc(doc) {
   return doc && (doc.type === "html" || (doc.fileUrl && doc.fileUrl.toLowerCase().endsWith(".html")));
@@ -20,6 +119,7 @@ function isHtmlDoc(doc) {
 
 
 const appletState = {
+  page: 1,
   searchQuery: "",
   selectedTag: null,
   sortBy: "title-asc"
@@ -48,6 +148,7 @@ function downloadApplet(appletId) {
 }
 
 function handleAppletSearch(value) {
+  appletState.page = 1;
   appletState.searchQuery = value || "";
   const clearBtn = document.getElementById("clearAppletSearchBtn");
   if (clearBtn) {
@@ -58,6 +159,7 @@ function handleAppletSearch(value) {
 }
 
 function clearAppletSearch() {
+  appletState.page = 1;
   appletState.searchQuery = "";
   const input = document.getElementById("appletSearchInput");
   if (input) input.value = "";
@@ -67,6 +169,7 @@ function clearAppletSearch() {
 }
 
 function selectAppletTag(tag) {
+  appletState.page = 1;
   appletState.selectedTag = tag || null;
   const resetBtn = document.getElementById("resetAppletTagBtn");
   if (resetBtn) {
@@ -78,6 +181,7 @@ function selectAppletTag(tag) {
 }
 
 function handleAppletSortChange(value) {
+  appletState.page = 1;
   appletState.sortBy = value || "title-asc";
   renderAppletsPage();
 }
@@ -93,8 +197,9 @@ function getFilteredApplets() {
     if (!q) return true;
     const inTitle = (applet.title || "").toLowerCase().includes(q);
     const inDesc = (applet.description || "").toLowerCase().includes(q);
+    const inAuthor = (applet.author || "").toLowerCase().includes(q);
     const inTags = (applet.tags || []).some(t => t.toLowerCase().includes(q));
-    return inTitle || inDesc || inTags;
+    return inTitle || inDesc || inAuthor || inTags;
   });
 
   filtered.sort((a, b) => {
@@ -146,8 +251,12 @@ function renderAppletsPage() {
 
   renderAppletTags();
 
-  const list = getFilteredApplets();
-  if (countEl) countEl.textContent = String(list.length);
+  const allApplets = getFilteredApplets();
+  const pageInfo = getPageSlice(allApplets, appletState.page);
+  appletState.page = pageInfo.current;
+  const list = pageInfo.items; // max. PAGE_SIZE per pagina
+  if (countEl) countEl.textContent = String(allApplets.length);
+  renderPagination("appletsPagination", pageInfo, "goToAppletPage");
 
   if (!list.length) {
     grid.innerHTML = "";
@@ -176,6 +285,7 @@ function renderAppletsPage() {
             <div class="min-w-0">
               <h3 class="text-base font-bold text-slate-900 leading-snug">${escapeHtml(applet.title)}</h3>
               <p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(applet.version || "v1.0")}${applet.date ? " · " + escapeHtml(applet.date) : ""}</p>
+              <div class="mt-1">${authorLineHtml(applet.author)}</div>
             </div>
           </div>
           <p class="text-sm text-slate-600 leading-relaxed mb-4">${escapeHtml(applet.description || "")}</p>
@@ -242,8 +352,9 @@ function getFilteredDocuments() {
       const inDesc = doc.description.toLowerCase().includes(q);
       const inCat = doc.category.toLowerCase().includes(q);
       const inCode = doc.code.toLowerCase().includes(q);
+      const inAuthor = (doc.author || "").toLowerCase().includes(q);
       const inTags = doc.tags.some(t => t.toLowerCase().includes(q));
-      return inTitle || inDesc || inCat || inCode || inTags;
+      return inTitle || inDesc || inCat || inCode || inAuthor || inTags;
     }
     return true;
   });
@@ -357,15 +468,22 @@ function renderPopularTags() {
   }
 }
 
+function getVisibleDocuments() {
+  return getPageSlice(getFilteredDocuments(), state.page).items;
+}
+
 function renderDocuments() {
-  const docs = getFilteredDocuments();
+  const allDocs = getFilteredDocuments();
+  const pageInfo = getPageSlice(allDocs, state.page);
+  state.page = pageInfo.current;
+  const docs = pageInfo.items; // max. PAGE_SIZE per pagina
   const gridContainer = document.getElementById("gridContainer");
   const listContainer = document.getElementById("listContainer");
   const listTableBody = document.getElementById("listTableBody");
   const emptyState = document.getElementById("emptyState");
 
   const resultCount = document.getElementById("resultCount");
-  if (resultCount) resultCount.textContent = docs.length;
+  if (resultCount) resultCount.textContent = allDocs.length;
 
   const filterNotes = [];
   if (state.selectedCategory !== "Alle bestanden")
@@ -389,6 +507,8 @@ function renderDocuments() {
       masterCheckbox.indeterminate = false;
     }
   }
+
+  renderPagination("archiefPagination", pageInfo, "goToPage");
 
   if (docs.length === 0) {
     if (gridContainer) gridContainer.classList.add("hidden");
@@ -440,9 +560,10 @@ function renderDocuments() {
                 </label>
               </div>
 
-              <h3 onclick="openPreviewModal('${doc.id}')" class="text-base font-bold text-slate-900 group-hover:text-lc-maroon transition-colors leading-snug mb-2 cursor-pointer line-clamp-2">
+              <h3 class="text-base font-bold text-slate-900 group-hover:text-lc-maroon transition-colors leading-snug mb-1.5 line-clamp-2">
                 ${escapeHtml(doc.title)}
               </h3>
+              <div class="mb-2.5">${authorLineHtml(doc.author)}</div>
               <p class="text-xs text-slate-500 leading-relaxed line-clamp-3 mb-4">
                 ${escapeHtml(doc.description)}
               </p>
@@ -471,11 +592,6 @@ function renderDocuments() {
                 </span>
               </div>
               <div class="flex items-center gap-1.5">
-                <button onclick="openPreviewModal('${doc.id}')"
-                  class="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-white border border-transparent hover:border-slate-200 transition-all cursor-pointer"
-                  title="Details">
-                  <i data-lucide="eye" class="w-4 h-4"></i>
-                </button>
                 ${isHtmlDoc(doc) ? `
                 <button onclick="openAppletInNewTab('${doc.id}')"
                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
@@ -519,10 +635,11 @@ function renderDocuments() {
                   ${isHtmlDoc(doc) ? "HTML" : "PDF"}
                 </div>
                 <div class="min-w-0">
-                  <button onclick="openPreviewModal('${doc.id}')" class="font-semibold text-slate-900 hover:text-lc-maroon text-left line-clamp-1 cursor-pointer">
+                  <span class="block font-semibold text-slate-900 text-left line-clamp-1">
                     ${escapeHtml(doc.title)}
-                  </button>
-                  <p class="text-xs text-slate-500 line-clamp-1 max-w-md">${escapeHtml(
+                  </span>
+                  <div class="mt-0.5">${authorLineHtml(doc.author)}</div>
+                  <p class="text-xs text-slate-500 line-clamp-1 max-w-md mt-0.5">${escapeHtml(
                     doc.description
                   )}</p>
                 </div>
@@ -544,11 +661,6 @@ function renderDocuments() {
             </td>
             <td class="py-3.5 pl-3 pr-4 text-right whitespace-nowrap">
               <div class="inline-flex items-center gap-1.5">
-                <button onclick="openPreviewModal('${doc.id}')"
-                  class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200/60 transition-colors cursor-pointer"
-                  title="Details">
-                  <i data-lucide="eye" class="w-4 h-4"></i>
-                </button>
                 ${isHtmlDoc(doc) ? `
                 <button onclick="openAppletInNewTab('${doc.id}')"
                   class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium transition-colors cursor-pointer"
@@ -576,6 +688,7 @@ function renderDocuments() {
 /* ---------- Filters & UI handlers ---------- */
 
 function clearSearch() {
+  state.page = 1;
   const searchInput = document.getElementById("searchInput");
   const clearSearchBtn = document.getElementById("clearSearchBtn");
   if (searchInput) searchInput.value = "";
@@ -586,6 +699,7 @@ function clearSearch() {
 }
 
 function selectCategory(category) {
+  state.page = 1;
   state.selectedCategory = category;
   renderCategories();
   renderDocuments();
@@ -596,12 +710,14 @@ function selectCategory(category) {
 }
 
 function selectTag(tag) {
+  state.page = 1;
   state.selectedTag = state.selectedTag === tag ? null : tag;
   renderPopularTags();
   renderDocuments();
 }
 
 function handleSortChange(value) {
+  state.page = 1;
   state.sortBy = value;
   renderDocuments();
 }
@@ -630,6 +746,7 @@ function setViewMode(mode) {
 }
 
 function resetAllFilters() {
+  state.page = 1;
   state.searchQuery = "";
   state.selectedCategory = "Alle bestanden";
   state.selectedTag = null;
@@ -655,11 +772,10 @@ function toggleSelectDocument(docId) {
   else state.selectedIds.add(docId);
   updateBulkActionBar();
   renderDocuments();
-  if (state.activeModalDocId === docId) updateModalSelectButton(docId);
 }
 
 function toggleMasterSelect(checked) {
-  const visibleDocs = getFilteredDocuments();
+  const visibleDocs = getVisibleDocuments();
   if (checked) visibleDocs.forEach(d => state.selectedIds.add(d.id));
   else visibleDocs.forEach(d => state.selectedIds.delete(d.id));
   updateBulkActionBar();
@@ -667,7 +783,7 @@ function toggleMasterSelect(checked) {
 }
 
 function selectAllVisible() {
-  const visibleDocs = getFilteredDocuments();
+  const visibleDocs = getVisibleDocuments();
   visibleDocs.forEach(d => state.selectedIds.add(d.id));
   updateBulkActionBar();
   renderDocuments();
@@ -678,7 +794,6 @@ function clearSelection() {
   state.selectedIds.clear();
   updateBulkActionBar();
   renderDocuments();
-  if (state.activeModalDocId) updateModalSelectButton(state.activeModalDocId);
 }
 
 function updateBulkActionBar() {
@@ -710,117 +825,6 @@ function updateBulkActionBar() {
     bar.classList.add("translate-y-28", "opacity-0", "pointer-events-none");
     bar.classList.remove("translate-y-0", "opacity-100", "pointer-events-auto");
   }
-}
-
-/* ---------- Preview modal ---------- */
-
-function openPreviewModal(docId) {
-  const doc = pdfDocuments.find(d => d.id === docId);
-  if (!doc) return;
-
-  state.activeModalDocId = docId;
-
-  setText("modalTitle", doc.title);
-  setText("modalSubtitle", `${doc.category} • Versie ${doc.version}`);
-  setText("previewDocCode", doc.code);
-  setText("previewCategoryPill", doc.category);
-  setText("previewPageTitle", doc.title);
-  setText("previewPageDesc", doc.description);
-  setText("previewAuthor", `Auteur: ${doc.author}`);
-  setText("previewTotalPages", String(doc.pages));
-
-  const tocList = document.getElementById("previewTocList");
-  if (tocList) {
-    tocList.innerHTML = doc.toc
-      .map(
-        (item, idx) => `
-      <li class="flex items-center justify-between gap-2 border-b border-slate-200/50 pb-1 last:border-0">
-        <span class="truncate">${escapeHtml(item)}</span>
-        <span class="text-[10px] font-mono text-slate-400 shrink-0">p. ${Math.max(
-          1,
-          Math.floor((idx / doc.toc.length) * doc.pages) + 1
-        )}</span>
-      </li>`
-      )
-      .join("");
-  }
-
-  setText("modalFullDesc", doc.description);
-  setText("modalSize", `${doc.sizeMB.toFixed(1)} MB`);
-  setText("modalPages", isHtmlDoc(doc) ? "Interactieve applet" : `${doc.pages} pagina's`);
-  setText("modalDate", formatDateNL(doc.date));
-  setText("modalVersion", doc.version);
-  setText(
-    "modalDownloads",
-    `${doc.downloads.toLocaleString("nl-NL")}x`
-  );
-
-  const tagsEl = document.getElementById("modalTags");
-  if (tagsEl) {
-    tagsEl.innerHTML = doc.tags
-      .map(
-        tag =>
-          `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-medium">#${tag}</span>`
-      )
-      .join("");
-  }
-
-  const downloadBtn = document.getElementById("modalDownloadBtn");
-  if (downloadBtn) {
-    downloadBtn.onclick = () => downloadSinglePdf(doc.id);
-    const span = downloadBtn.querySelector("span");
-    if (span) span.textContent = isHtmlDoc(doc) ? "Download HTML Bestand" : "Download PDF Bestand";
-  }
-
-  // Extra "Openen" knop in modal voor HTML-applets
-  let openBtn = document.getElementById("modalOpenAppletBtn");
-  if (isHtmlDoc(doc)) {
-    if (!openBtn && downloadBtn && downloadBtn.parentElement) {
-      openBtn = document.createElement("button");
-      openBtn.id = "modalOpenAppletBtn";
-      openBtn.className = "w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer mb-2";
-      openBtn.innerHTML = '<i data-lucide="external-link" class="w-4 h-4"></i><span>Openen in nieuw tabblad</span>';
-      downloadBtn.parentElement.insertBefore(openBtn, downloadBtn);
-    }
-    if (openBtn) {
-      openBtn.classList.remove("hidden");
-      openBtn.onclick = () => openAppletInNewTab(doc.id);
-    }
-  } else if (openBtn) {
-    openBtn.classList.add("hidden");
-  }
-
-  updateModalSelectButton(doc.id);
-
-  const modal = document.getElementById("previewModal");
-  if (modal) modal.classList.remove("hidden");
-  document.body.style.overflow = "hidden";
-  if (window.lucide) lucide.createIcons();
-}
-
-function updateModalSelectButton(docId) {
-  const btn = document.getElementById("modalToggleSelectBtn");
-  if (!btn) return;
-  const isSelected = state.selectedIds.has(docId);
-  btn.onclick = () => toggleSelectDocument(docId);
-
-  if (isSelected) {
-    btn.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-lc-maroon"></i><span class="text-lc-maroon font-semibold">Geselecteerd in bundel</span>`;
-    btn.className =
-      "w-full py-2.5 px-4 rounded-xl bg-red-50 border border-red-200 text-lc-maroon font-medium text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer";
-  } else {
-    btn.innerHTML = `<i data-lucide="plus-circle" class="w-4 h-4"></i><span>Toevoegen aan bulkselectie</span>`;
-    btn.className =
-      "w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-medium text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer";
-  }
-  if (window.lucide) lucide.createIcons();
-}
-
-function closePreviewModal() {
-  const modal = document.getElementById("previewModal");
-  if (modal) modal.classList.add("hidden");
-  document.body.style.overflow = "";
-  state.activeModalDocId = null;
 }
 
 /* ---------- PDF generatie (demo) ---------- */
@@ -948,20 +952,11 @@ function downloadSinglePdf(docId) {
     a.click();
     document.body.removeChild(a);
     doc.downloads = (doc.downloads || 0) + 1;
-    if (state.activeModalDocId === doc.id) {
-      setText("modalDownloads", `${doc.downloads.toLocaleString("nl-NL")}x`);
-    }
     showToast(`"${doc.title}" wordt gedownload...`, "success");
     return;
   }
 
   doc.downloads += 1;
-  if (state.activeModalDocId === doc.id) {
-    setText(
-      "modalDownloads",
-      `${doc.downloads.toLocaleString("nl-NL")}x`
-    );
-  }
 
   const bodyLines = [
     `Documentcode: ${doc.code}   |   Versie: ${doc.version}   |   Datum: ${formatDateNL(
@@ -1136,14 +1131,12 @@ function setupKeyboardShortcuts() {
       e.preventDefault();
       if (searchInput) searchInput.focus();
     }
-    if (e.key === "Escape" && state.activeModalDocId) {
-      closePreviewModal();
-    }
   });
 
   if (searchInput) {
     searchInput.addEventListener("input", e => {
       state.searchQuery = e.target.value;
+      state.page = 1;
       const clearSearchBtn = document.getElementById("clearSearchBtn");
       if (clearSearchBtn) {
         if (state.searchQuery.length > 0) clearSearchBtn.classList.remove("hidden");

@@ -10,10 +10,20 @@
  *   Je moet het document HIER in de array pdfDocuments zetten.
  * - date altijd als YYYY-MM-DD (bijv. "2026-12-01")
  * - fileUrl: relatief pad naar de echte PDF, bijv. "files/wiskunde/naam.pdf"
+ * - author: "Leo Crucis" geeft automatisch de Leo Crucis-badge (zie LEO_CRUCIS_AUTHORS)
+ * - Er worden max. 20 bestanden per pagina getoond; daarna verschijnt paginering onderaan.
  *
  * HTML-applets horen NIET in pdfDocuments.
  * Zet die in htmlApplets (eigen tabblad in de header).
  */
+
+/**
+ * Auteurs die een officiële Leo Crucis-badge (het wapen) krijgen,
+ * zowel in het archief als bij de applets.
+ * Zet bij een document/applet gewoon author: "Leo Crucis" en de badge verschijnt vanzelf.
+ * Elke andere auteur wordt zonder badge getoond.
+ */
+const LEO_CRUCIS_AUTHORS = ["Leo Crucis"];
 
 const CATEGORIES = [
   "Alle bestanden",

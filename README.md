@@ -37,6 +37,17 @@ Applets staan **niet** in het archief. Ze hebben een eigen tabblad **Applets** i
 - **Openen in nieuw tabblad**
 - **Download** van het HTML-bestand
 
+## Leo Crucis-badge
+
+Staat bij een document of applet `author: "Leo Crucis"`, dan verschijnt naast de auteursnaam
+het Leo Crucis-wapen als badge (zoals het blauwe vinkje op Instagram). Andere auteurs krijgen
+geen badge. De lijst met badge-auteurs staat bovenaan `documents.js` (`LEO_CRUCIS_AUTHORS`).
+
+## Paginering
+
+Archief en applets tonen maximaal 20 items per pagina. Onderaan staan **Vorige / Volgende**
+en paginanummers (alleen zichtbaar bij meer dan 20 resultaten).
+
 ## Lokaal testen
 
 ```bash
