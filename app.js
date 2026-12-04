@@ -13,6 +13,22 @@ let state = {
   activeModalDocId: null
 };
 
+
+function isHtmlDoc(doc) {
+  return doc && (doc.type === "html" || (doc.fileUrl && doc.fileUrl.toLowerCase().endsWith(".html")));
+}
+
+function openAppletInNewTab(docId) {
+  const doc = pdfDocuments.find(d => d.id === docId);
+  if (!doc || !doc.fileUrl) return;
+  window.open(doc.fileUrl, "_blank", "noopener,noreferrer");
+  doc.downloads = (doc.downloads || 0) + 1;
+  showToast(`"${doc.title}" geopend in nieuw tabblad`, "success");
+  if (state.activeModalDocId === doc.id) {
+    setText("modalDownloads", `${doc.downloads.toLocaleString("nl-NL")}x`);
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   if (typeof pdfDocuments === "undefined") {
     console.error("documents.js niet geladen");
@@ -223,9 +239,9 @@ function renderDocuments() {
             <div class="p-5">
               <div class="flex items-start justify-between gap-3 mb-3.5">
                 <div class="flex items-center gap-2.5 min-w-0">
-                  <div class="w-10 h-11 rounded-xl bg-red-50 border border-red-100 flex flex-col items-center justify-center shrink-0 text-lc-maroon group-hover:bg-lc-maroon group-hover:text-white group-hover:border-lc-maroon transition-colors">
-                    <i data-lucide="file-text" class="w-4 h-4 mb-0.5"></i>
-                    <span class="text-[9px] font-extrabold tracking-wider">PDF</span>
+                  <div class="w-10 h-11 rounded-xl ${isHtmlDoc(doc) ? "bg-blue-50 border-blue-100 text-blue-700 group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600" : "bg-red-50 border-red-100 text-lc-maroon group-hover:bg-lc-maroon group-hover:text-white group-hover:border-lc-maroon"} border flex flex-col items-center justify-center shrink-0 transition-colors">
+                    <i data-lucide="${isHtmlDoc(doc) ? "play-circle" : "file-text"}" class="w-4 h-4 mb-0.5"></i>
+                    <span class="text-[9px] font-extrabold tracking-wider">${isHtmlDoc(doc) ? "HTML" : "PDF"}</span>
                   </div>
                   <div class="min-w-0">
                     <span class="inline-block text-[11px] font-semibold text-lc-maroon bg-red-50 px-2 py-0.5 rounded-md truncate max-w-full">
@@ -270,19 +286,27 @@ function renderDocuments() {
                   <i data-lucide="hard-drive" class="w-3.5 h-3.5 text-slate-400"></i>
                   ${doc.sizeMB.toFixed(1)} MB
                 </span>
-                <span class="inline-flex items-center gap-1" title="Aantal pagina's">
-                  <i data-lucide="book-open" class="w-3.5 h-3.5 text-slate-400"></i>
-                  ${doc.pages} p.
+                <span class="inline-flex items-center gap-1" title="${isHtmlDoc(doc) ? "Interactieve applet" : "Aantal pagina's"}">
+                  <i data-lucide="${isHtmlDoc(doc) ? "monitor-play" : "book-open"}" class="w-3.5 h-3.5 text-slate-400"></i>
+                  ${isHtmlDoc(doc) ? "Applet" : doc.pages + " p."}
                 </span>
               </div>
               <div class="flex items-center gap-1.5">
                 <button onclick="openPreviewModal('${doc.id}')"
                   class="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-white border border-transparent hover:border-slate-200 transition-all cursor-pointer"
-                  title="Voorbeeld bekijken">
+                  title="Details">
                   <i data-lucide="eye" class="w-4 h-4"></i>
                 </button>
+                ${isHtmlDoc(doc) ? `
+                <button onclick="openAppletInNewTab('${doc.id}')"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
+                  title="Openen in nieuw tabblad">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                  <span>Openen</span>
+                </button>` : ""}
                 <button onclick="downloadSinglePdf('${doc.id}')"
-                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-lc-maroon hover:bg-lc-maroon-dark text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer">
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-lc-maroon hover:bg-lc-maroon-dark text-white text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
+                  title="Downloaden">
                   <i data-lucide="download" class="w-3.5 h-3.5"></i>
                   <span>Download</span>
                 </button>
@@ -312,8 +336,8 @@ function renderDocuments() {
             </td>
             <td class="py-3.5 px-3">
               <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-red-50 border border-red-100 text-lc-maroon flex items-center justify-center shrink-0 font-bold text-[10px]">
-                  PDF
+                <div class="w-8 h-8 rounded-lg ${isHtmlDoc(doc) ? "bg-blue-50 border-blue-100 text-blue-700" : "bg-red-50 border-red-100 text-lc-maroon"} border flex items-center justify-center shrink-0 font-bold text-[10px]">
+                  ${isHtmlDoc(doc) ? "HTML" : "PDF"}
                 </div>
                 <div class="min-w-0">
                   <button onclick="openPreviewModal('${doc.id}')" class="font-semibold text-slate-900 hover:text-lc-maroon text-left line-clamp-1 cursor-pointer">
@@ -331,7 +355,7 @@ function renderDocuments() {
               </span>
             </td>
             <td class="py-3.5 px-3 text-xs text-slate-600 hidden md:table-cell whitespace-nowrap">
-              ${doc.pages} pag.
+              ${isHtmlDoc(doc) ? "Applet" : doc.pages + " pag."}
             </td>
             <td class="py-3.5 px-3 text-xs font-medium text-slate-700 whitespace-nowrap">
               ${doc.sizeMB.toFixed(1)} MB
@@ -343,13 +367,21 @@ function renderDocuments() {
               <div class="inline-flex items-center gap-1.5">
                 <button onclick="openPreviewModal('${doc.id}')"
                   class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200/60 transition-colors cursor-pointer"
-                  title="Voorbeeld">
+                  title="Details">
                   <i data-lucide="eye" class="w-4 h-4"></i>
                 </button>
+                ${isHtmlDoc(doc) ? `
+                <button onclick="openAppletInNewTab('${doc.id}')"
+                  class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium transition-colors cursor-pointer"
+                  title="Openen in nieuw tabblad">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                  <span class="hidden sm:inline">Openen</span>
+                </button>` : ""}
                 <button onclick="downloadSinglePdf('${doc.id}')"
-                  class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-lc-maroon hover:bg-lc-maroon-dark text-white text-xs font-medium transition-colors cursor-pointer">
+                  class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-lc-maroon hover:bg-lc-maroon-dark text-white text-xs font-medium transition-colors cursor-pointer"
+                  title="Downloaden">
                   <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                  <span class="hidden sm:inline">PDF</span>
+                  <span class="hidden sm:inline">${isHtmlDoc(doc) ? "HTML" : "PDF"}</span>
                 </button>
               </div>
             </td>
@@ -535,7 +567,7 @@ function openPreviewModal(docId) {
 
   setText("modalFullDesc", doc.description);
   setText("modalSize", `${doc.sizeMB.toFixed(1)} MB`);
-  setText("modalPages", `${doc.pages} pagina's`);
+  setText("modalPages", isHtmlDoc(doc) ? "Interactieve applet" : `${doc.pages} pagina's`);
   setText("modalDate", formatDateNL(doc.date));
   setText("modalVersion", doc.version);
   setText(
@@ -554,7 +586,29 @@ function openPreviewModal(docId) {
   }
 
   const downloadBtn = document.getElementById("modalDownloadBtn");
-  if (downloadBtn) downloadBtn.onclick = () => downloadSinglePdf(doc.id);
+  if (downloadBtn) {
+    downloadBtn.onclick = () => downloadSinglePdf(doc.id);
+    const span = downloadBtn.querySelector("span");
+    if (span) span.textContent = isHtmlDoc(doc) ? "Download HTML Bestand" : "Download PDF Bestand";
+  }
+
+  // Extra "Openen" knop in modal voor HTML-applets
+  let openBtn = document.getElementById("modalOpenAppletBtn");
+  if (isHtmlDoc(doc)) {
+    if (!openBtn && downloadBtn && downloadBtn.parentElement) {
+      openBtn = document.createElement("button");
+      openBtn.id = "modalOpenAppletBtn";
+      openBtn.className = "w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer mb-2";
+      openBtn.innerHTML = '<i data-lucide="external-link" class="w-4 h-4"></i><span>Openen in nieuw tabblad</span>';
+      downloadBtn.parentElement.insertBefore(openBtn, downloadBtn);
+    }
+    if (openBtn) {
+      openBtn.classList.remove("hidden");
+      openBtn.onclick = () => openAppletInNewTab(doc.id);
+    }
+  } else if (openBtn) {
+    openBtn.classList.add("hidden");
+  }
 
   updateModalSelectButton(doc.id);
 
@@ -706,13 +760,17 @@ function downloadSinglePdf(docId) {
   if (doc.fileUrl) {
     const a = document.createElement("a");
     a.href = doc.fileUrl;
-    a.download = "";
-    a.target = "_blank";
+    // Forceer download met nette bestandsnaam
+    const urlName = doc.fileUrl.split("/").pop() || "download";
+    a.download = urlName;
     a.rel = "noopener";
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    doc.downloads += 1;
+    doc.downloads = (doc.downloads || 0) + 1;
+    if (state.activeModalDocId === doc.id) {
+      setText("modalDownloads", `${doc.downloads.toLocaleString("nl-NL")}x`);
+    }
     showToast(`"${doc.title}" wordt gedownload...`, "success");
     return;
   }
@@ -766,7 +824,11 @@ function downloadSinglePdf(docId) {
 function downloadSelectedBundle() {
   if (state.selectedIds.size === 0) return;
 
-  const selectedDocs = pdfDocuments.filter(d => state.selectedIds.has(d.id));
+  const selectedDocs = pdfDocuments.filter(d => state.selectedIds.has(d.id) && !isHtmlDoc(d));
+  if (selectedDocs.length === 0) {
+    showToast("Selecteer minstens één PDF (HTML-applets horen niet in de PDF-bundel).", "info");
+    return;
+  }
   const totalPages = selectedDocs.reduce((sum, d) => sum + d.pages, 0);
   const totalSize = selectedDocs.reduce((sum, d) => sum + d.sizeMB, 0);
 
