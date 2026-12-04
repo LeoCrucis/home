@@ -9,6 +9,7 @@ let state = {
   selectedTag: null,
   sortBy: "popular",
   viewMode: "grid",
+  typeFilter: "all", // "all" | "pdf" | "html"
   selectedIds: new Set(),
   activeModalDocId: null
 };
@@ -29,11 +30,45 @@ function openAppletInNewTab(docId) {
   }
 }
 
+
+function setTypeFilter(filter) {
+  if (!["all", "pdf", "html"].includes(filter)) return;
+  state.typeFilter = filter;
+  updateTypeTabs();
+  renderDocuments();
+  if (window.lucide) lucide.createIcons();
+}
+
+function updateTypeTabs() {
+  const counts = {
+    all: pdfDocuments.length,
+    pdf: pdfDocuments.filter(d => !isHtmlDoc(d)).length,
+    html: pdfDocuments.filter(d => isHtmlDoc(d)).length
+  };
+  const elAll = document.getElementById("typeCountAll");
+  const elPdf = document.getElementById("typeCountPdf");
+  const elHtml = document.getElementById("typeCountHtml");
+  if (elAll) elAll.textContent = String(counts.all);
+  if (elPdf) elPdf.textContent = String(counts.pdf);
+  if (elHtml) elHtml.textContent = String(counts.html);
+
+  document.querySelectorAll(".type-tab").forEach(btn => {
+    const f = btn.getAttribute("data-type-filter");
+    const active = f === state.typeFilter;
+    if (active) {
+      btn.className = "type-tab flex-1 min-w-[7rem] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-lc-maroon text-white shadow-sm";
+    } else {
+      btn.className = "type-tab flex-1 min-w-[7rem] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer text-slate-600 hover:bg-slate-50";
+    }
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   if (typeof pdfDocuments === "undefined") {
     console.error("documents.js niet geladen");
     return;
   }
+  updateTypeTabs();
   renderCategories();
   renderPopularTags();
   renderDocuments();
@@ -45,6 +80,10 @@ function getFilteredDocuments() {
   const q = state.searchQuery.trim().toLowerCase();
 
   let filtered = pdfDocuments.filter(doc => {
+    // Sectiefilter: Alles / Bestanden (PDF) / Applets (HTML)
+    if (state.typeFilter === "pdf" && isHtmlDoc(doc)) return false;
+    if (state.typeFilter === "html" && !isHtmlDoc(doc)) return false;
+
     const matchesCategory =
       state.selectedCategory === "Alle bestanden" ||
       doc.category === state.selectedCategory;
@@ -182,6 +221,14 @@ function renderDocuments() {
 
   const resultCount = document.getElementById("resultCount");
   if (resultCount) resultCount.textContent = docs.length;
+
+  // Label naast teller aanpassen aan actieve sectie
+  const resultLabel = document.getElementById("resultCountLabel");
+  if (resultLabel) {
+    if (state.typeFilter === "html") resultLabel.textContent = "applets gevonden";
+    else if (state.typeFilter === "pdf") resultLabel.textContent = "bestanden gevonden";
+    else resultLabel.textContent = "items gevonden";
+  }
 
   const headerTotal = document.getElementById("headerTotalCount");
   if (headerTotal) {
@@ -454,13 +501,16 @@ function resetAllFilters() {
   state.searchQuery = "";
   state.selectedCategory = "Alle bestanden";
   state.selectedTag = null;
+  state.typeFilter = "all";
   const searchInput = document.getElementById("searchInput");
   const clearSearchBtn = document.getElementById("clearSearchBtn");
   if (searchInput) searchInput.value = "";
   if (clearSearchBtn) clearSearchBtn.classList.add("hidden");
+  updateTypeTabs();
   renderCategories();
   renderPopularTags();
   renderDocuments();
+  if (window.lucide) lucide.createIcons();
 }
 
 function toggleMobileSidebar() {

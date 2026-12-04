@@ -39,3 +39,20 @@ Navigeer met de header of direct via `#over-ons` / `#crucisos`.
 ## Publiceren op GitHub Pages
 
 Zelfde als voorheen: push de inhoud van deze map naar de root (of `/docs`) van je repo en zet Pages aan.
+
+## HTML-applets (Simulaties)
+
+Interactieve HTML-bestanden staan in de map `applets/`.
+
+| Bestand | Beschrijving |
+|---------|--------------|
+| `applets/tandwiel_simulatie.html` | Tandwiel-simulatie |
+| `applets/overbrengingen_simulatie.html` | Riem / ketting / spanrol |
+
+Ze verschijnen in het archief onder categorie **Simulaties**.
+- **Openen** → opent in een nieuw tabblad
+- **Download** → downloadt het HTML-bestand
+
+Nieuwe applet toevoegen:
+1. Zet het `.html`-bestand in `applets/`
+2. Voeg een object toe in `documents.js` met `type: "html"` en `fileUrl: "applets/jouwbestand.html"`

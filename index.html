@@ -203,6 +203,29 @@
 
         <!-- HOOFDCONTENT -->
         <main class="flex-1 min-w-0">
+
+          <!-- Sectie-tabs: Alles / Bestanden / Applets -->
+          <div id="typeSectionTabs" class="mb-4 bg-white rounded-2xl border border-slate-200/90 p-1.5 shadow-2xs flex flex-wrap gap-1.5" role="tablist" aria-label="Archiefsecties">
+            <button type="button" data-type-filter="all" onclick="setTypeFilter('all')"
+              class="type-tab flex-1 min-w-[7rem] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-lc-maroon text-white shadow-sm">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+              <span>Alles</span>
+              <span id="typeCountAll" class="text-[11px] font-bold opacity-90 tabular-nums">0</span>
+            </button>
+            <button type="button" data-type-filter="pdf" onclick="setTypeFilter('pdf')"
+              class="type-tab flex-1 min-w-[7rem] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer text-slate-600 hover:bg-slate-50">
+              <i data-lucide="file-text" class="w-4 h-4"></i>
+              <span>Bestanden</span>
+              <span id="typeCountPdf" class="text-[11px] font-bold opacity-80 tabular-nums">0</span>
+            </button>
+            <button type="button" data-type-filter="html" onclick="setTypeFilter('html')"
+              class="type-tab flex-1 min-w-[7rem] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer text-slate-600 hover:bg-slate-50">
+              <i data-lucide="play-circle" class="w-4 h-4"></i>
+              <span>Applets</span>
+              <span id="typeCountHtml" class="text-[11px] font-bold opacity-80 tabular-nums">0</span>
+            </button>
+          </div>
+
           <!-- Actieve filterchips balk -->
           <div id="activeFilterChipsBar" class="hidden mb-3 flex flex-wrap items-center gap-2"></div>
 
@@ -215,7 +238,7 @@
               </label>
               <div class="h-4 w-px bg-slate-200 shrink-0"></div>
               <p class="text-sm text-slate-600 truncate">
-                <span id="resultCount" class="font-bold text-slate-900">0</span> bestanden gevonden
+                <span id="resultCount" class="font-bold text-slate-900">0</span> <span id="resultCountLabel">items gevonden</span>
                 <span id="activeFilterLabel" class="text-slate-400 text-xs ml-1"></span>
               </p>
             </div>
@@ -252,7 +275,7 @@
             <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
               <i data-lucide="file-search" class="w-7 h-7"></i>
             </div>
-            <h3 class="text-base font-semibold text-slate-900 mb-1">Geen PDF-documenten gevonden</h3>
+            <h3 class="text-base font-semibold text-slate-900 mb-1">Geen items gevonden</h3>
             <p class="text-sm text-slate-500 max-w-md mx-auto mb-5">
               We konden geen bestanden vinden die overeenkomen met je huidige zoekopdracht of filterselectie.
             </p>
